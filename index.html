@@ -92,9 +92,8 @@ a { color:inherit; }
 @keyframes hxUp { from { transform:translateY(0); } to { transform:translateY(-50%); } }
 .hx-shade { position:absolute; inset:0; background:linear-gradient(90deg,#07122a 0%,#07122a 38%,rgba(7,18,42,.82) 58%,rgba(7,18,42,.35) 100%), linear-gradient(0deg,rgba(7,18,42,.9),transparent 45%); }
 .hx-inner { position:relative; z-index:2; width:100%; max-width:1200px; margin:0 auto; padding:0 24px 150px; }
-.hx-logo { width:64px; height:64px; border-radius:14px; background:#fff; padding:4px; object-fit:contain; display:block; margin-bottom:32px; }
-.hx-title { font-size:72px; line-height:1.15; font-weight:800; letter-spacing:2px; margin:0 0 20px; }
-.hx-desc { font-size:18px; color:#c7d2e6; margin:0 0 36px; }
+.hx-title { font-size:clamp(44px, 6.4vw, 96px); line-height:1.12; font-weight:800; letter-spacing:2px; margin:0 0 24px; }
+.hx-desc { font-size:clamp(15px, 1.4vw, 20px); line-height:1.7; color:#c7d2e6; margin:0 0 40px; }
 .hx-actions { display:flex; gap:14px; flex-wrap:wrap; }
 .hx-status { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; align-items:center; gap:12px; max-width:1200px; margin:0 auto; padding:22px 24px; color:#fff; text-decoration:none; border-top:1px solid rgba(255,255,255,.14); font-size:15px; font-weight:600; }
 .hx-dot { width:9px; height:9px; border-radius:50%; background:#94a3b8; flex-shrink:0; }
@@ -155,6 +154,7 @@ a { color:inherit; }
 .ptabs a.on { color:var(--brand); border-bottom-color:var(--brand); }
 .ptabs + .section, .ptabs + .section-bg-wrap > .section, .ptabs + .sec { padding-top:56px; }
 .ptabs + .section-bg-wrap { border-top:0; }
+#redeem + .section { border-top:1px solid var(--line); }
 
 /* 助攻反馈页 */
 .fb-block { padding:24px 0 72px; }
@@ -217,6 +217,28 @@ a { color:inherit; }
   .fbq-foot .btn { flex:1 1 100%; }
 }
 
+/* 美赛卡片 */
+.mcm-probs { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:4px 0 20px; }
+.mcm-p { display:flex; flex-direction:column; gap:2px; padding:14px 14px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.mcm-p b { font-size:24px; line-height:1; font-weight:800; color:var(--brand); }
+.mcm-p span { margin-top:6px; font-size:12px; font-weight:700; letter-spacing:1px; color:var(--ink-3); }
+.mcm-p em { font-style:normal; font-size:14.5px; font-weight:700; color:var(--ink); }
+.mcm-tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-panel); overflow:hidden; }
+.mcm-t { display:flex; flex-direction:column; gap:6px; padding:20px 18px; background:#fff; }
+.mcm-t-h { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:4px; }
+.mcm-t-h b { font-size:17px; font-weight:800; color:var(--ink); }
+.mcm-t-h span { font-size:13px; font-weight:700; color:var(--ink-3); white-space:nowrap; }
+.mcm-t p { margin:0; font-size:14px; line-height:1.75; color:var(--ink-2); }
+.mcm-t p.mcm-ai { margin-top:auto; padding-top:6px; font-weight:800; color:var(--brand); }
+.mcm-t p.mcm-code { font-size:12.5px; color:var(--ink-3); }
+.mcm-note { margin:18px 0 0; font-size:14px; line-height:1.85; color:var(--ink-2); }
+.mcm-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+@media (max-width:860px) {
+  .mcm-probs { grid-template-columns:repeat(3,1fr); gap:8px; }
+  .mcm-tiers { grid-template-columns:1fr; }
+  .mcm-actions .btn { flex:1 1 100%; }
+}
+
 /* 页脚 */
 .ft { background:#0b1324; color:#94a3b8; }
 .ft-inner { max-width:1200px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:240px 1fr; gap:48px; }
@@ -229,13 +251,12 @@ a { color:inherit; }
 .ft-bottom { max-width:1200px; margin:0 auto; padding:20px 24px 32px; border-top:1px solid rgba(255,255,255,.08); font-size:12.5px; }
 
 @media (max-width:860px) {
-  .hx { min-height:auto; }
+  .hx { min-height:max(560px, 72vh); }
   .hx-wall { width:100%; opacity:.35; padding:0 16px; }
   .hx-shade { background:linear-gradient(0deg,#07122a 30%,rgba(7,18,42,.7) 100%); }
   .hx-inner { padding:120px 20px 110px; }
-  .hx-logo { width:52px; height:52px; margin-bottom:24px; }
-  .hx-title { font-size:40px; }
-  .hx-desc { font-size:15px; margin-bottom:28px; }
+  .hx-title { margin-bottom:18px; }
+  .hx-desc { margin-bottom:28px; }
   .hx-actions .btn { flex:1 1 100%; }
   .hx-status { padding:18px 20px; font-size:14px; }
   .band-inner { grid-template-columns:1fr 1fr; padding:40px 20px; gap:28px 16px; }
@@ -1218,7 +1239,6 @@ a { color:inherit; }
   </div>
   <div class="hx-shade" aria-hidden="true"></div>
   <div class="hx-inner">
-    <img class="hx-logo" src="images/logo.jpg" alt="BZD 数模社">
     <h1 class="hx-title">一次建模，<br>终生受益。</h1>
     <p class="hx-desc">BZD 数模社 · 数学建模竞赛赛中助攻与数模知识库</p>
     <div class="hx-actions">
@@ -1428,215 +1448,23 @@ a { color:inherit; }
 <section class="section" id="competitions">
   <div class="comp-grid">
 
-    <!-- APMCM 亚太杯 -->
-    <div class="comp-card open" id="comp-apmcm" data-tab="亚太杯 APMCM" style="grid-column:1/-1;">
+    <!-- 美赛 MCM/ICM（价格与购买链接开赛前补充；赛事卡片换届时整张替换） -->
+    <div class="comp-card open" id="comp-mcm" data-tab="美赛 MCM/ICM" style="grid-column:1/-1;">
       <div class="comp-card-head">
         <div class="comp-title-row">
-          <div class="comp-title">🌏 2026 APMCM 亚太地区大学生数学建模竞赛</div>
-          <a class="comp-official" href="https://www.apmcm.org/" target="_blank" rel="noopener">官网 ↗</a>
+          <div class="comp-title">2027 美赛 MCM/ICM 美国大学生数学建模竞赛</div>
+          <a class="comp-official" href="https://www.comap.org/contests/mcm-icm" target="_blank" rel="noopener">官网 ↗</a>
         </div>
-        <span class="comp-status upcoming">11月26日 06:00（周四）— 11月30日 09:00（周一）</span>
+        <span class="comp-status upcoming">1月29日 06:00（周五）— 2月2日 09:00（周二）</span>
       </div>
       <div class="comp-card-body">
-        <div class="comp-meta">本届提供 <strong>B 题</strong>（单独助攻 · 资料仅含 B 题）与 <strong>A+C 题</strong>（一份资料含 A、C 两题） · 免费分享版 A、B、C 三题共用</div>
-        <div style="margin-bottom:18px;">
-          <div style="font-weight:700;color:var(--blue-deep);font-size:14px;margin-bottom:10px;">
-            助攻资料体系
-          </div>
-          <div id="share-unlock-ap" style="background:#f0f9f4;border:1px solid #b8e6cf;border-left:4px solid #1a8a50;border-radius:0 8px 8px 0;padding:13px 16px;">
-            <div style="font-size:13px;font-weight:700;color:#146b3e;margin-bottom:6px;">🎁 免费分享资料【A、B、C 三题分享版】</div>
-            <div style="font-size:12px;line-height:1.9;color:var(--text-sub);">
-              免费资料需完成一个小任务解锁：前往 <b>BZD 数模社</b> 的 <b>B 站</b> 或 <b>抖音</b>，找到任意一条<b>数模竞赛相关视频</b>，完成 <b>点赞 + 评论 + 收藏</b>，然后上传截图即可查看网盘链接与提取码。
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;align-items:center;">
-              <a class="su-plat" href="https://space.bilibili.com/436554327" target="_blank" rel="noopener">📺 B 站 · BZD 数模社 ↗</a>
-              <span class="su-plat" style="cursor:default;">🎵 抖音 · <b>BZD数模社</b>　抖音号 <code style="background:#f8faff;border:1px solid var(--border);padding:1px 7px;border-radius:4px;font-weight:700;color:var(--accent);user-select:all;">dyekk3m2cklk</code>
-                <button type="button" onclick="copyText('dyekk3m2cklk',this)" style="margin-left:6px;padding:1px 8px;font-size:10.5px;font-weight:700;color:#146b3e;background:#fff;border:1.5px solid #b8e6cf;border-radius:4px;cursor:pointer;">复制</button>
-              </span>
-            </div>
-            <div id="su-form-ap" style="margin-top:10px;">
-              <label for="su-file-ap" class="su-btn">📷 上传截图解锁</label>
-              <input id="su-file-ap" type="file" accept="image/*" style="display:none;" onchange="handleShareUnlock(this,'ap')">
-              <span id="su-hint-ap" style="margin-left:10px;font-size:11.5px;color:var(--text-sub);">支持 JPG / PNG / WebP，图片仅在本地校验，不会上传</span>
-            </div>
-            <div id="su-result-ap" style="display:none;margin-top:11px;padding:12px 14px;background:#fff;border:1px solid #b8e6cf;border-radius:8px;">
-              <div style="font-size:12.5px;font-weight:700;color:#146b3e;margin-bottom:7px;">✅ 已解锁 · 感谢支持！</div>
-              <div style="font-size:12.5px;line-height:1.9;color:var(--text-sub);">
-                <b>网盘链接：</b><a href="https://pan.baidu.com/s/1TttYn8ghJ6iX8ZY-yBdNSw?pwd=jrxc" target="_blank" rel="noopener" style="color:var(--blue-mid);font-weight:700;text-decoration:none;">百度网盘 · 亚太杯 A、B、C 三题分享版 ↗</a><br>
-                <b>提取码：</b><code style="background:#f8faff;border:1px solid var(--border);padding:1px 9px;border-radius:4px;font-weight:700;color:var(--accent);user-select:all;">jrxc</code>
-                <button type="button" onclick="copyText('jrxc',this)" style="margin-left:8px;padding:2px 10px;font-size:11px;font-weight:700;color:var(--blue-mid);background:#fff;border:1.5px solid var(--blue-mid);border-radius:5px;cursor:pointer;">复制</button>
-              </div>
-            </div>
-            <div style="margin-top:11px;padding:11px 14px;background:#fffdf6;border:1px solid #f0d6a8;border-left:4px solid var(--gold,#d4920a);border-radius:0 8px 8px 0;">
-              <div style="font-size:12.5px;font-weight:700;color:#8a5a00;margin-bottom:5px;">🔥 进阶福利 · 点赞 9 条视频领 AI 权益</div>
-              <div style="font-size:12px;line-height:1.9;color:var(--text-sub);">
-                在 B 站或抖音为 <b>BZD 数模社</b> 的数模竞赛视频完成 <b>9 条点赞</b>，即可任选一项权益：<b>AI 账号天卡</b> / <b>AI 额度</b> / <b>扣子卡密</b> / <b>MMA 兑换码</b>。<br>
-                在「资料领取」页的「领取专属权益」中提交<b>点赞截图</b>（备注填「点赞福利」），审核通过后发放到邮箱，通常 0~2 小时内处理。
-              </div>
-              <a href="#redeem" style="display:inline-block;margin-top:8px;padding:6px 15px;border-radius:6px;font-size:11.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--gold,#d4920a);">🎁 前往提交点赞截图 →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- APMCM 服务一览表 -->
-        <div class="svc-tabs">
-          <button class="svc-tab active" onclick="showSvcTab('group','ap')">一对多服务</button>
-          <button class="svc-tab" onclick="showSvcTab('one','ap')">一对一服务</button>
-        </div>
-
-        <!-- ═══════ 一对多服务 ═══════ -->
-        <div class="svc-panel active" id="svc-group-ap">
-          <div class="svc-scroll">
-          <table class="svc-table">
-            <thead>
-              <tr>
-                <th style="width:15%;">服务</th>
-                <th style="width:22%;">购买</th>
-                <th style="width:14%;">价格</th>
-                <th style="width:49%;">具体内容</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="svc-name-cell">赛中资料·基础版</td>
-                <td class="svc-buy">
-                  <span class="svc-q-label">按赛题购买</span>
-                  <div class="svc-q-row">
-                    <a class="svc-q-btn" href="https://mbd.pub/o/bread/mbd-YZaWmJ9wZQ==" target="_blank" rel="noopener" title="B题·基础版">B 题</a>
-                    <a class="svc-q-btn" href="https://mbd.pub/o/bread/mbd-YZaWmJ9wZg==" target="_blank" rel="noopener" title="A+C题·基础版">A+C 题</a>
-                  </div>
-                </td>
-                <td class="svc-price">19.99<span style="font-size:10px;">元</span></td>
-                <td class="svc-desc"><b>写手解题提示词</b> 或 <b>最新版内部 Skills</b> + <b>100+ 种求解代码</b>（Python 代码 · 每问多种情况实现）+ 解题思路文档（非 AI 思路）+ 问题求解结果 + <b>四项 AI 服务四选一</b>：扣子平台卡密 / MMA 兑换码 / AI 额度 37d / 一天 GPT 账号<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#b96a00;">注：无论文 · 无答疑</span><br><span class="rate-tag">获奖率 65%</span></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">赛中资料·进阶版</td>
-                <td class="svc-buy">
-                  <span class="svc-q-label">按赛题购买</span>
-                  <div class="svc-q-row">
-                    <a class="svc-q-btn solid" href="https://mbd.pub/o/bread/mbd-YZaWmJ9waA==" target="_blank" rel="noopener" title="B题·进阶版">B 题</a>
-                    <a class="svc-q-btn solid" href="https://mbd.pub/o/bread/mbd-YZaWmJ9waQ==" target="_blank" rel="noopener" title="A+C题·进阶版">A+C 题</a>
-                  </div>
-                </td>
-                <td class="svc-price">49.99<span style="font-size:10px;">元</span></td>
-                <td class="svc-desc"><b>基础版全部内容</b> + <b>2—5 篇论文</b>（LaTeX 编译 PDF 论文 + Word 论文） + <b>答疑</b>（大群答疑） + <b>四项 AI 服务四选二</b>：扣子平台卡密 / MMA 兑换码（两款数模智能体，价值共 40 元）/ AI 额度 37d（Claude / GPT / Gemini 等，价值 15 元）/ 一天 GPT 账号（价值 10 元）<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#b96a00;">注：答疑为大群 · 无完整版专属论文</span><br><span class="rate-tag">获奖率 72%</span></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">赛中资料·完整版</td>
-                <td class="svc-buy">
-                  <span class="svc-q-label">按赛题购买</span>
-                  <div class="svc-q-row">
-                    <a class="svc-q-btn gold" href="https://mbd.pub/o/bread/mbd-YZaWmJ9wag==" target="_blank" rel="noopener" title="B题·完整版">B 题</a>
-                    <a class="svc-q-btn gold" href="https://mbd.pub/o/bread/mbd-YZaWmJ9waw==" target="_blank" rel="noopener" title="A+C题·完整版">A+C 题</a>
-                  </div>
-                </td>
-                <td class="svc-price">99.99<span style="font-size:10px;">元</span></td>
-                <td class="svc-desc"><b>进阶版全部内容</b> + <b>完整版专属论文</b> + <b>小群答疑【20—30 队】</b> + 两款数模智能体卡密兑换码（价值 40 元） + <b>AI 额度 37d</b>（Claude / GPT / Gemini 等多种模型，价值 15 元） + 一天 GPT 账号（价值 10 元）<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#146b3e;">四项 AI 服务全部包含，无需选择</span><br><span class="rate-tag">获奖率 78%</span></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">数模智能体·MathModelAgent</td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="https://mathmodel.top/signup?ref=358JL76N" target="_blank" rel="noopener">注册链接 ↗</a></td>
-                <td class="svc-price">月卡<span style="font-size:10px;">元</span><span class="sub">官方售价</span></td>
-                <td class="svc-desc">GitHub最多Star项目 | 输出<b>PDF论文</b>（LaTeX编译，本地运行）| 自动化全流程 1-3h | <b>50%获奖概率</b>（不进行修改） | 月卡8折购买<br><span class="rate-tag">自动求解</span></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">数模智能体·扣子平台</td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="https://k.youshop10.com/D2pToyJl" target="_blank" rel="noopener">进入平台 ↗</a></td>
-                <td class="svc-price">5<span style="font-size:10px;">元/次</span><span class="sub">按需购卡</span></td>
-                <td class="svc-desc">网页端平台 | 输出<b>Word论文</b>（方便修改） | 需手操作：点击运行→下载代码→本地运行→上传结果→生成论文 | 卡密5元/次，生成论文需2-15次卡密 | <b>50%获奖概率</b><br><span class="rate-tag">半自动求解</span></td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-
-          <div class="svc-note">
-            <b>💡 一对多服务说明：</b>具有较强的可复现性和标准化特征，价格较低但针对性较弱，适合自主性强、有一定基础的队伍。<br>
-            <b>🔗 购买方式：</b><b>B 题</b>单独助攻（资料仅含 B 题）、<b>A+C 题</b>一份资料含 A、C 两题，分别购买；免费分享版 A、B、C 三题共用。<br>
-            <b>🐟 网页无法下单？</b>可加客服微信 <code style="background:#fff;border:1px solid var(--border);padding:1px 8px;border-radius:4px;font-weight:700;color:var(--accent);user-select:all;">bzdsxjm521</code> 单独下单。
-          </div>
-        </div>
-
-        <!-- ═══════ 一对一服务 ═══════ -->
-        <div class="svc-panel" id="svc-one-ap">
-          <div class="svc-scroll">
-          <table class="svc-table">
-            <thead>
-              <tr>
-                <th style="width:16%;">服务</th>
-                <th style="width:44%;">具体内容</th>
-                <th style="width:15%;">价格区间</th>
-                <th style="width:25%;">购买</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="svc-name-cell">论文检查</td>
-                <td class="svc-desc">录制 <b>15min</b> 论文问题讲解：摘要、可视化、排版、行文结构、模型框架等【<span class="hl">仅提出问题，不进行修改</span>】<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#146b3e;font-weight:700;">国赛战绩：1推国二、1省一、2省二</span><br><span class="rate-tag">获奖率提升 +10%</span></td>
-                <td class="svc-price">199.99<span style="font-size:10px;">元</span><span class="sub">专家把脉</span></td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="javascript:openContactService('论文检查')">咨询购买</a></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">论文润色</td>
-                <td class="svc-desc">基于论文检查结果，<b>写手老师亲自修改</b>【<span class="hl">不保奖</span>，尽力提高整体质量】<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#146b3e;font-weight:700;">国赛战绩：2推国二、3省一、3省二</span><br><span class="rate-tag">获奖率提升 +20%</span></td>
-                <td class="svc-price">499.99<span style="font-size:10px;">元</span><span class="sub">写手亲改</span></td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="https://m.tb.cn/h.8uGejBC?tk=wKUZTl0uFY7" target="_blank" rel="noopener">闲鱼下单 ↗</a></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">赛中指导<small>≈队伍第4人</small></td>
-                <td class="svc-desc">指定专属指导老师，赛中随时联系 | 进行思路纠正、模型纠偏、结果查验、论文润色 | 部分论文/模型无法写作时可代为实现 | <b>保奖</b>，根据队伍需求指定奖项 | 不获奖全额退款<br><span class="rate-tag">获奖率 95%</span></td>
-                <td class="svc-price">1000–3000<span style="font-size:10px;">元</span><span style="font-size:10px;">+</span><span class="sub"><b>三等奖</b>1000起 · <b>一等奖</b>3000起</span></td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="javascript:openContactService('赛中指导')">咨询购买</a></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">直出论文</td>
-                <td class="svc-desc">一对一定制<b>完整论文</b> | 不签对赌协议 | 获奖与否与数模社无关<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#146b3e;font-weight:700;">国赛战绩：1省一、2省二、4省三</span><br><span class="rate-tag">无保证</span></td>
-                <td class="svc-price">666<span style="font-size:10px;">元</span><span class="sub">完整可提交</span></td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="javascript:openContactService('直出论文')">咨询购买</a></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">直出论文<span style="color:#C9A24B;font-size:10px;">【对赌】</span></td>
-                <td class="svc-desc">签订<b>对赌协议</b> | 不获奖退款，留 <span class="hl">150 元</span> 成本费，其余全退 | 一对一定制完整论文<br><span style="display:inline-block;margin-top:4px;font-size:11px;color:#146b3e;font-weight:700;">国赛战绩：1推国一、1推国二、2省一、4省二、4省三</span><br><span class="rate-tag">获奖率 80%</span></td>
-                <td class="svc-price">1011<span style="font-size:10px;">元</span><span class="sub">对赌 · 失败退</span></td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="javascript:openContactService('直出论文·对赌')">咨询购买</a></td>
-              </tr>
-              <tr>
-                <td class="svc-name-cell">全包服务<span style="color:#C9A24B;font-size:10px;">【对赌】</span></td>
-                <td class="svc-desc">包含论文 + 代码 + 思路 + AI账号 + 赛中指导 + 赛后答疑 | 【一等奖需提供学校+指导老师进行背调 · 三等奖仅需提供学校】 | 签订<b>对赌协议</b> · <b>不获奖全额退款</b><br><span class="rate-tag">获奖率 95%</span></td>
-                <td class="svc-price">1500–5000<span style="font-size:10px;">元</span><span style="font-size:10px;">+</span><span class="sub"><b>三等奖</b>1500起 · <b>一等奖</b>5000起</span></td>
-                <td class="svc-buy"><a class="svc-buy-btn gold" href="javascript:openContactService('全包服务')">咨询购买</a></td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-          <div class="svc-note">
-            <b>💎 一对一服务说明：</b>具有高度个性化和针对性，根据队伍具体情况、水平、需求定制，价格较高但保证质量和效果，适合追求高奖项、时间紧张或基础薄弱的队伍。所有一对一服务<b>不享受赛前优惠</b>，需单独咨询客服。
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 小美赛 · 认证杯 -->
-    <div class="comp-card open" id="comp-xmcm" data-tab="小美赛" style="grid-column:1/-1;">
-      <div class="comp-card-head">
-        <div class="comp-title-row">
-          <div class="comp-title">🏆 2026 第十五届"认证杯"数学中国数学建模国际赛（小美赛）</div>
-          <a class="comp-official" href="http://mcm.tzmcm.cn" target="_blank" rel="noopener">官网 ↗</a>
-        </div>
-        <span class="comp-status upcoming">11月27日 08:00（周五）— 12月01日 08:00（周二）</span>
-      </div>
-      <div class="comp-card-body">
-        <div class="comp-meta">英文题目 · 提交英文论文 · 本次助攻提供「代码 + 思路」与「代码 + 论文 + 思路」两档</div>
-        <div class="version-grid">
-          <div class="ver-card">
-            <div class="ver-name">📦 基础版（代码 + 思路）</div>
-            <div class="ver-desc">完整代码 + 解题思路</div>
-            <a class="ver-link" href="https://mbd.pub/o/bread/YZaWmZxtaw==" target="_blank" rel="noopener">前往购买</a>
-          </div>
-          <div class="ver-card">
-            <div class="ver-name">⭐ 完整版（代码 + 论文 + 思路）</div>
-            <div class="ver-desc">完整代码 + 论文 + 解题思路</div>
-            <a class="ver-link" href="https://mbd.pub/o/bread/YZaWmZxtbA==" target="_blank" rel="noopener">前往购买</a>
-          </div>
+        <div class="comp-meta">北京时间 · MCM A / B / C + ICM D / E / F 共六道题 · 助攻资料在 <strong>数模知识库</strong> 按题查看，比赛期间持续更新</div>
+        <div class="mcm-probs" aria-label="六道赛题类型"><div class="mcm-p"><b>A</b><span>MCM</span><em>连续型</em></div><div class="mcm-p"><b>B</b><span>MCM</span><em>离散型</em></div><div class="mcm-p"><b>C</b><span>MCM</span><em>数据洞察</em></div><div class="mcm-p"><b>D</b><span>ICM</span><em>运筹与网络</em></div><div class="mcm-p"><b>E</b><span>ICM</span><em>可持续发展</em></div><div class="mcm-p"><b>F</b><span>ICM</span><em>政策</em></div></div>
+        <div class="mcm-tiers"><div class="mcm-t"><div class="mcm-t-h"><b>免费分享版</b><span>免费</span></div><p>比赛期间在数模知识库开放，无需卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>基础版</b><span>开赛前公布</span></div><p>解题思路 + 求解代码 + 求解结果</p><p class="mcm-ai">AI 服务 四选一</p><p class="mcm-code">BZDSJ 开头卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>进阶版</b><span>开赛前公布</span></div><p>基础版全部内容 + 参考论文 + 大群答疑</p><p class="mcm-ai">AI 服务 四选二</p><p class="mcm-code">BZDSA 开头卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>完整版</b><span>开赛前公布</span></div><p>进阶版全部内容 + 完整版专属论文 + 售后小群答疑</p><p class="mcm-ai">AI 服务 四项全选</p><p class="mcm-code">BZDSF 开头卡密</p></div></div>
+        <p class="mcm-note">助攻题目、各版本价格与购买链接开赛前公布。文库会员赠兑换券 基础版×1 · 进阶版×1，智库会员赠 基础版×1 · 完整版×2，赛前 3 天起可在数模知识库兑换美赛资料。</p>
+        <div class="mcm-actions">
+          <a class="btn btn-solid" href="https://kb.bzdshumo.com/?entry=comp" target="_blank" rel="noopener">进入数模知识库 · 竞赛资料 ↗</a>
+          <a class="btn btn-line" href="#redeem">已购买 · 领取卡密与 AI 服务</a>
         </div>
       </div>
     </div>
@@ -1697,7 +1525,99 @@ a { color:inherit; }
     <p class="phead-s">上传购买记录截图 → 我们审核 → 发放到你的邮箱</p>
     <div class="phead-actions"><a class="btn btn-solid" href="#redeem">申请领取权益</a><a class="btn btn-line" href="#guide">先看使用指南</a></div>
   </header>
-  <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in"><a href="#guide">使用指南</a><a href="#redeem">领取权益</a><a href="#ai-accounts">AI 账号</a><a href="#faq">常见问题</a></div></nav>
+  <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in"><a href="#redeem">领取权益</a><a href="#guide">使用指南</a><a href="#ai-accounts">获取 AI 账号</a><a href="#faq">常见问题</a></div></nav>
+<!-- 领取权益 -->
+<section class="section" id="redeem">
+  <div class="section-head" style="margin-bottom:24px;">
+    <div class="section-tag">EXCLUSIVE BENEFITS</div>
+    <h2 class="section-title">领取权益</h2>
+    <p class="section-sub">上传购买记录截图 → 我们审核 → 发放到你的邮箱 · 分「AI 服务领取」和「卡密兑换」两类<br><span style="font-size:12.5px;color:#8a5a00;">点赞 9 条视频的用户也可在此提交点赞截图，任选一项权益</span></p>
+  </div>
+  <div class="redeem-wrap">
+    <div class="redeem-head">
+      <h3>🎁 权益领取申请</h3>
+      <p>任何平台购买均可 · 提交购买记录截图 · 人工审核后发到邮箱，通常 0~2 小时内处理</p>
+    </div>
+    <div class="redeem-type" role="tablist">
+      <button type="button" class="redeem-type-btn active" data-type="ai" onclick="setRedeemType('ai')">🤖 AI 服务领取<small>AI 天卡 · 扣子 · AI 额度 · MMA</small></button>
+      <button type="button" class="redeem-type-btn" data-type="card" onclick="setRedeemType('card')">🔑 卡密兑换<small>数模知识库 · 赛中资料卡密</small></button>
+    </div>
+    <div class="redeem-body">
+      <div class="redeem-ai-only" style="margin-bottom:18px;padding:12px 15px;background:#fffdf6;border:1px solid #f0d6a8;border-left:4px solid var(--gold,#d4920a);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.9;color:var(--text-sub);">
+        <b style="color:#8a5a00;">🔥 点赞福利用户也可在此提交：</b>在 B 站或抖音为 <b>BZD 数模社</b> 的国赛视频完成 <b>9 条点赞</b>，上传<b>点赞截图</b>（代替支付截图）、订单备注填写 <b>「点赞福利」</b>，并勾选<b>任选一项</b>权益即可，审核通过后发放到邮箱。
+      </div>
+      <div class="redeem-card-only" hidden>
+        <div style="margin-bottom:16px;padding:12px 15px;background:#f2f7ff;border:1px solid var(--blue-pale);border-left:4px solid var(--blue-mid);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.9;color:var(--text-sub);">
+          <b style="color:var(--blue-deep);">🔑 卡密兑换：</b>在淘宝、闲鱼、小红书、面包多等任何平台购买 <b>数模知识库会员</b> 或 <b>赛中资料</b> 后，上传购买记录截图，审核通过后卡密发到邮箱，到 <a href="https://kb.bzdshumo.com/" target="_blank" rel="noopener" style="color:var(--blue-mid);font-weight:700;">kb.bzdshumo.com</a> 输入即可使用。
+        </div>
+        <div class="form-group">
+          <label class="form-label">选择要兑换的卡密 <span>*</span></label>
+          <div class="kb-pick">
+            <label><input type="radio" name="kb-card" value="wenku"><span><b>BZD 文库会员</b>400 天 · BZDWK 开头</span></label>
+            <label><input type="radio" name="kb-card" value="zhiku"><span><b>BZD 智库会员</b>400 天 · BZDZK 开头</span></label>
+            <label><input type="radio" name="kb-card" value="sj"><span><b>赛中资料 · 基础版</b>绑定一场竞赛 · BZDSJ 开头</span></label>
+            <label><input type="radio" name="kb-card" value="sa"><span><b>赛中资料 · 进阶版</b>绑定一场竞赛 · BZDSA 开头</span></label>
+            <label><input type="radio" name="kb-card" value="sf"><span><b>赛中资料 · 完整版</b>绑定一场竞赛 · BZDSF 开头</span></label>
+          </div>
+          <div class="form-tip">每次申请兑换一张，请选择与购买记录一致的类型。</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">你的邮箱 <span>*</span></label>
+        <input class="form-input" type="email" id="redeem-email" placeholder="用于接收卡密，请填写常用邮箱">
+      </div>
+      <div class="form-group">
+        <label class="form-label">订单备注（选填）</label>
+        <input class="form-input" type="text" id="redeem-note" placeholder="例如：淘宝购买文库会员，订单号 xxxxx">
+      </div>
+      <div class="form-group">
+        <label class="form-label">上传购买记录截图 <span>*</span></label>
+        <div class="form-upload" id="upload-area" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept="image/*" onchange="handleFileChange(this)">
+          <div class="form-upload-icon">📸</div>
+          <div class="form-upload-text">点击上传购买记录截图（支持 JPG / PNG）<br>请确保截图清晰可见订单金额<br><span class="redeem-ai-only" style="font-size:11.5px;color:#8a5a00;">点赞福利用户请上传 9 条点赞的截图</span></div>
+          <div class="form-upload-name" id="file-name"></div>
+        </div>
+        <div class="form-tip"><span class="redeem-ai-only">⚠️ AI 服务仅限完整版用户（进阶版资料无相关赠送服务）。</span>可上传淘宝、闲鱼、小红书、面包多、微信、支付宝等任意平台的购买记录截图<br>截图须清晰露出：<strong>支付金额、商户全称、支付时间、交易单号、商户单号</strong>，其他信息可自行打码<br><span class="redeem-ai-only"><strong style="color:#8a5a00;">点赞福利：</strong>上传能看清 <strong>9 条视频已点赞</strong> 的截图即可（B 站/抖音个人主页的点赞列表或逐条截图均可）</span></div>
+        <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;align-items:flex-start;">
+          <div style="text-align:center;font-size:12px;color:var(--text-sub);">
+            <img src="images/微信支付记录示例.png" alt="微信支付记录示例" style="height:130px;border-radius:6px;border:1px solid var(--border);cursor:pointer;display:block;" onclick="openLightbox('images/微信支付记录示例.png')">
+            <div style="margin-top:4px;">微信支付示例</div>
+          </div>
+          <div style="text-align:center;font-size:12px;color:var(--text-sub);">
+            <img src="images/支付宝支付记录示例.png" alt="支付宝支付记录示例" style="height:130px;border-radius:6px;border:1px solid var(--border);cursor:pointer;display:block;" onclick="openLightbox('images/支付宝支付记录示例.png')">
+            <div style="margin-top:4px;">支付宝支付示例</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group redeem-ai-only" style="margin-top:8px;">
+        <label class="form-label">选择领取权益（请勾选需要的选项）</label>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
+            <input type="checkbox" id="want-tianka" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
+            <span>AI账号【GPT】 - 24h天卡（Claude / Grok / Gemini 无需翻墙）</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
+            <input type="checkbox" id="want-coze" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
+            <span>扣子平台卡密 - 数模智能体论文直出 & 论文点评</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
+            <input type="checkbox" id="want-quota" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
+            <span>AI额度【37d】 - 包含 GPT、Claude、Gemini、Grok 等主流模型</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
+            <input type="checkbox" id="want-mma" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
+            <span>MMA智能体 - 10000积分（自动化全流程论文生成）</span>
+          </label>
+        </div>
+        <div style="margin-top:6px;font-size:12px;color:var(--text-light);">未勾选的权益默认不发放。完整版用户建议全部勾选以获得最大支持；<b style="color:#8a5a00;">点赞福利用户请只勾选一项</b></div>
+      </div>
+      <button class="submit-btn" id="submit-btn" onclick="submitRedeem()">提交申请 · 等待审核</button>
+      <div class="redeem-result" id="redeem-result"></div>
+    </div>
+  </div>
+</section>
+
 <!-- GUIDE 资料使用指南 -->
 <section class="section" id="guide">
   <div class="section-head">
@@ -1840,97 +1760,6 @@ a { color:inherit; }
       </div>
     </div>
 
-  </div>
-
-  <div id="redeem" style="margin-top:48px;">
-  <div class="section-head" style="margin-bottom:24px;">
-    <div class="section-tag">EXCLUSIVE BENEFITS</div>
-    <h2 class="section-title">领取专属权益</h2>
-    <p class="section-sub">上传购买记录截图 → 我们审核 → 发放到你的邮箱 · 分「AI 服务领取」和「卡密兑换」两类<br><span style="font-size:12.5px;color:#8a5a00;">点赞 9 条视频的用户也可在此提交点赞截图，任选一项权益</span></p>
-  </div>
-  <div class="redeem-wrap">
-    <div class="redeem-head">
-      <h3>🎁 权益领取申请</h3>
-      <p>任何平台购买均可 · 提交购买记录截图 · 人工审核后发到邮箱，通常 0~2 小时内处理</p>
-    </div>
-    <div class="redeem-type" role="tablist">
-      <button type="button" class="redeem-type-btn active" data-type="ai" onclick="setRedeemType('ai')">🤖 AI 服务领取<small>AI 天卡 · 扣子 · AI 额度 · MMA</small></button>
-      <button type="button" class="redeem-type-btn" data-type="card" onclick="setRedeemType('card')">🔑 卡密兑换<small>数模知识库 · 赛中资料卡密</small></button>
-    </div>
-    <div class="redeem-body">
-      <div class="redeem-ai-only" style="margin-bottom:18px;padding:12px 15px;background:#fffdf6;border:1px solid #f0d6a8;border-left:4px solid var(--gold,#d4920a);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.9;color:var(--text-sub);">
-        <b style="color:#8a5a00;">🔥 点赞福利用户也可在此提交：</b>在 B 站或抖音为 <b>BZD 数模社</b> 的国赛视频完成 <b>9 条点赞</b>，上传<b>点赞截图</b>（代替支付截图）、订单备注填写 <b>「点赞福利」</b>，并勾选<b>任选一项</b>权益即可，审核通过后发放到邮箱。
-      </div>
-      <div class="redeem-card-only" hidden>
-        <div style="margin-bottom:16px;padding:12px 15px;background:#f2f7ff;border:1px solid var(--blue-pale);border-left:4px solid var(--blue-mid);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.9;color:var(--text-sub);">
-          <b style="color:var(--blue-deep);">🔑 卡密兑换：</b>在淘宝、闲鱼、小红书、面包多等任何平台购买 <b>数模知识库会员</b> 或 <b>赛中资料</b> 后，上传购买记录截图，审核通过后卡密发到邮箱，到 <a href="https://kb.bzdshumo.com/" target="_blank" rel="noopener" style="color:var(--blue-mid);font-weight:700;">kb.bzdshumo.com</a> 输入即可使用。
-        </div>
-        <div class="form-group">
-          <label class="form-label">选择要兑换的卡密 <span>*</span></label>
-          <div class="kb-pick">
-            <label><input type="radio" name="kb-card" value="wenku"><span><b>BZD 文库会员</b>400 天 · BZDWK 开头</span></label>
-            <label><input type="radio" name="kb-card" value="zhiku"><span><b>BZD 智库会员</b>400 天 · BZDZK 开头</span></label>
-            <label><input type="radio" name="kb-card" value="sj"><span><b>赛中资料 · 基础版</b>绑定一场竞赛 · BZDSJ 开头</span></label>
-            <label><input type="radio" name="kb-card" value="sa"><span><b>赛中资料 · 进阶版</b>绑定一场竞赛 · BZDSA 开头</span></label>
-            <label><input type="radio" name="kb-card" value="sf"><span><b>赛中资料 · 完整版</b>绑定一场竞赛 · BZDSF 开头</span></label>
-          </div>
-          <div class="form-tip">每次申请兑换一张，请选择与购买记录一致的类型。</div>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">你的邮箱 <span>*</span></label>
-        <input class="form-input" type="email" id="redeem-email" placeholder="用于接收卡密，请填写常用邮箱">
-      </div>
-      <div class="form-group">
-        <label class="form-label">订单备注（选填）</label>
-        <input class="form-input" type="text" id="redeem-note" placeholder="例如：淘宝购买文库会员，订单号 xxxxx">
-      </div>
-      <div class="form-group">
-        <label class="form-label">上传购买记录截图 <span>*</span></label>
-        <div class="form-upload" id="upload-area" onclick="document.getElementById('file-input').click()">
-          <input type="file" id="file-input" accept="image/*" onchange="handleFileChange(this)">
-          <div class="form-upload-icon">📸</div>
-          <div class="form-upload-text">点击上传购买记录截图（支持 JPG / PNG）<br>请确保截图清晰可见订单金额<br><span class="redeem-ai-only" style="font-size:11.5px;color:#8a5a00;">点赞福利用户请上传 9 条点赞的截图</span></div>
-          <div class="form-upload-name" id="file-name"></div>
-        </div>
-        <div class="form-tip"><span class="redeem-ai-only">⚠️ AI 服务仅限完整版用户（进阶版资料无相关赠送服务）。</span>可上传淘宝、闲鱼、小红书、面包多、微信、支付宝等任意平台的购买记录截图<br>截图须清晰露出：<strong>支付金额、商户全称、支付时间、交易单号、商户单号</strong>，其他信息可自行打码<br><span class="redeem-ai-only"><strong style="color:#8a5a00;">点赞福利：</strong>上传能看清 <strong>9 条视频已点赞</strong> 的截图即可（B 站/抖音个人主页的点赞列表或逐条截图均可）</span></div>
-        <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;align-items:flex-start;">
-          <div style="text-align:center;font-size:12px;color:var(--text-sub);">
-            <img src="images/微信支付记录示例.png" alt="微信支付记录示例" style="height:130px;border-radius:6px;border:1px solid var(--border);cursor:pointer;display:block;" onclick="openLightbox('images/微信支付记录示例.png')">
-            <div style="margin-top:4px;">微信支付示例</div>
-          </div>
-          <div style="text-align:center;font-size:12px;color:var(--text-sub);">
-            <img src="images/支付宝支付记录示例.png" alt="支付宝支付记录示例" style="height:130px;border-radius:6px;border:1px solid var(--border);cursor:pointer;display:block;" onclick="openLightbox('images/支付宝支付记录示例.png')">
-            <div style="margin-top:4px;">支付宝支付示例</div>
-          </div>
-        </div>
-      </div>
-      <div class="form-group redeem-ai-only" style="margin-top:8px;">
-        <label class="form-label">选择领取权益（请勾选需要的选项）</label>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
-            <input type="checkbox" id="want-tianka" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
-            <span>AI账号【GPT】 - 24h天卡（Claude / Grok / Gemini 无需翻墙）</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
-            <input type="checkbox" id="want-coze" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
-            <span>扣子平台卡密 - 数模智能体论文直出 & 论文点评</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
-            <input type="checkbox" id="want-quota" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
-            <span>AI额度【37d】 - 包含 GPT、Claude、Gemini、Grok 等主流模型</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-main);">
-            <input type="checkbox" id="want-mma" style="width:16px;height:16px;accent-color:var(--blue-mid);cursor:pointer;">
-            <span>MMA智能体 - 10000积分（自动化全流程论文生成）</span>
-          </label>
-        </div>
-        <div style="margin-top:6px;font-size:12px;color:var(--text-light);">未勾选的权益默认不发放。完整版用户建议全部勾选以获得最大支持；<b style="color:#8a5a00;">点赞福利用户请只勾选一项</b></div>
-      </div>
-      <button class="submit-btn" id="submit-btn" onclick="submitRedeem()">提交申请 · 等待审核</button>
-      <div class="redeem-result" id="redeem-result"></div>
-    </div>
-  </div>
   </div>
 
   <div id="ai-accounts" style="margin-top:48px;">
