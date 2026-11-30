@@ -72,13 +72,16 @@ a { color:inherit; }
 
 /* ================= 2026-12 改版：字节式克制 ================= */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 28px; border-radius:var(--r-btn); font-size:16px; font-weight:700; text-decoration:none; transition:background .2s, color .2s, border-color .2s; }
-.btn:focus-visible, .ent:focus-visible, .ct-copy:focus-visible, .hx-status:focus-visible, .fb-tabs a:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.btn:focus-visible, .ent:focus-visible, .ct-copy:focus-visible, .hx-status:focus-visible, .phead a:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.ptabs a:focus-visible { outline:3px solid #f59e0b; outline-offset:-3px; border-radius:4px; }
 .btn-primary { background:#fff; color:var(--ink); }
 .btn-primary:hover { background:#e8eef8; }
 .btn-ghost { color:#fff; border:1.5px solid rgba(255,255,255,.55); }
 .btn-ghost:hover { border-color:#fff; background:rgba(255,255,255,.08); }
 .btn-line { color:var(--brand); border:1.5px solid var(--brand); background:#fff; }
 .btn-line:hover { background:var(--band); }
+.btn-solid { background:var(--brand); color:#fff; }
+.btn-solid:hover { background:#163e78; }
 
 /* 首屏 */
 .hx { position:relative; min-height:min(88vh,860px); display:flex; align-items:flex-end; overflow:hidden; background:#07122a; color:#fff; }
@@ -136,11 +139,25 @@ a { color:inherit; }
 .ct-tip { margin-top:24px; font-size:14px; color:var(--ink-2); line-height:1.9; }
 .ct-tip b { color:var(--ink); }
 
+/* 子页面通用：页头 + 吸顶页内标签 */
+.phead { max-width:1200px; margin:0 auto; padding:56px 24px 40px; }
+.phead-crumb { display:flex; align-items:center; gap:8px; margin-bottom:20px; font-size:14px; color:var(--ink-3); }
+.phead-crumb a { padding:4px 0; color:var(--ink-2); text-decoration:none; }
+.phead-crumb a:hover { color:var(--brand); }
+.phead-t { margin:0; font-size:48px; line-height:1.2; font-weight:800; letter-spacing:1px; color:var(--ink); }
+.phead-s { margin:16px 0 0; max-width:760px; font-size:17px; line-height:1.8; color:var(--ink-2); }
+.phead-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.ptabs { position:sticky; top:var(--nav-h,60px); z-index:30; background:rgba(255,255,255,.97); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.ptabs-in { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; gap:36px; overflow-x:auto; scrollbar-width:none; }
+.ptabs-in::-webkit-scrollbar { display:none; }
+.ptabs a { flex:none; padding:16px 0 14px; border-bottom:2px solid transparent; font-size:16px; font-weight:700; color:var(--ink-2); text-decoration:none; white-space:nowrap; transition:color .2s, border-color .2s; }
+.ptabs a:hover { color:var(--ink); }
+.ptabs a.on { color:var(--brand); border-bottom-color:var(--brand); }
+.ptabs + .section, .ptabs + .section-bg-wrap > .section, .ptabs + .sec { padding-top:56px; }
+.ptabs + .section-bg-wrap { border-top:0; }
+
 /* 助攻反馈页 */
-.fb-tabs { position:sticky; top:60px; z-index:20; display:flex; gap:32px; margin:0 0 48px; padding:0; border-bottom:1px solid var(--line); background:#fff; }
-.fb-tabs a { padding:14px 0; font-size:16px; font-weight:700; color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; }
-.fb-tabs a:hover { color:var(--ink); border-bottom-color:var(--brand); }
-.fb-block { padding:24px 0 72px; scroll-margin-top:130px; }
+.fb-block { padding:24px 0 72px; }
 .fb-h { font-size:28px; font-weight:800; color:var(--ink); margin:0 0 28px; }
 .fb-empty { padding:40px; border:1px dashed var(--line); border-radius:var(--r-panel); color:var(--ink-2); }
 .fb-empty p { margin:0 0 20px; font-size:16px; }
@@ -201,8 +218,14 @@ a { color:inherit; }
   .ct { padding:18px 16px 58px; }
   .ct-v { font-size:19px; }
   .ct-copy { left:16px; bottom:16px; }
-  .fb-tabs { gap:22px; top:58px; overflow-x:auto; }
-  .fb-tabs a { white-space:nowrap; font-size:15px; }
+  .phead { padding:36px 20px 28px; }
+  .phead-crumb { margin-bottom:14px; }
+  .phead-t { font-size:32px; }
+  .phead-s { font-size:15px; }
+  .phead-actions .btn { flex:1 1 100%; }
+  .ptabs-in { padding:0 20px; gap:26px; }
+  .ptabs a { padding:14px 0 12px; font-size:15px; }
+  .ptabs + .section, .ptabs + .section-bg-wrap > .section, .ptabs + .sec { padding-top:40px; }
   .fb-h { font-size:22px; }
   .fb-row { grid-template-columns:1fr; gap:10px; padding:22px 0; }
   .fb-nums { gap:24px; }
@@ -219,30 +242,26 @@ a { color:inherit; }
 }
 /* ---------- PAGES 分页 ---------- */
 .page[hidden] { display:none !important; }
-.page-bar { max-width:1200px; margin:0 auto; padding:22px 24px 0; display:flex; align-items:center; gap:14px; }
-.page-back { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--border); background:#fff; color:var(--blue-mid); font-size:13.5px; font-weight:800; text-decoration:none; transition:all .2s; }
-.page-back:hover { border-color:var(--blue-light); background:var(--blue-bg); }
-.page-name { font-size:13px; color:var(--text-light); font-weight:700; letter-spacing:1px; }
-.page-bar + .section-bg-wrap > .section, .page-bar + .section { padding-top:36px; }
-.page-bar + .sec { padding-top:40px; }
+/* 直接打开 /#page-xxx 时浏览器会把页面块顶到视口最上沿、压在导航下面；留出导航高度后正好落在 0 */
+.page { scroll-margin-top:var(--nav-h,60px); }
 /* ---------- SECTION COMMON ---------- */
 .section { max-width:1200px; margin:0 auto; padding:80px 24px; }
 .section-bg-wrap { background:#fff; border-top:1px solid var(--border); }
 .section-bg-wrap > .section { background:transparent; }
-.section-head { text-align:center; margin-bottom:48px; }
+.section-head { text-align:left; margin-bottom:40px; }
 .section-tag {
   display:inline-block;
-  font-size:12px; font-weight:700;
-  color:var(--blue-light); letter-spacing:5px;
+  font-size:13px; font-weight:700;
+  color:var(--brand); letter-spacing:2px;
   margin-bottom:10px;
 }
 .section-title {
-  font-size:32px; font-weight:900;
-  color:var(--blue-deep); letter-spacing:3px;
+  font-size:32px; font-weight:800;
+  color:var(--ink); letter-spacing:1px;
 }
 .section-sub {
-  margin-top:10px; color:var(--text-sub);
-  font-size:14px;
+  margin-top:12px; color:var(--ink-2);
+  font-size:15px; line-height:1.8;
 }
 
 /* ---------- COMPETITION ---------- */
@@ -339,7 +358,7 @@ a { color:inherit; }
 .ver-link.gift:hover { background:#13693d; }
 
 /* ---------- GUIDE (资料使用指南) ---------- */
-.guide-steps { display:flex; flex-direction:column; gap:0; max-width:900px; margin:0 auto; }
+.guide-steps { display:flex; flex-direction:column; gap:0; max-width:900px; margin:0; }
 .guide-step {
   display:flex; gap:0; position:relative;
 }
@@ -401,7 +420,7 @@ a { color:inherit; }
 /* ---------- REDEEM (领取权益) ---------- */
 .redeem-section { background:var(--blue-bg); }
 .redeem-wrap {
-  max-width:680px; margin:0 auto;
+  max-width:680px; margin:0;
   background:white; border-radius:12px;
   border:1.5px solid var(--border);
   overflow:hidden; box-shadow:0 8px 28px rgba(10,45,110,.1);
@@ -773,7 +792,7 @@ a { color:inherit; }
 }
 
 /* ---------- FAQ ---------- */
-.faq-list { max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+.faq-list { max-width:920px; margin:0; display:flex; flex-direction:column; gap:12px; }
 .faq-item {
   border:1.5px solid var(--border);
   border-radius:8px; overflow:hidden;
@@ -822,9 +841,9 @@ a { color:inherit; }
 
 /* ---------- MEMBERS 数模知识库 ---------- */
 .kb-wrap { background:linear-gradient(180deg,#f6f9fe 0%,#fff 60%); }
-.kb-hero { max-width:900px; margin:-16px auto 36px; text-align:center; }
+.kb-hero { max-width:900px; margin:-16px 0 36px; text-align:left; }
 .kb-intro { color:var(--text-sub); font-size:15px; line-height:1.9; margin-bottom:22px; }
-.kb-hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.kb-hero-actions { display:flex; gap:12px; justify-content:flex-start; flex-wrap:wrap; }
 .kb-btn { display:inline-block; padding:12px 26px; border-radius:8px; font-weight:800; font-size:14.5px; text-decoration:none; transition:all .2s; }
 .kb-btn-main { background:var(--blue-mid); color:#fff; box-shadow:0 6px 18px rgba(28,78,150,.25); }
 .kb-btn-main:hover { background:var(--blue-deep); transform:translateY(-1px); }
@@ -1097,7 +1116,7 @@ a { color:inherit; }
   .hero-stats { gap:30px; }
   .stat-item .stat-num { font-size:26px; }
   .section { padding:54px 20px; }
-  .section-title { font-size:24px; letter-spacing:2px; }
+  .section-title { font-size:24px; letter-spacing:1px; }
   .about-grid { grid-template-columns:1fr; }
   .comp-card-head { padding:14px 18px; }
   .comp-title { font-size:16px; }
@@ -1238,18 +1257,13 @@ a { color:inherit; }
 
 <!-- ======== 页面：助攻反馈 ======== -->
 <div class="page" id="page-feedback" data-title="助攻反馈" hidden>
-  <div class="page-bar"><a class="page-back" href="#home">← 返回首页</a><span class="page-name">助攻反馈</span></div>
+  <header class="phead">
+    <nav class="phead-crumb" aria-label="当前位置"><a href="#home">首页</a><span aria-hidden="true">/</span><span>助攻反馈</span></nav>
+    <h1 class="phead-t" id="fb-t">助攻反馈</h1>
+    <p class="phead-s">个人成绩、指导成绩与教学履历</p>
+  </header>
+  <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in"><a href="#fb-awards">获奖报喜</a><a href="#fb-me">自我介绍</a><a href="#fb-teach">课程履历</a></div></nav>
 <section class="sec" id="feedback" aria-labelledby="fb-t">
-  <div class="sec-head">
-    <h1 class="sec-title sec-title-lg" id="fb-t">助攻反馈</h1>
-    <p class="sec-sub">个人成绩、指导成绩与教学履历</p>
-  </div>
-
-  <div class="fb-tabs" role="tablist">
-    <a href="#fb-awards" role="tab">获奖报喜</a>
-    <a href="#fb-me" role="tab">自我介绍</a>
-    <a href="#fb-teach" role="tab">课程履历</a>
-  </div>
 
   <div class="fb-block" id="fb-awards">
     <h2 class="fb-h">获奖报喜与学员感谢</h2>
@@ -1319,19 +1333,20 @@ a { color:inherit; }
 
 <!-- ======== 页面：美赛助攻资料 ======== -->
 <div class="page" id="page-comp" data-title="美赛助攻资料" hidden>
-  <div class="page-bar"><a class="page-back" href="#home">← 返回首页</a><span class="page-name">美赛助攻资料</span></div>
+  <header class="phead">
+    <nav class="phead-crumb" aria-label="当前位置"><a href="#home">首页</a><span aria-hidden="true">/</span><span>美赛助攻资料</span></nav>
+    <h1 class="phead-t">美赛助攻资料</h1>
+    <p class="phead-s">实时更新 · 持续助攻</p>
+  </header>
+  <!-- 页内标签：赛事标签由脚本按下方 .comp-card 的 data-tab 自动生成，换赛事只改卡片即可 -->
+  <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in" id="comp-tabs"><a href="#coverage">覆盖赛事</a></div></nav>
 <!-- COMPETITIONS -->
 <div class="section-bg-wrap">
 <section class="section" id="competitions">
-  <div class="section-head">
-    <div class="section-tag">ONGOING COMPETITIONS</div>
-    <h2 class="section-title">美赛助攻资料</h2>
-    <p class="section-sub">实时更新 · 持续助攻</p>
-  </div>
   <div class="comp-grid">
 
     <!-- APMCM 亚太杯 -->
-    <div class="comp-card open" style="grid-column:1/-1;">
+    <div class="comp-card open" id="comp-apmcm" data-tab="亚太杯 APMCM" style="grid-column:1/-1;">
       <div class="comp-card-head">
         <div class="comp-title-row">
           <div class="comp-title">🌏 2026 APMCM 亚太地区大学生数学建模竞赛</div>
@@ -1518,7 +1533,7 @@ a { color:inherit; }
     </div>
 
     <!-- 小美赛 · 认证杯 -->
-    <div class="comp-card open" style="grid-column:1/-1;">
+    <div class="comp-card open" id="comp-xmcm" data-tab="小美赛" style="grid-column:1/-1;">
       <div class="comp-card-head">
         <div class="comp-title-row">
           <div class="comp-title">🏆 2026 第十五届"认证杯"数学中国数学建模国际赛（小美赛）</div>
@@ -1564,7 +1579,7 @@ a { color:inherit; }
 
 
 <!-- COVERAGE -->
-<section class="section">
+<section class="section" id="coverage">
   <div class="section-head">
     <div class="section-tag">COMPETITIONS COVERED</div>
     <h2 class="section-title">全年覆盖 20+ 主流赛事</h2>
@@ -1593,7 +1608,13 @@ a { color:inherit; }
 
 <!-- ======== 页面：资料领取 ======== -->
 <div class="page" id="page-redeem" data-title="资料领取" hidden>
-  <div class="page-bar"><a class="page-back" href="#home">← 返回首页</a><span class="page-name">资料领取</span></div>
+  <header class="phead">
+    <nav class="phead-crumb" aria-label="当前位置"><a href="#home">首页</a><span aria-hidden="true">/</span><span>资料领取</span></nav>
+    <h1 class="phead-t">资料领取</h1>
+    <p class="phead-s">上传购买记录截图 → 我们审核 → 发放到你的邮箱</p>
+    <div class="phead-actions"><a class="btn btn-solid" href="#redeem">申请领取权益</a><a class="btn btn-line" href="#guide">先看使用指南</a></div>
+  </header>
+  <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in"><a href="#guide">使用指南</a><a href="#redeem">领取权益</a><a href="#ai-accounts">AI 账号</a><a href="#faq">常见问题</a></div></nav>
 <!-- GUIDE 资料使用指南 -->
 <section class="section" id="guide">
   <div class="section-head">
@@ -1829,13 +1850,13 @@ a { color:inherit; }
   </div>
   </div>
 
-  <div style="margin-top:48px;">
+  <div id="ai-accounts" style="margin-top:48px;">
   <div class="section-head" style="margin-bottom:24px;">
     <div class="section-tag">AI ACCOUNTS</div>
     <h2 class="section-title">✨ 获取 AI 账号（完整版用户专享）</h2>
     <p class="section-sub">无需翻墙 · 24h 天卡 · 含智能体卡密</p>
   </div>
-  <div style="max-width:760px;margin:0 auto;background:#f8faff;border:1.5px solid var(--border);border-radius:12px;padding:28px;">
+  <div style="max-width:760px;margin:0;background:#f8faff;border:1.5px solid var(--border);border-radius:12px;padding:28px;">
     <div style="font-size:15px;color:var(--text-main);line-height:1.9;">
       <p><strong>购买完整版资料的用户赠送 24h AI 账号</strong>（Claude / Grok / Gemini 等无需翻墙）。同时赠送 <strong>数模智能体 4 次卡密+MMA五次调用积分兑换码</strong>，可凭订单号直接领取。</p>
 
@@ -1994,12 +2015,18 @@ a { color:inherit; }
 
 <!-- ======== 页面：数模知识库 ======== -->
 <div class="page" id="page-kb" data-title="数模知识库" hidden>
-  <div class="page-bar"><a class="page-back" href="#home">← 返回首页</a><span class="page-name">数模知识库</span></div>
+  <header class="phead">
+    <nav class="phead-crumb" aria-label="当前位置"><a href="#home">首页</a><span aria-hidden="true">/</span><span>数模知识库</span></nav>
+    <h1 class="phead-t">数模知识库</h1>
+    <p class="phead-s">凭卡密登录 kb.bzdshumo.com · 原创资料在线浏览下载 · 可接入你自己的 AI</p>
+    <div class="phead-actions"><a class="btn btn-solid" href="https://kb.bzdshumo.com/" target="_blank" rel="noopener">进入数模知识库 ↗</a><a class="btn btn-line" href="#members">查看会员方案</a></div>
+  </header>
+  <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in"><a href="#national-resources">公开库</a><a href="#members">会员方案</a><a href="#kb-compare">权益对比</a><a href="#kb-faq">常见问题</a></div></nav>
 <!-- 竞赛资料 -->
 <section class="section" id="national-resources">
   <div class="section-head">
     <div class="section-tag">PUBLIC LIBRARY</div>
-    <h2 class="section-title">数模知识库 · 公开库</h2>
+    <h2 class="section-title">公开库</h2>
     <p class="section-sub">美赛 / 国赛 / 研赛备赛资料免费开放，持续更新至赛前</p>
   </div>
   <!-- 美赛资料（数模知识库） -->
@@ -2326,9 +2353,9 @@ a { color:inherit; }
 <div class="section-bg-wrap kb-wrap">
 <section class="section" id="members">
   <div class="section-head">
-    <div class="section-tag">KNOWLEDGE BASE</div>
-    <h2 class="section-title">BZD 数模知识库</h2>
-    <p class="section-sub">凭卡密登录 kb.bzdshumo.com · 原创资料在线浏览下载 · 可接入你自己的 AI</p>
+    <div class="section-tag">MEMBERSHIP</div>
+    <h2 class="section-title">会员方案</h2>
+    <p class="section-sub">公开资料库免费 · 文库与智库会员凭卡密登录 · 竞赛资料按场兑换</p>
   </div>
 
   <div class="kb-hero">
@@ -3717,10 +3744,10 @@ a { color:inherit; }
   <div class="ft-inner">
     <div class="ft-brand"><b>BZD 数模社</b><span>一次建模，终生受益。</span></div>
     <div class="ft-cols">
-      <div><b>美赛助攻资料</b><a href="#competitions">当前赛事</a><a href="#redeem">资料领取</a></div>
+      <div><b>美赛助攻资料</b><a href="#page-comp">当前赛事</a><a href="#redeem">资料领取</a></div>
       <div><b>数模知识库</b><a href="#national-resources">公开库</a><a href="#members">文库 / 智库会员</a><a href="#kb-compare">权益对比</a></div>
       <div><b>资料领取</b><a href="#guide">使用指南</a><a href="#redeem">领取权益</a><a href="#faq">常见问题</a></div>
-      <div><b>关于</b><a href="#feedback">助攻反馈</a><a href="#contact">联系我们</a></div>
+      <div><b>关于</b><a href="#page-feedback">助攻反馈</a><a href="#contact">联系我们</a></div>
     </div>
   </div>
   <div class="ft-bottom">© 2021–2026 BZD 数模社 · 公众号 · CSDN · 抖音 · B 站 · QQ 群 · 面包多</div>
@@ -4477,33 +4504,103 @@ function closeKbBuy() {
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('kb-buy-modal').hidden) closeKbBuy(); });
 
+/* ---- 美赛助攻页：按卡片 data-tab 生成赛事标签 ---- */
+(function () {
+  var ct = document.getElementById('comp-tabs');
+  if (!ct) return;
+  var cover = ct.firstElementChild;
+  Array.prototype.forEach.call(document.querySelectorAll('#competitions .comp-card'), function (c, i) {
+    if (!c.id) c.id = 'comp-' + (i + 1);
+    var t = c.getAttribute('data-tab') || ((c.querySelector('.comp-title') || {}).textContent || ('赛事 ' + (i + 1))).replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '').slice(0, 12);
+    var a = document.createElement('a'); a.href = '#' + c.id; a.textContent = t;
+    ct.insertBefore(a, cover);
+  });
+})();
+
+/* ---- 子页面吸顶标签：滚动时高亮当前段落 ---- */
+(function () {
+  var ticking = false, lastOn = null;
+  function spy() {
+    ticking = false;
+    var p = document.querySelector('.page:not([hidden])'), tb = p && p.querySelector('.ptabs');
+    if (!tb) return;
+    var nav = document.querySelector('.nav');
+    var links = tb.querySelectorAll('a[href^="#"]'), on = null;
+    var lim = (nav ? nav.offsetHeight : 60) + tb.offsetHeight + 24;
+    Array.prototype.forEach.call(links, function (a) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t && t.getBoundingClientRect().top <= lim) on = a;
+    });
+    if (!on && links.length) on = links[0];
+    if (on && links.length && window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) on = links[links.length - 1];
+    Array.prototype.forEach.call(links, function (a) {
+      a.classList.toggle('on', a === on);
+      if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (on && on !== lastOn) {
+      var box = on.parentNode;
+      if (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = on.offsetLeft - 20;
+    }
+    lastOn = on;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('hashchange', function () { setTimeout(spy, 60); });
+  setTimeout(spy, 80);
+})();
+
 /* ---- 分页路由：首页 + 四个板块页，锚点自动切到所在页面 ---- */
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
   var home = document.getElementById('page-home');
   function pageOf(el) { return el && el.closest ? el.closest('.page') : null; }
+  var navEl = document.querySelector('.nav');
+  function navH() { return navEl ? navEl.offsetHeight : 60; }
+  function setNavVar() { document.documentElement.style.setProperty('--nav-h', navH() + 'px'); }
+  setNavVar(); window.addEventListener('resize', setNavVar);
+  // 目标在吸顶标签之后时，要多让出标签栏的高度，否则标题会被盖住
+  function offsetFor(t) {
+    var p = pageOf(t), tb = p && p.querySelector('.ptabs'), o = navH() + 10;
+    if (tb && !tb.contains(t) && (tb.compareDocumentPosition(t) & 4)) o += tb.offsetHeight;
+    return o;
+  }
+  // 切换页面时直接跳到位置：html 设了 scroll-behavior:smooth，临时关掉再滚，避免新页面从半截滑上来
+  function jump(y) {
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto';
+    void getComputedStyle(h).scrollBehavior; // 强制样式重算，否则 Chrome 仍按旧的 smooth 滚
+    window.scrollTo(0, y);
+    h.style.scrollBehavior = old;
+  }
   function show(pg) {
     pages.forEach(function (x) { x.hidden = x !== pg; });
     document.title = (pg === home ? '' : pg.dataset.title + ' · ') + 'BZD 数模社 · 国内头部数学建模社群';
   }
+  // 切页后的补对齐定时器：用户一旦自己滚动/点击/按键，或路由到别处，就取消，免得把人拽回原位置
+  var realign = [];
+  function cancelRealign() { realign.forEach(clearTimeout); realign = []; }
+  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, cancelRealign, { passive: true }); });
   function route(smooth) {
+    cancelRealign();
     var id = decodeURIComponent((location.hash || '').slice(1));
     var target = id && id !== 'home' ? document.getElementById(id) : null;
     var pg = target ? (pageOf(target) || home) : home;
     var changed = pg.hidden;
     show(pg);
     if (target && target !== pg && !(target.classList && target.classList.contains('page'))) {
+      if (target.tagName === 'DETAILS') target.open = true;
       var go = function (b) {
-        var y = target.getBoundingClientRect().top + window.pageYOffset - 70;
-        window.scrollTo({ top: Math.max(0, y), behavior: b });
+        var y = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offsetFor(target));
+        if (b === 'smooth') window.scrollTo({ top: y, behavior: 'smooth' }); else jump(y);
       };
-      setTimeout(function () { go(changed ? 'auto' : (smooth ? 'smooth' : 'auto')); }, changed ? 30 : 0);
+      setTimeout(function () { go(!changed && smooth ? 'smooth' : 'jump'); }, changed ? 30 : 0);
       if (changed) {
         // 页面里的图片晚于滚动加载，会把目标往下推；稳定后再对准一次
-        [400, 1200].forEach(function (t) { setTimeout(function () { if (Math.abs(target.getBoundingClientRect().top - 70) > 8) go('auto'); }, t); });
+        realign = [400, 1200].map(function (t) { return setTimeout(function () { if (Math.abs(target.getBoundingClientRect().top - offsetFor(target)) > 8) go('jump'); }, t); });
       }
+    } else if (!changed && smooth) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      jump(0);
     }
     if (typeof onScroll === 'function') onScroll();
   }
@@ -4512,7 +4609,12 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
     var h = a.getAttribute('href');
-    if (h === location.hash) { e.preventDefault(); route(true); }
+    if (h === location.hash) { e.preventDefault(); route(true); return; }
+    // 跳到另一个页面：自己改地址并路由，避开浏览器原生锚点滚动（会按 scroll-behavior:smooth 从半截滑上来）
+    if (h.length < 2 || !history.pushState || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = decodeURIComponent(h.slice(1)), t = id === 'home' ? home : document.getElementById(id);
+    if (!t) return;
+    if ((pageOf(t) || home).hidden) { e.preventDefault(); history.pushState(null, '', h); route(false); }
   });
   window.bzdRoute = route;
   route(false);
