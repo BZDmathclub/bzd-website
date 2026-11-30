@@ -182,6 +182,41 @@ a { color:inherit; }
 .fb-tl b { color:var(--ink); }
 .fb-y { font-weight:800; color:var(--brand); }
 
+/* 获奖报喜 */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.fbf { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
+.fbf-b { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink-2); font:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:border-color .2s, color .2s, background .2s; }
+.fbf-b i { font-style:normal; font-weight:600; color:var(--ink-3); }
+.fbf-b:hover { border-color:var(--brand); color:var(--ink); }
+.fbf-b[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+.fbf-b[aria-pressed="true"] i { color:#c7d2e6; }
+.fbf-b:focus-visible, .fbq-link:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.fbq-grid { columns:3 300px; column-gap:16px; }
+.fbq-grid.is-js { columns:auto; display:flex; align-items:flex-start; gap:16px; }
+.fbq-col { flex:1 1 0; min-width:0; }
+.fbq { break-inside:avoid; margin:0 0 16px; padding:20px 20px 18px; background:#fff; border:1px solid var(--line); border-radius:var(--r-panel); }
+.fbq[hidden] { display:none; }
+.fbq-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:0 0 14px; font-size:13px; color:var(--ink-3); }
+.fbq-a { font-size:16px; font-weight:800; color:var(--brand); }
+.fbq-a.is-plain { color:var(--ink); }
+.fbq-chat { display:flex; flex-direction:column; gap:6px; }
+.fbq-chat p { margin:0; max-width:88%; padding:8px 12px; border-radius:4px 12px 12px 12px; background:var(--band); color:var(--ink); font-size:14.5px; line-height:1.7; align-self:flex-start; word-break:break-word; }
+.fbq-chat p.bzd { align-self:flex-end; border-radius:12px 4px 12px 12px; background:#e3ecf9; color:var(--ink-2); }
+.fbq-q { margin:0; padding:2px 0 2px 14px; border-left:3px solid var(--line); }
+.fbq-q p { margin:0; font-size:14.5px; line-height:1.85; color:var(--ink); word-break:break-word; }
+.fbq-foot { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-top:12px; }
+.fbq-foot .btn[hidden] { display:none; }
+.fbq-link { padding:6px 0; font-size:15px; font-weight:700; color:var(--brand); text-decoration:none; }
+.fbq-link:hover { text-decoration:underline; }
+@media (max-width:860px) {
+  .fbf { flex-wrap:nowrap; overflow-x:auto; margin:0 -20px 22px; padding:0 20px 4px; scrollbar-width:none; }
+  .fbf::-webkit-scrollbar { display:none; }
+  .fbf-b { flex:none; }
+  .fbq-grid { columns:1; }
+  .fbq { padding:18px 16px 16px; }
+  .fbq-foot .btn { flex:1 1 100%; }
+}
+
 /* 页脚 */
 .ft { background:#0b1324; color:#94a3b8; }
 .ft-inner { max-width:1200px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:240px 1fr; gap:48px; }
@@ -1260,16 +1295,64 @@ a { color:inherit; }
   <header class="phead">
     <nav class="phead-crumb" aria-label="当前位置"><a href="#home">首页</a><span aria-hidden="true">/</span><span>助攻反馈</span></nav>
     <h1 class="phead-t" id="fb-t">助攻反馈</h1>
-    <p class="phead-s">个人成绩、指导成绩与教学履历</p>
+    <p class="phead-s">学员获奖报喜、个人成绩与教学履历</p>
   </header>
   <nav class="ptabs" aria-label="页内导航"><div class="ptabs-in"><a href="#fb-awards">获奖报喜</a><a href="#fb-me">自我介绍</a><a href="#fb-teach">课程履历</a></div></nav>
 <section class="sec" id="feedback" aria-labelledby="fb-t">
 
   <div class="fb-block" id="fb-awards">
     <h2 class="fb-h">获奖报喜与学员感谢</h2>
-    <div class="fb-empty">
-      <p>学员获奖报喜与感谢正在整理，近期上线。</p>
-      <a class="btn btn-line" href="https://docs.qq.com/doc/p/9d1a172fee336af91e6ac7a0793dd296895c3619?nlc=1" target="_blank" rel="noopener">查看往期助攻反馈表 ↗</a>
+    <p class="fb-lead">学员聊天记录文字版，按赛事整理，已隐去昵称。气泡在左为学员，在右为 BZD 回复；未标明说话人的记录按原话整段展示。</p>
+    <div class="fbf" role="group" aria-label="按赛事筛选"><button type="button" class="fbf-b" data-g="all" aria-pressed="true">全部<i></i></button><button type="button" class="fbf-b" data-g="gs" aria-pressed="false">国赛<i></i></button><button type="button" class="fbf-b" data-g="ms" aria-pressed="false">美赛<i></i></button><button type="button" class="fbf-b" data-g="ap" aria-pressed="false">亚太杯<i></i></button><button type="button" class="fbf-b" data-g="md" aria-pressed="false">MathorCup<i></i></button><button type="button" class="fbf-b" data-g="rz" aria-pressed="false">认证杯<i></i></button><button type="button" class="fbf-b" data-g="hs" aria-pressed="false">华数杯国际赛<i></i></button><button type="button" class="fbf-b" data-g="qt" aria-pressed="false">其他赛事<i></i></button><button type="button" class="fbf-b" data-g="hp" aria-pressed="false">好评与咨询<i></i></button></div>
+    <div class="fbq-grid" id="fbq-grid">
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">国一</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>学长，国一</p><p class="stu"><span class="sr-only">学员：</span>感谢老师和学长学姐们的帮助，太靠谱了</p><p class="stu"><span class="sr-only">学员：</span>明年我一定向学弟学妹们推荐</p><p class="stu"><span class="sr-only">学员：</span>国一的话，你保研应该稳了吧</p><p class="stu"><span class="sr-only">学员：</span>加分直接拉满了</p><p class="bzd"><span class="sr-only">BZD：</span>恭喜🎉</p></div></figure>
+      <figure class="fbq" data-g="ap"><figcaption class="fbq-h"><b class="fbq-a">一等奖</b><span>亚太杯 APMCM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>@BZD 数模社 感谢助攻，亚太杯一等奖</p></div></figure>
+      <figure class="fbq" data-g="ms"><figcaption class="fbq-h"><b class="fbq-a">M 奖</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>学长，参考了限量论文拿了 M 奖</p><p class="bzd"><span class="sr-only">BZD：</span>可以的，恭喜哟🎉</p></div></figure>
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">国二</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>学弟可以看看你们是什么奖喔</p><p class="stu"><span class="sr-only">学员：</span>是国二！！！</p><p class="stu"><span class="sr-only">学员：</span>🥳努力终于没白费，感谢老师</p><p class="stu"><span class="sr-only">学员：</span>国二🥳</p><p class="stu"><span class="sr-only">学员：</span>多亏老师了</p></div></figure>
+      <figure class="fbq" data-g="md"><figcaption class="fbq-h"><b class="fbq-a">一等奖</b><span>MathorCup 妈杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>老哥</p><p class="stu"><span class="sr-only">学员：</span>你猜我几等奖？</p><p class="bzd"><span class="sr-only">BZD：</span>那一。？</p><p class="stu"><span class="sr-only">学员：</span>哈哈哈哈哈哈哈哈对</p><p class="stu"><span class="sr-only">学员：</span>不可思议</p><p class="stu"><span class="sr-only">学员：</span>我认证 + 妈妈杯双开</p></div></figure>
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">国一</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>学妹 看到你们好像是国一🎉🎉</p><p class="bzd"><span class="sr-only">BZD：</span>恭喜恭喜👍👍</p><p class="stu"><span class="sr-only">学员：</span>是嘟哈</p><p class="stu"><span class="sr-only">学员：</span>运气比较好🥹🥹</p><p class="stu"><span class="sr-only">学员：</span>感谢老师的指导</p></div></figure>
+      <figure class="fbq" data-g="ms"><figcaption class="fbq-h"><b class="fbq-a">H 奖 · M 奖</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>h 奖</p><p class="stu"><span class="sr-only">学员：</span>感谢</p><p class="stu"><span class="sr-only">学员：</span>感谢 bzd 老师🙏🙏🙏</p><p class="stu"><span class="sr-only">学员：</span>m 奖，感谢 bzd 老师，文科组小白第一次参加，非常感谢</p></div></figure>
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">国一</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>您好</p><p class="bzd"><span class="sr-only">BZD：</span>论文的整体水平在国二，去年的限量版本，国一，国二…</p><p class="stu"><span class="sr-only">学员：</span>我们这组获得了国一</p><p class="stu"><span class="sr-only">学员：</span>感谢你们的限量论文</p></div></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">论文指导</b><span>论文修改</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>我从你的对话总结出来就是摘要要写结果，然后图表注释颠倒，题目不能出现顿号，结果不能直接截图，然后表画得不行，最后就是需要有自己的思想</p><p class="stu"><span class="sr-only">学员：</span>麻烦你了，我基本上知道自己的错误了，谢谢啦</p><p class="bzd"><span class="sr-only">BZD：</span>好的🌹</p><p class="stu"><span class="sr-only">学员：</span>太负责了，再次感谢🙏🙏</p></div></figure>
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">省一</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>老大，我这次拿了省一，第一次参加高教杯数模，感谢老大</p></div></figure>
+      <figure class="fbq" data-g="qt"><figcaption class="fbq-h"><b class="fbq-a">一等奖</b><span>东三省数学建模联赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>谢谢老师，东三省赛得了一等奖</p><p class="bzd"><span class="sr-only">BZD：</span>本来就是你应得的。</p><p class="stu"><span class="sr-only">学员：</span>谢谢</p><p class="stu"><span class="sr-only">学员：</span>请问打钉杯有含金量嘛</p><p class="bzd"><span class="sr-only">BZD：</span>嗯，还行</p></div></figure>
+      <figure class="fbq" data-g="rz"><figcaption class="fbq-h"><b class="fbq-a is-plain">一阶段</b><span>认证杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>确实，按照哥的思路做的，差一分就二等，相当于包二等奖了🥺🥺</p><p class="stu"><span class="sr-only">学员：</span>希望二阶段能搞一个二等奖</p><p class="stu"><span class="sr-only">学员：</span>群主老哥思路很清晰，就希望等题目后老哥说一下二阶段选什么题目，我好跟着选</p></div></figure>
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">国一</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>可以的</p><p class="bzd"><span class="sr-only">BZD：</span>国一吗👍👍</p><p class="stu"><span class="sr-only">学员：</span>国一</p></div></figure>
+      <figure class="fbq" data-g="gs"><figcaption class="fbq-h"><b class="fbq-a">国二</b><span>国赛 · 高教社杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>老师！国二！！！</p><p class="bzd"><span class="sr-only">BZD：</span>太厉害了</p><p class="stu"><span class="sr-only">学员：</span>可以的</p><p class="stu"><span class="sr-only">学员：</span>祝贺！！！</p><p class="stu"><span class="sr-only">学员：</span>老师指导的好👍👍</p></div></figure>
+      <figure class="fbq" data-g="ms"><figcaption class="fbq-h"><b class="fbq-a">F 奖</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>学姐，那还是把这个宝贵的机会留给其他同学吧，很抱歉浪费了学姐的时间🌹</p><p class="stu"><span class="sr-only">学员：</span>学姐，我们自己拿了 F 奖🥳</p><p class="bzd"><span class="sr-only">BZD：</span>我去</p><p class="bzd"><span class="sr-only">BZD：</span>强呀</p><p class="stu"><span class="sr-only">学员：</span>很满意了👍👍👍</p><p class="bzd"><span class="sr-only">BZD：</span>第一次呀</p></div></figure>
+      <figure class="fbq" data-g="ms"><figcaption class="fbq-h"><b class="fbq-a">M 奖</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>成绩出来了</p><p class="stu"><span class="sr-only">学员：</span>美赛 M</p><p class="bzd"><span class="sr-only">BZD：</span>恭喜哟🌹🌹</p></div></figure>
+      <figure class="fbq" data-g="ms"><figcaption class="fbq-h"><b class="fbq-a">M 奖</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>语文建模 M 奖</p><p class="stu"><span class="sr-only">学员：</span>选哪个最简单的题</p><p class="stu"><span class="sr-only">学员：</span>选的那个灯笼鱼（好像是这个）</p></div></figure>
+      <figure class="fbq" data-g="ms"><figcaption class="fbq-h"><b class="fbq-a is-plain">赛中更新</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="bzd"><span class="sr-only">BZD：</span>后续资料会逐步在里面更新哈，今天会更一部分，明天会更完哈，麻烦耐心等待哈🌹</p><p class="stu"><span class="sr-only">学员：</span>好的</p></div></figure>
+      <figure class="fbq" data-g="ap"><figcaption class="fbq-h"><b class="fbq-a">二等奖</b><span>亚太杯 APMCM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>李老师，亚太拿了二等奖，谢谢老师哩🌹🌹🌹</p></div></figure>
+      <figure class="fbq" data-g="ap"><figcaption class="fbq-h"><b class="fbq-a">获奖</b><span>亚太杯 APMCM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>辛苦了</p><p class="bzd"><span class="sr-only">BZD：</span>哈哈哈，谢谢啦</p><p class="bzd"><span class="sr-only">BZD：</span>不过真的很感谢你哦</p><p class="stu"><span class="sr-only">学员：</span>我就借鉴了一下思路</p><p class="stu"><span class="sr-only">学员：</span>然后没想到就真获奖了</p></div></figure>
+      <figure class="fbq" data-g="md"><figcaption class="fbq-h"><b class="fbq-a">一等奖</b><span>MathorCup 妈杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>@BZD 数模社 一等😆</p><p class="bzd"><span class="sr-only">BZD：</span>我还在找你们</p><p class="stu"><span class="sr-only">学员：</span>这个还有决赛吗</p><p class="bzd"><span class="sr-only">BZD：</span>没有了，没有</p><p class="bzd"><span class="sr-only">BZD：</span>就是把你们这篇论文重新评审一下就可以</p><p class="stu"><span class="sr-only">学员：</span>那这个全国大概啥奖</p><p class="bzd"><span class="sr-only">BZD：</span>就是一二三</p></div></figure>
+      <figure class="fbq" data-g="md"><figcaption class="fbq-h"><b class="fbq-a">省二</b><span>MathorCup 妈杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>学长我妈杯省二</p><p class="bzd"><span class="sr-only">BZD：</span>看见光了</p><p class="bzd"><span class="sr-only">BZD：</span>这就是已经开始进门了</p></div></figure>
+      <figure class="fbq" data-g="md"><figcaption class="fbq-h"><b class="fbq-a">省二</b><span>MathorCup 妈杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>哥出结果了</p><p class="bzd"><span class="sr-only">BZD：</span>What happened?</p><p class="stu"><span class="sr-only">学员：</span>省二🥳🥳</p><p class="stu"><span class="sr-only">学员：</span>没办法🥳🥳</p><p class="stu"><span class="sr-only">学员：</span>江苏太卷了</p><p class="stu"><span class="sr-only">学员：</span>非常之悲伤🥳</p><p class="stu"><span class="sr-only">学员：</span>哥问你个问题呗</p></div></figure>
+      <figure class="fbq" data-g="rz"><figcaption class="fbq-h"><b class="fbq-a">一等奖</b><span>认证杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>看了看思路</p><p class="stu"><span class="sr-only">学员：</span>拿了 1 等😆</p><p class="stu"><span class="sr-only">学员：</span>模型没问题的</p></div></figure>
+      <figure class="fbq" data-g="rz"><figcaption class="fbq-h"><b class="fbq-a">研究生组二等奖</b><span>认证杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>老哥，我来报喜了，研究生组二等奖</p><p class="stu"><span class="sr-only">学员：</span>认证杯</p></div></figure>
+      <figure class="fbq" data-g="rz"><figcaption class="fbq-h"><b class="fbq-a">二等奖</b><span>认证杯 / 华中杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>二等</p><p class="stu"><span class="sr-only">学员：</span>还行</p><p class="stu"><span class="sr-only">学员：</span>属于是在群主的基础上去扩展的</p><p class="stu"><span class="sr-only">学员：</span>确实有点说法的</p></div></figure>
+      <figure class="fbq" data-g="hs"><figcaption class="fbq-h"><b class="fbq-a">M 奖</b><span>华数杯国际赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>有奖就行了</p><p class="stu"><span class="sr-only">学员：</span>还得是学长 M 又拿下了🥳</p><p class="bzd"><span class="sr-only">BZD：</span>这么厉害啊</p></div></figure>
+      <figure class="fbq" data-g="hs"><figcaption class="fbq-h"><b class="fbq-a">M 奖</b><span>华数杯国际赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>我自己做了一份 M</p><p class="stu"><span class="sr-only">学员：</span>我两个队友接了一份 M</p></div></figure>
+      <figure class="fbq" data-g="hs"><figcaption class="fbq-h"><b class="fbq-a">冲击 O 奖</b><span>华数杯国际赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>没拿到 O 奖😭😭😭</p><p class="bzd"><span class="sr-only">BZD：</span>那也很厉害了呀</p></div></figure>
+      <figure class="fbq" data-g="qt"><figcaption class="fbq-h"><b class="fbq-a">M 奖</b><span>数维杯国际赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>用你的资料 得了 M 奖</p><p class="stu"><span class="sr-only">学员：</span>确实好用</p><p class="bzd"><span class="sr-only">BZD：</span>还是你们自己的实力硬</p><p class="stu"><span class="sr-only">学员：</span>我们也是 m</p></div></figure>
+      <figure class="fbq" data-g="qt"><figcaption class="fbq-h"><b class="fbq-a">省二</b><span>数模竞赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>各位老师，出结果了，省二，谢谢各位老师的指导</p></div></figure>
+      <figure class="fbq" data-g="qt"><figcaption class="fbq-h"><b class="fbq-a">省二</b><span>数模竞赛</span></figcaption><blockquote class="fbq-q"><p>这个是个初稿</p><p>好的</p><p>因为改动了那个模型算法么</p><p>可以的，排版不错</p><p>赏心悦目</p><p>感谢同学们的努力，感谢老师的付出，预祝大家取得好成绩！❤️</p><p>是省二</p><p>也算可以了虽然有点遗憾吧</p></blockquote></figure>
+      <figure class="fbq" data-g="qt"><figcaption class="fbq-h"><b class="fbq-a">校赛二等奖</b><span>校赛</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>校赛成绩出来了，二等奖，然后后面学校应该会有个汇报的要求</p></div></figure>
+      <figure class="fbq" data-g="qt"><figcaption class="fbq-h"><b class="fbq-a">已拿奖</b><span>数模竞赛</span></figcaption><blockquote class="fbq-q"><p>已拿奖，感谢啦</p><p>不错😁</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">老学员推荐</b></figcaption><blockquote class="fbq-q"><p>我之前在老大那里上课</p><p>老大推荐你们</p><p>所以我信你们</p><p>感谢老大，一定给你伺候好喽</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">美赛预约</b><span>美赛 MCM/ICM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>老师，你美赛的时候有时间吗？可以帮忙辅导一下。</p><p class="stu"><span class="sr-only">学员：</span>这次比赛挺关键的，所以想做的更好，拿一个好的奖。</p><p class="stu"><span class="sr-only">学员：</span>哦哦那太好啦，我争取在咱们的帮助下整个大奖，我已经学了两个月了，下次为咱们争光，等我好消息哈🥰，我到时候赛中的话我能提问问题嘛</p><p class="stu"><span class="sr-only">学员：</span>哦哦谢谢哥啦，毕竟是一年才弄一次我还是特别认真的，很珍惜这次机会，那我到时候再来叭</p></div></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">复购</b><span>电工杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>学长，你后面会做电工杯吗</p><p class="stu"><span class="sr-only">学员：</span>感觉你做的真的特别好</p><p class="bzd"><span class="sr-only">BZD：</span>会的会的。</p></div></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">复购</b><span>电工杯</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>电工杯再来你这买</p></div></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">感谢</b></figcaption><blockquote class="fbq-q"><p>嘿嘿</p><p>感谢</p><p>不枉费期间的努力</p><p>感谢，后面有别的美赛什么的比赛再支持你</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">感谢</b></figcaption><blockquote class="fbq-q"><p>感谢老板理解，老板建模顺利！</p><p>你们也是 辛苦了</p><p>🌹</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">答疑</b></figcaption><blockquote class="fbq-q"><p>你这个赛区其实还好，倒不至于这么严格，但是扣分是避免不了的了。</p><p>好滴 感谢老大解惑🙏</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">好评</b></figcaption><blockquote class="fbq-q"><p>up 请问你有出那些找叫数据的视频不</p><p>主要是信任你 跟你视频看过来的</p><p>那我先看看这个吧</p><p>感谢</p><p>妥妥 那老哥 先忙</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">好评</b></figcaption><blockquote class="fbq-q"><p>好的好的</p><p>你也太好🥹</p><p>好的 你好负责啊🥹</p></blockquote></figure>
+      <figure class="fbq" data-g="hp"><figcaption class="fbq-h"><b class="fbq-a is-plain">咨询</b><span>亚太杯 APMCM</span></figcaption><div class="fbq-chat"><p class="stu"><span class="sr-only">学员：</span>请问一下亚太会有助攻资料吗</p><p class="bzd"><span class="sr-only">BZD：</span>有的</p><p class="stu"><span class="sr-only">学员：</span>好的好的</p></div></figure>
+    </div>
+    <div class="fbq-foot">
+      <button type="button" class="btn btn-line" id="fbq-more" hidden>展开全部</button>
+      <a class="fbq-link" href="https://docs.qq.com/doc/p/9d1a172fee336af91e6ac7a0793dd296895c3619?nlc=1" target="_blank" rel="noopener">往期助攻反馈表 ↗</a>
     </div>
   </div>
 
@@ -4618,6 +4701,62 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d
   });
   window.bzdRoute = route;
   route(false);
+})();
+
+/* ---- 助攻反馈：获奖报喜筛选 + 展开 ---- */
+(function () {
+  var grid = document.getElementById('fbq-grid'), more = document.getElementById('fbq-more');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.fbq'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.fbf-b'));
+  var LIMIT = 12, group = 'all', open = false;
+  chips.forEach(function (b) {
+    var g = b.getAttribute('data-g');
+    var n = g === 'all' ? cards.length : cards.filter(function (c) { return c.getAttribute('data-g') === g; }).length;
+    b.querySelector('i').textContent = n;
+    if (!n) b.hidden = true;
+  });
+  // 瀑布流：按顺序从左到右，每张放进当前最矮的一列（无脚本时退回 CSS 多栏，卡片照样全显示）
+  var cols = [], nCols = 0, lastShown = [], laidW = 0;
+  function colCount() { var w = grid.clientWidth; return w >= 940 ? 3 : (w >= 620 ? 2 : 1); }
+  function layout(shown) {
+    var n = colCount();
+    laidW = grid.clientWidth;
+    if (n !== nCols) {
+      nCols = n; cols = [];
+      grid.classList.add('is-js');
+      grid.textContent = '';
+      for (var i = 0; i < n; i++) { var d = document.createElement('div'); d.className = 'fbq-col'; grid.appendChild(d); cols.push(d); }
+    }
+    cols.forEach(function (c) { c.textContent = ''; });
+    shown.forEach(function (c) {
+      var t = cols[0];
+      for (var i = 1; i < cols.length; i++) if (cols[i].offsetHeight < t.offsetHeight - 1) t = cols[i];
+      t.appendChild(c);
+    });
+    cards.forEach(function (c) { if (c.hidden) cols[0].appendChild(c); });
+  }
+  function render() {
+    var list = cards.filter(function (c) { return group === 'all' || c.getAttribute('data-g') === group; });
+    cards.forEach(function (c) { c.hidden = true; });
+    list.forEach(function (c, i) { c.hidden = !open && i >= LIMIT; });
+    lastShown = list.filter(function (c) { return !c.hidden; });
+    layout(lastShown);
+    var rest = list.length - LIMIT;
+    more.hidden = open || rest <= 0;
+    more.textContent = '展开全部（还有 ' + rest + ' 条）';
+    chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === group)); });
+  }
+  chips.forEach(function (b) { b.addEventListener('click', function () { group = b.getAttribute('data-g'); open = false; render(); }); });
+  more.addEventListener('click', function () { open = true; render(); });
+  render();
+  // 助攻反馈页隐藏时量不到宽高（全是 0）；页面显示出来或宽度跨档时再按实际尺寸重排
+  function maybeRelayout() {
+    if (!grid.clientWidth) return;
+    if (!laidW || colCount() !== nCols) { nCols = 0; layout(lastShown); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(maybeRelayout).observe(grid);
+  else window.addEventListener('resize', maybeRelayout);
 })();
 
 /* ---- 首屏赛事状态：读 kb 公开接口；无数据或失败时保留默认文字 ---- */
