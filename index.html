@@ -139,6 +139,19 @@ a { color:inherit; }
   letter-spacing:2px; margin-top:2px;
 }
 
+/* ---------- QUICKNAV 快捷导航 ---------- */
+.quicknav-wrap { background:#fff; border-bottom:1px solid var(--border); }
+.quicknav { max-width:1200px; margin:0 auto; padding:18px 24px; display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+.qn-item { display:flex; flex-direction:column; align-items:center; gap:7px; padding:16px 8px; text-decoration:none; border-radius:12px; border:1.5px solid var(--border); background:#f8faff; transition:border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+.qn-item:hover { border-color:var(--blue-light); background:var(--blue-bg); transform:translateY(-2px); box-shadow:0 8px 20px rgba(10,45,110,.10); }
+.qn-icon { font-size:26px; line-height:1; }
+.qn-label { font-size:14px; font-weight:800; color:var(--blue-deep); }
+@media (max-width:640px) {
+  .quicknav { grid-template-columns:repeat(3,1fr); gap:10px; padding:14px; }
+  .qn-item { padding:13px 6px; }
+  .qn-icon { font-size:22px; }
+  .qn-label { font-size:12.5px; }
+}
 /* ---------- SECTION COMMON ---------- */
 .section { max-width:1200px; margin:0 auto; padding:80px 24px; }
 .section-bg-wrap { background:#fff; border-top:1px solid var(--border); }
@@ -391,124 +404,6 @@ a { color:inherit; }
   border-top:1.5px dashed var(--border);
   padding-top:18px;
 }
-/* ---------- AGENT (教师招募) ---------- */
-.nr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;padding:20px;}
-.res-sub-head{display:flex;align-items:center;gap:11px;margin:26px 0 0;padding:0 4px;}
-.res-sub-head::before{content:"";flex:0 0 4px;height:21px;border-radius:2px;background:var(--gold);}
-.res-sub-title { white-space:nowrap; }
-.res-sub-note { font-size:12px; color:var(--text-light); }
-@media(max-width:640px){ .res-sub-head:has(.res-sub-note){ flex-wrap:wrap; } .res-sub-note{ flex-basis:100%; padding-left:15px; } }
-.nr-card-in .nr-card-sub { color:#b45309; }
-.nr-card-buy { border-color:#f3c9b8 !important; background:#fff7f3 !important; }
-.nr-card-buy .nr-card-sub { color:var(--accent); font-weight:800; }
-.res-sub-title{font-size:19px;font-weight:900;color:var(--blue-deep);letter-spacing:1px;margin:0;}
-@media(max-width:640px){ .res-sub-title{font-size:17px;} .nr-grid{padding:14px 4px;gap:12px;} }
-.agent-section { background:var(--blue-bg); }
-.agent-wrap { max-width:860px; margin:0 auto; }
-.agent-intro { font-size:15px; color:var(--text-main); line-height:1.9; margin-bottom:28px; }
-.agent-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px; }
-@media(max-width:640px){ .agent-grid{ grid-template-columns:1fr; } }
-.agent-box { background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:20px 22px; }
-.agent-box-title { font-size:15px; font-weight:900; color:var(--blue-deep); margin-bottom:12px; letter-spacing:1px; }
-.agent-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px; }
-.agent-list li { font-size:13.5px; color:var(--text-main); padding-left:18px; position:relative; line-height:1.6; }
-.agent-list li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:900; }
-.agent-how { background:#fff; border:1.5px solid var(--gold); border-radius:12px; padding:18px 22px; font-size:14px; color:var(--text-main); line-height:1.8; }
-.agent-how strong { color:var(--blue-deep); }
-.teach-block{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:16px;}
-.teach-h{font-weight:800;color:var(--blue-deep);font-size:15px;margin-bottom:9px;}
-.teach-block p{margin:0;font-size:14px;color:var(--text-main);line-height:1.9;}
-.teach-block ul{margin:0;padding-left:20px;font-size:14px;color:var(--text-main);line-height:2;}
-.teach-block li{margin-bottom:5px;}
-.teach-block li:last-child{margin-bottom:0;}
-.teach-block b{color:var(--blue-deep);}
-.teach-block .money{color:var(--accent);font-weight:800;}
-@media(max-width:640px){ .teach-block{padding:15px 16px;} .teach-block ul{line-height:1.9;} }
-.paper-preview-title {
-  font-size:14px; font-weight:900;
-  color:var(--blue-deep);
-  margin-bottom:6px;
-  letter-spacing:1px;
-}
-.paper-preview-title::before {
-  content:''; display:inline-block;
-  width:4px; height:14px;
-  background:var(--blue-mid);
-  border-radius:2px;
-  margin-right:8px;
-  vertical-align:-2px;
-}
-.paper-preview-desc {
-  color:var(--text-sub);
-  font-size:12.5px;
-  line-height:1.7;
-  margin-bottom:14px;
-}
-.paper-preview-desc strong { color:var(--accent); }
-.paper-preview-desc em {
-  font-style:normal; color:var(--blue-mid); font-weight:700;
-}
-.paper-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-.paper-item {
-  background:var(--blue-bg);
-  border:1.5px solid var(--border);
-  border-radius:8px;
-  overflow:hidden;
-  transition:all .25s;
-  cursor:zoom-in;
-}
-.paper-item:hover {
-  border-color:var(--blue-light);
-  transform:translateY(-3px);
-  box-shadow:0 12px 28px rgba(10,45,110,.14);
-}
-.paper-item img {
-  width:100%; height:auto;
-  display:block;
-  border-bottom:1px solid var(--border);
-}
-.paper-item-cap {
-  padding:10px 14px;
-  font-size:12.5px;
-  font-weight:700;
-  color:var(--blue-deep);
-  background:white;
-  text-align:center;
-  letter-spacing:1px;
-}
-
-/* 点击放大遮罩 */
-.lightbox {
-  display:none;
-  position:fixed; inset:0; z-index:200;
-  background:rgba(8,18,40,.92);
-  align-items:center; justify-content:center;
-  padding:30px; cursor:zoom-out;
-  backdrop-filter:blur(4px);
-}
-.lightbox.active { display:flex; }
-.lightbox img {
-  max-width:100%; max-height:100%;
-  border-radius:6px;
-  box-shadow:0 20px 60px rgba(0,0,0,.5);
-}
-.lightbox-close {
-  position:absolute; top:20px; right:30px;
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.25);
-  color:white;
-  width:42px; height:42px;
-  border-radius:50%;
-  font-size:20px; font-weight:900;
-  display:flex; align-items:center; justify-content:center;
-  cursor:pointer;
-}
-.lightbox-close:hover { background:rgba(255,255,255,.2); }
-
 /* ---------- SCHEDULE TABLE ---------- */
 .schedule-section { background:var(--blue-bg); }
 .schedule-wrap {
@@ -1409,7 +1304,6 @@ a { color:inherit; }
       <li><a href="#members">数模知识库</a></li>
       <li><a href="#guide">使用指南</a></li>
       <li><a href="#archive">往期资料</a></li>
-      <li><a href="#agent">教师招募</a></li>
       <li><a href="#contact">联系我们</a></li>
     </ul>
     <button class="nav-hamburger" aria-label="菜单" aria-expanded="false">
@@ -1474,6 +1368,18 @@ a { color:inherit; }
     </div>
   </div>
 </section>
+
+<!-- 快捷导航 -->
+<div class="quicknav-wrap">
+  <div class="quicknav">
+    <a class="qn-item" href="#national-resources"><span class="qn-icon">📚</span><span class="qn-label">竞赛资料</span></a>
+    <a class="qn-item" href="#redeem"><span class="qn-icon">🎁</span><span class="qn-label">资料领取</span></a>
+    <a class="qn-item" href="#members"><span class="qn-icon">📖</span><span class="qn-label">数模知识库</span></a>
+    <a class="qn-item" href="https://docs.qq.com/doc/p/9d1a172fee336af91e6ac7a0793dd296895c3619?nlc=1" target="_blank" rel="noopener"><span class="qn-icon">📝</span><span class="qn-label">助攻反馈</span></a>
+    <a class="qn-item" href="#archive"><span class="qn-icon">🗂️</span><span class="qn-label">往期资料</span></a>
+    <a class="qn-item" href="#contact"><span class="qn-icon">💬</span><span class="qn-label">联系我们</span></a>
+  </div>
+</div>
 
 <!-- COMPETITIONS -->
 <div class="section-bg-wrap">
@@ -5583,45 +5489,6 @@ a { color:inherit; }
     </div>
   </div>
 </section>
-
-<!-- AGENT 教师招募 -->
-<div class="section-bg-wrap agent-section">
-<section class="section" id="agent">
-  <div class="section-head">
-    <div class="section-tag">JOIN US</div>
-    <h2 class="section-title">🔥 线下数学建模课题教师招募 · 兼职</h2>
-  </div>
-  <div class="agent-wrap">
-
-    <div class="teach-block">
-      <div class="teach-h">✅ 应聘要求</div>
-      <p>拥有 <b>国赛 / 美赛 / 华为杯</b> 等数模竞赛获奖经历，熟悉建模思路、代码实现与论文撰写。</p>
-    </div>
-
-    <div class="teach-block">
-      <div class="teach-h">📌 工作内容</div>
-      <p>线下备赛辅导、模型思路指导、论文润色修改，时间灵活，工作地点：<b>上海闵行区</b>。</p>
-    </div>
-
-    <div class="teach-block">
-      <div class="teach-h">💰 薪酬福利</div>
-      <ul>
-        <li><b>日常授课：</b><span class="money">200 元 / 小时</span></li>
-        <li><b>带队参赛奖金</b>（带队参加正式竞赛）：未获奖 <span class="money">3000</span>｜三等奖 <span class="money">6000</span>｜二等奖 <span class="money">9000</span>｜一等奖 <span class="money">12000</span></li>
-        <li><b>课题项目奖金</b>（完成数模课题，无需参赛）：<span class="money">3000 元 / 每位学生</span> —— 1 人组 3000｜2 人组 6000｜3 人组 9000</li>
-        <li><b>内推介绍费：</b>推荐符合条件同学入职，拿内推介绍费！</li>
-      </ul>
-    </div>
-
-    <div class="agent-how">
-      <strong>有意可 ＋V：</strong><code style="background:#f8faff;border:1px solid var(--border);padding:2px 10px;border-radius:5px;font-weight:700;color:var(--accent);user-select:all;">bzdsxjm520</code>
-      <button type="button" onclick="copyText('bzdsxjm520',this)" style="margin-left:8px;padding:2px 10px;font-size:11px;font-weight:700;color:var(--blue-mid);background:#fff;border:1.5px solid var(--blue-mid);border-radius:5px;cursor:pointer;">复制</button>
-      —— 请简述参赛经历 + 获奖项
-    </div>
-  </div>
-</section>
-</div>
-
 
 <!-- CONTACT -->
 <section class="section contact-section" id="contact">
