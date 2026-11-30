@@ -225,20 +225,26 @@ a { color:inherit; }
 .mcm-p em { font-style:normal; font-size:14.5px; font-weight:700; color:var(--ink); }
 .mcm-tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-panel); overflow:hidden; }
 .mcm-t { display:flex; flex-direction:column; gap:6px; padding:20px 18px; background:#fff; }
-.mcm-t-h { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:4px; }
-.mcm-t-h b { font-size:17px; font-weight:800; color:var(--ink); }
-.mcm-t-h span { font-size:13px; font-weight:700; color:var(--ink-3); white-space:nowrap; }
+.mcm-t-h { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px; margin-bottom:2px; }
+.mcm-t-h > b { font-size:17px; font-weight:800; color:var(--ink); }
+.mcm-price { font-size:13px; font-weight:700; color:var(--ink-3); white-space:nowrap; }
+.mcm-price b { font-size:22px; font-weight:800; color:var(--ink); }
+.mcm-price s { margin-left:4px; font-weight:600; color:var(--ink-3); }
 .mcm-t p { margin:0; font-size:14px; line-height:1.75; color:var(--ink-2); }
+.mcm-t p.mcm-limit { font-size:12.5px; font-weight:700; color:#b45309; }
 .mcm-t p.mcm-ai { margin-top:auto; padding-top:6px; font-weight:800; color:var(--brand); }
 .mcm-t p.mcm-code { font-size:12.5px; color:var(--ink-3); }
+.mcm-buy { margin-top:10px; min-height:44px; padding:0 16px; font-size:15px; }
+.mcm-buy-off { display:flex; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:var(--r-btn); color:var(--ink-3); font-weight:700; }
 .mcm-note { margin:18px 0 0; font-size:14px; line-height:1.85; color:var(--ink-2); }
+.mcm-note b { color:var(--ink); }
 .mcm-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+@media (max-width:1080px) { .mcm-tiers { grid-template-columns:1fr 1fr; } }
 @media (max-width:860px) {
   .mcm-probs { grid-template-columns:repeat(3,1fr); gap:8px; }
   .mcm-tiers { grid-template-columns:1fr; }
   .mcm-actions .btn { flex:1 1 100%; }
 }
-
 /* 页脚 */
 .ft { background:#0b1324; color:#94a3b8; }
 .ft-inner { max-width:1200px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:240px 1fr; gap:48px; }
@@ -348,7 +354,8 @@ a { color:inherit; }
   background:rgba(255,255,255,.18);
   color:white; text-decoration:none;
   font-size:11.5px; font-weight:500;
-  padding:3px 10px; border-radius:12px;
+  display:inline-flex; align-items:center; min-height:32px;
+  padding:3px 12px; border-radius:16px;
   letter-spacing:.5px;
   border:1px solid rgba(255,255,255,.25);
   transition:all .2s;
@@ -1448,7 +1455,7 @@ a { color:inherit; }
 <section class="section" id="competitions">
   <div class="comp-grid">
 
-    <!-- 美赛 MCM/ICM（价格与购买链接开赛前补充；赛事卡片换届时整张替换） -->
+    <!-- 美赛 MCM/ICM（由 kv-backups/design/_mcm_card_patch.py 生成；换届时整张替换） -->
     <div class="comp-card open" id="comp-mcm" data-tab="美赛 MCM/ICM" style="grid-column:1/-1;">
       <div class="comp-card-head">
         <div class="comp-title-row">
@@ -1460,11 +1467,11 @@ a { color:inherit; }
       <div class="comp-card-body">
         <div class="comp-meta">北京时间 · MCM A / B / C + ICM D / E / F 共六道题 · 助攻资料在 <strong>数模知识库</strong> 按题查看，比赛期间持续更新</div>
         <div class="mcm-probs" aria-label="六道赛题类型"><div class="mcm-p"><b>A</b><span>MCM</span><em>连续型</em></div><div class="mcm-p"><b>B</b><span>MCM</span><em>离散型</em></div><div class="mcm-p"><b>C</b><span>MCM</span><em>数据洞察</em></div><div class="mcm-p"><b>D</b><span>ICM</span><em>运筹与网络</em></div><div class="mcm-p"><b>E</b><span>ICM</span><em>可持续发展</em></div><div class="mcm-p"><b>F</b><span>ICM</span><em>政策</em></div></div>
-        <div class="mcm-tiers"><div class="mcm-t"><div class="mcm-t-h"><b>免费分享版</b><span>免费</span></div><p>比赛期间在数模知识库开放，无需卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>基础版</b><span>开赛前公布</span></div><p>解题思路 + 求解代码 + 求解结果</p><p class="mcm-ai">AI 服务 四选一</p><p class="mcm-code">BZDSJ 开头卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>进阶版</b><span>开赛前公布</span></div><p>基础版全部内容 + 参考论文 + 大群答疑</p><p class="mcm-ai">AI 服务 四选二</p><p class="mcm-code">BZDSA 开头卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>完整版</b><span>开赛前公布</span></div><p>进阶版全部内容 + 完整版专属论文 + 售后小群答疑</p><p class="mcm-ai">AI 服务 四项全选</p><p class="mcm-code">BZDSF 开头卡密</p></div></div>
-        <p class="mcm-note">助攻题目、各版本价格与购买链接开赛前公布。文库会员赠兑换券 基础版×1 · 进阶版×1，智库会员赠 基础版×1 · 完整版×2，赛前 3 天起可在数模知识库兑换美赛资料。</p>
+        <div class="mcm-tiers"><div class="mcm-t"><div class="mcm-t-h"><b>免费分享版</b><span class="mcm-price">免费</span></div><p>比赛期间在数模知识库开放，无需卡密</p></div><div class="mcm-t"><div class="mcm-t-h"><b>基础版</b><span class="mcm-price">开赛前 1 天开放</span></div><p>写手解题提示词或内部 Skills + 100+ 种求解代码（Python，每问多种情况实现）+ 解题思路文档（非 AI 思路）+ 问题求解结果</p><p class="mcm-ai">AI 服务 四选一</p><p class="mcm-code">BZDSJ 开头卡密</p><span class="mcm-buy mcm-buy-off">开赛前 1 天开放购买</span></div><div class="mcm-t"><div class="mcm-t-h"><b>进阶版</b><span class="mcm-price"><b>66.66</b> 元</span></div><p class="mcm-limit">限量 35 份</p><p>基础版全部内容 + 2—5 篇论文（LaTeX 编译 PDF + Word）+ 大群答疑</p><p class="mcm-ai">AI 服务 四选二</p><p class="mcm-code">BZDSA 开头卡密</p><a class="btn btn-solid mcm-buy" href="https://mbd.pub/o/bread/YZaWmp1vZA==" target="_blank" rel="noopener">预定进阶版 ↗</a></div><div class="mcm-t"><div class="mcm-t-h"><b>完整版</b><span class="mcm-price"><b>75</b> 元 <s>125</s></span></div><p class="mcm-limit">限量 40 份 · 限时预定价</p><p>进阶版全部内容 + 完整版专属论文 + 小群答疑（20—30 队）</p><p class="mcm-ai">AI 服务 四项全选</p><p class="mcm-code">BZDSF 开头卡密</p><a class="btn btn-solid mcm-buy" href="https://mbd.pub/o/bread/YZaWmp1ubQ==" target="_blank" rel="noopener">预定完整版 ↗</a></div></div>
+        <p class="mcm-note">进阶版、完整版现已开放预定，基础版开赛前 1 天开放。购买后在「资料领取 → 领取权益」上传购买记录截图，领取卡密与 AI 服务。文库会员赠兑换券 基础版×1 · 进阶版×1，智库会员赠 基础版×1 · 完整版×2，赛前 3 天起可在数模知识库兑换美赛资料。网页无法下单可加客服微信 <b>bzdsxjm521</b>。</p>
         <div class="mcm-actions">
-          <a class="btn btn-solid" href="https://kb.bzdshumo.com/?entry=comp" target="_blank" rel="noopener">进入数模知识库 · 竞赛资料 ↗</a>
           <a class="btn btn-line" href="#redeem">已购买 · 领取卡密与 AI 服务</a>
+          <a class="btn btn-line" href="https://kb.bzdshumo.com/?entry=comp" target="_blank" rel="noopener">进入数模知识库 · 竞赛资料 ↗</a>
         </div>
       </div>
     </div>
