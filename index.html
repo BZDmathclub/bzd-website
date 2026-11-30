@@ -6,11 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>BZD 数模社 · 国内头部数学建模社群</title>
-<meta name="description" content="BZD 数模社 — 专注主流数模赛事的赛前培训、赛中思路/论文/代码助攻与赛后答疑。往届使用资料客户综合获奖率 74%+，覆盖美赛、国赛、华数杯、五一赛等 20+ 主流赛事。">
+<title>BZD 数模社 · 数学建模竞赛助攻与数模知识库</title>
+<meta name="description" content="BZD 数模社：数学建模竞赛赛中助攻与数模知识库。指导学员获美赛 F 奖×7、国一×3、国二×6，深圳杯前十、亚太杯前八；负责人参与国家级万人级数模竞赛命题与评审，CSIAM 终身会员。">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
-
 :root {
   --blue-deep:   #0c1d3e;
   --blue-mid:    #1c4e96;
@@ -26,12 +24,20 @@
   --text-light:  #64748b;
   --border:      #e2eaf6;
   --white:       #ffffff;
+  --ink:         #0f172a;
+  --ink-2:       #475569;
+  --ink-3:       #5b6b80;
+  --band:        #eef2f8;
+  --line:        #e5e9f0;
+  --brand:       #1c4e96;
+  --r-btn:       8px;
+  --r-panel:     16px;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
-  font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Segoe UI',sans-serif;
   background:var(--white);
   color:var(--text-main);
   line-height:1.7;
@@ -64,81 +70,153 @@ a { color:inherit; }
 }
 .nav-links a:hover { color:var(--blue-mid); }
 
-/* ---------- HERO ---------- */
-.hero {
-  background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-mid) 60%,var(--blue-light) 100%);
-  color:white;
-  padding:90px 24px 100px;
-  position:relative; overflow:hidden;
-}
-.hero::before {
-  content:''; position:absolute; inset:0;
-  background:
-    radial-gradient(circle at 18% 28%,rgba(255,255,255,.12) 0,transparent 40%),
-    radial-gradient(circle at 82% 72%,rgba(255,255,255,.08) 0,transparent 40%);
-}
-.hero-inner { max-width:1200px; margin:0 auto; position:relative; text-align:center; }
-.hero-logo {
-  width:128px; height:128px;
-  margin:0 auto 22px;
-  border-radius:24px;
-  background:white;
-  padding:8px;
-  box-shadow:0 12px 36px rgba(0,0,0,.28),
-             0 0 0 4px rgba(255,255,255,.08),
-             0 0 0 1px rgba(240,192,64,.4);
-  display:block;
-  object-fit:contain;
-  transition:transform .4s ease;
-}
-.hero-logo:hover { transform:rotate(-3deg) scale(1.04); }
-.hero-badge {
-  display:inline-block;
-  background:linear-gradient(90deg,var(--gold),var(--gold-light));
-  color:var(--blue-deep);
-  font-size:13px; font-weight:700;
-  padding:6px 18px; border-radius:20px;
-  margin-bottom:22px;
-}
-.hero h1 {
-  font-size:58px; font-weight:900;
-  letter-spacing:8px; margin-bottom:14px;
-  text-shadow:0 4px 24px rgba(0,0,0,.18);
-}
-.hero-slogan {
-  font-size:22px; font-weight:500;
-  letter-spacing:6px; color:#cfe0ff;
-  margin-bottom:14px;
-}
-.hero-desc {
-  font-size:15px; color:#b0c8ed;
-  max-width:760px; margin:0 auto 18px;
-  line-height:1.85;
-}
-.hero-highlight {
-  display:inline-block;
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(240,192,64,.5);
-  color:var(--gold-light);
-  font-weight:700;
-  padding:8px 22px; border-radius:30px;
-  margin-bottom:38px; font-size:14px;
-  letter-spacing:1px;
-}
-.hero-highlight strong { color:white; font-size:18px; margin:0 4px; }
-.hero-stats {
-  display:flex; justify-content:center;
-  gap:56px; flex-wrap:wrap;
-}
-.stat-item .stat-num {
-  font-size:34px; font-weight:900; color:white;
-}
-.stat-item .stat-num span { color:var(--gold-light); font-size:22px; margin-left:2px; }
-.stat-item .stat-lbl {
-  font-size:13px; color:#90b8f0;
-  letter-spacing:2px; margin-top:2px;
-}
+/* ================= 2026-12 改版：字节式克制 ================= */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 28px; border-radius:var(--r-btn); font-size:16px; font-weight:700; text-decoration:none; transition:background .2s, color .2s, border-color .2s; }
+.btn:focus-visible, .ent:focus-visible, .ct-copy:focus-visible, .hx-status:focus-visible, .fb-tabs a:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.btn-primary { background:#fff; color:var(--ink); }
+.btn-primary:hover { background:#e8eef8; }
+.btn-ghost { color:#fff; border:1.5px solid rgba(255,255,255,.55); }
+.btn-ghost:hover { border-color:#fff; background:rgba(255,255,255,.08); }
+.btn-line { color:var(--brand); border:1.5px solid var(--brand); background:#fff; }
+.btn-line:hover { background:var(--band); }
 
+/* 首屏 */
+.hx { position:relative; min-height:min(88vh,860px); display:flex; align-items:flex-end; overflow:hidden; background:#07122a; color:#fff; }
+.hx-wall { position:absolute; inset:0 0 0 auto; width:58%; display:flex; gap:20px; padding:0 40px; transform:rotate(-6deg) translateY(-6%); transform-origin:center; }
+.hx-col { flex:1; display:flex; flex-direction:column; gap:20px; animation:hxUp 60s linear infinite; }
+.hx-col-b { animation-duration:72s; animation-direction:reverse; margin-top:-30%; }
+.hx-col img { width:100%; height:auto; border-radius:12px; background:#fff; opacity:.9; }
+@keyframes hxUp { from { transform:translateY(0); } to { transform:translateY(-50%); } }
+.hx-shade { position:absolute; inset:0; background:linear-gradient(90deg,#07122a 0%,#07122a 38%,rgba(7,18,42,.82) 58%,rgba(7,18,42,.35) 100%), linear-gradient(0deg,rgba(7,18,42,.9),transparent 45%); }
+.hx-inner { position:relative; z-index:2; width:100%; max-width:1200px; margin:0 auto; padding:0 24px 150px; }
+.hx-logo { width:64px; height:64px; border-radius:14px; background:#fff; padding:4px; object-fit:contain; display:block; margin-bottom:32px; }
+.hx-title { font-size:72px; line-height:1.15; font-weight:800; letter-spacing:2px; margin:0 0 20px; }
+.hx-desc { font-size:18px; color:#c7d2e6; margin:0 0 36px; }
+.hx-actions { display:flex; gap:14px; flex-wrap:wrap; }
+.hx-status { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; align-items:center; gap:12px; max-width:1200px; margin:0 auto; padding:22px 24px; color:#fff; text-decoration:none; border-top:1px solid rgba(255,255,255,.14); font-size:15px; font-weight:600; }
+.hx-dot { width:9px; height:9px; border-radius:50%; background:#94a3b8; flex-shrink:0; }
+.hx-status.is-live .hx-dot { background:#f43f5e; box-shadow:0 0 0 0 rgba(244,63,94,.6); animation:hxPulse 1.6s ease-out infinite; }
+@keyframes hxPulse { to { box-shadow:0 0 0 10px rgba(244,63,94,0); } }
+.hx-status-go { margin-left:auto; color:#c7d2e6; transition:transform .2s; }
+.hx-status:hover .hx-status-go { transform:translateX(4px); color:#fff; }
+
+/* 数字带 */
+.band { background:var(--band); }
+.band-inner { max-width:1200px; margin:0 auto; padding:56px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.band-item b { display:block; font-size:56px; line-height:1; font-weight:800; color:var(--ink); letter-spacing:-1px; }
+.band-item span { display:block; margin-top:10px; font-size:15px; color:var(--ink-2); }
+
+/* 通用区块 */
+.sec { max-width:1200px; margin:0 auto; padding:120px 24px; }
+.sec-band { max-width:none; background:var(--band); }
+.sec-band > * { max-width:1152px; margin-left:auto; margin-right:auto; }
+.sec-head { margin-bottom:48px; }
+.sec-title { font-size:36px; font-weight:800; color:var(--ink); letter-spacing:1px; margin:0; }
+.sec-title-lg { font-size:48px; }
+.sec-sub { margin-top:14px; font-size:16px; color:var(--ink-2); }
+
+/* 入口卡 */
+.ent-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-panel); overflow:hidden; }
+.ent { position:relative; display:flex; flex-direction:column; gap:12px; min-height:220px; padding:40px 40px 36px; background:#fff; color:var(--ink); text-decoration:none; transition:background .2s; }
+.ent:hover { background:#f8fafc; }
+.ent-k { font-size:13px; font-weight:700; color:var(--brand); letter-spacing:2px; }
+.ent-t { font-size:30px; font-weight:800; letter-spacing:1px; }
+.ent-d { font-size:15px; color:var(--ink-2); line-height:1.7; padding-right:56px; }
+.ent-go { position:absolute; right:40px; bottom:36px; font-size:26px; color:var(--brand); transition:transform .2s; }
+.ent:hover .ent-go { transform:translateX(6px); }
+
+/* 联系我们 */
+.ct-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.ct { position:relative; display:flex; flex-direction:column; gap:6px; padding:24px 22px 64px; background:#fff; border:1px solid var(--line); border-radius:var(--r-panel); }
+.ct-n { font-size:14px; color:var(--ink-2); }
+.ct-v { font-size:24px; font-weight:800; color:var(--ink); letter-spacing:.5px; word-break:break-all; }
+.ct-s { font-size:13px; color:var(--ink-3); }
+.ct-copy { position:absolute; left:22px; bottom:20px; min-height:32px; padding:0 14px; border-radius:6px; border:1px solid var(--line); background:#fff; color:var(--brand); font-size:13px; font-weight:700; cursor:pointer; }
+.ct-copy:hover { border-color:var(--brand); }
+.ct-tip { margin-top:24px; font-size:14px; color:var(--ink-2); line-height:1.9; }
+.ct-tip b { color:var(--ink); }
+
+/* 助攻反馈页 */
+.fb-tabs { position:sticky; top:60px; z-index:20; display:flex; gap:32px; margin:0 0 48px; padding:0; border-bottom:1px solid var(--line); background:#fff; }
+.fb-tabs a { padding:14px 0; font-size:16px; font-weight:700; color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; }
+.fb-tabs a:hover { color:var(--ink); border-bottom-color:var(--brand); }
+.fb-block { padding:24px 0 72px; scroll-margin-top:130px; }
+.fb-h { font-size:28px; font-weight:800; color:var(--ink); margin:0 0 28px; }
+.fb-empty { padding:40px; border:1px dashed var(--line); border-radius:var(--r-panel); color:var(--ink-2); }
+.fb-empty p { margin:0 0 20px; font-size:16px; }
+.fb-row { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:28px 0; border-top:1px solid var(--line); }
+.fb-k { font-size:16px; font-weight:800; color:var(--ink); }
+.fb-v { font-size:16px; line-height:1.9; color:var(--ink-2); }
+.fb-v p { margin:0; }
+.fb-v b { color:var(--ink); }
+.fb-v ul { margin:0; padding-left:20px; }
+.fb-nums { display:flex; gap:40px; margin:20px 0 10px; }
+.fb-nums span { display:flex; flex-direction:column; font-size:14px; }
+.fb-nums b { font-size:44px; line-height:1; font-weight:800; color:var(--ink); }
+.fb-note { margin-top:8px !important; font-size:14px; color:var(--ink-3); }
+.fb-media { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.fb-media div { padding:16px 18px; background:var(--band); border-radius:12px; }
+.fb-media b { display:block; font-size:16px; color:var(--ink); }
+.fb-media span { font-size:14px; }
+.fb-lead { font-size:16px; color:var(--ink-2); margin:0 0 28px; }
+.fb-tl { list-style:none; margin:0; padding:0; border-left:2px solid var(--line); }
+.fb-tl li { position:relative; display:grid; grid-template-columns:110px 1fr; gap:24px; padding:16px 0 16px 28px; font-size:15.5px; line-height:1.8; color:var(--ink-2); }
+.fb-tl li::before { content:''; position:absolute; left:-6px; top:25px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--brand); }
+.fb-tl b { color:var(--ink); }
+.fb-y { font-weight:800; color:var(--brand); }
+
+/* 页脚 */
+.ft { background:#0b1324; color:#94a3b8; }
+.ft-inner { max-width:1200px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:240px 1fr; gap:48px; }
+.ft-brand b { display:block; font-size:20px; color:#fff; }
+.ft-brand span { display:block; margin-top:8px; font-size:14px; }
+.ft-cols { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.ft-cols b { display:block; margin-bottom:14px; font-size:15px; color:#fff; }
+.ft-cols a { display:block; padding:5px 0; font-size:14px; color:#94a3b8; text-decoration:none; }
+.ft-cols a:hover { color:#fff; }
+.ft-bottom { max-width:1200px; margin:0 auto; padding:20px 24px 32px; border-top:1px solid rgba(255,255,255,.08); font-size:12.5px; }
+
+@media (max-width:860px) {
+  .hx { min-height:auto; }
+  .hx-wall { width:100%; opacity:.35; padding:0 16px; }
+  .hx-shade { background:linear-gradient(0deg,#07122a 30%,rgba(7,18,42,.7) 100%); }
+  .hx-inner { padding:120px 20px 110px; }
+  .hx-logo { width:52px; height:52px; margin-bottom:24px; }
+  .hx-title { font-size:40px; }
+  .hx-desc { font-size:15px; margin-bottom:28px; }
+  .hx-actions .btn { flex:1 1 100%; }
+  .hx-status { padding:18px 20px; font-size:14px; }
+  .band-inner { grid-template-columns:1fr 1fr; padding:40px 20px; gap:28px 16px; }
+  .band-item b { font-size:40px; }
+  .band-item span { font-size:13px; }
+  .sec { padding:72px 20px; }
+  .sec-head { margin-bottom:32px; }
+  .sec-title { font-size:26px; }
+  .sec-title-lg { font-size:32px; }
+  .ent-grid { grid-template-columns:1fr; }
+  .ent { min-height:0; padding:28px 24px 28px; }
+  .ent-t { font-size:24px; }
+  .ent-go { right:24px; bottom:28px; }
+  .ct-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .ct { padding:18px 16px 58px; }
+  .ct-v { font-size:19px; }
+  .ct-copy { left:16px; bottom:16px; }
+  .fb-tabs { gap:22px; top:58px; overflow-x:auto; }
+  .fb-tabs a { white-space:nowrap; font-size:15px; }
+  .fb-h { font-size:22px; }
+  .fb-row { grid-template-columns:1fr; gap:10px; padding:22px 0; }
+  .fb-nums { gap:24px; }
+  .fb-nums b { font-size:34px; }
+  .fb-media { grid-template-columns:1fr; }
+  .fb-tl li { grid-template-columns:1fr; gap:2px; padding-left:22px; }
+  .ft-inner { grid-template-columns:1fr; gap:32px; padding:48px 20px 32px; }
+  .ft-cols { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:420px) { .ct-grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .hx-col, .hx-status.is-live .hx-dot { animation:none; }
+  .ent-go, .hx-status-go { transition:none; }
+}
 /* ---------- PAGES 分页 ---------- */
 .page[hidden] { display:none !important; }
 .page-bar { max-width:1200px; margin:0 auto; padding:22px 24px 0; display:flex; align-items:center; gap:14px; }
@@ -146,30 +224,7 @@ a { color:inherit; }
 .page-back:hover { border-color:var(--blue-light); background:var(--blue-bg); }
 .page-name { font-size:13px; color:var(--text-light); font-weight:700; letter-spacing:1px; }
 .page-bar + .section-bg-wrap > .section, .page-bar + .section { padding-top:36px; }
-/* ---------- PORTAL 首页卡片 ---------- */
-.portal .section-head { margin-bottom:34px; }
-.pc-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
-.pc { grid-column:span 3; position:relative; display:flex; flex-direction:column; gap:8px; min-height:190px; padding:28px 26px 24px; border-radius:18px; text-decoration:none; color:var(--blue-deep); background:linear-gradient(160deg,#f6f9ff 0%,#fff 70%); border:1.5px solid var(--border); overflow:hidden; transition:transform .25s, box-shadow .25s, border-color .25s; }
-.pc::after { content:''; position:absolute; right:-60px; bottom:-60px; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle, rgba(58,110,200,.12), transparent 70%); transition:transform .35s; }
-.pc:hover { transform:translateY(-4px); border-color:var(--blue-light); box-shadow:0 18px 40px rgba(12,29,62,.12); }
-.pc:hover::after { transform:scale(1.25); }
-.pc-ic { font-size:34px; line-height:1; }
-.pc-t { font-size:22px; font-weight:900; letter-spacing:2px; margin-top:6px; }
-.pc-d { font-size:13.5px; color:var(--text-sub); line-height:1.7; }
-.pc-go { margin-top:auto; font-size:13px; font-weight:800; color:var(--blue-mid); }
-.pc-gold { background:linear-gradient(160deg,#fff8e8 0%,#fff 70%); border-color:#f3dfb6; }
-.pc-gold::after { background:radial-gradient(circle, rgba(212,146,10,.16), transparent 70%); }
-.pc-gold .pc-go { color:#9a6500; }
-.pc-green { background:linear-gradient(160deg,#eefaf3 0%,#fff 70%); border-color:#c6ead6; }
-.pc-green::after { background:radial-gradient(circle, rgba(22,163,74,.14), transparent 70%); }
-.pc-green .pc-go { color:#146b3e; }
-@media (max-width:860px) {
-  .pc-grid { grid-template-columns:1fr 1fr; gap:12px; }
-  .pc { grid-column:span 1; min-height:150px; padding:20px 18px; }
-  .pc-t { font-size:18px; }
-  .pc-ic { font-size:28px; }
-  .page-bar { padding:16px 16px 0; }
-}
+.page-bar + .sec { padding-top:40px; }
 /* ---------- SECTION COMMON ---------- */
 .section { max-width:1200px; margin:0 auto; padding:80px 24px; }
 .section-bg-wrap { background:#fff; border-top:1px solid var(--border); }
@@ -922,51 +977,6 @@ a { color:inherit; }
   .kb-panel { padding:18px 16px; }
 }
 
-/* ---------- CONTACT ---------- */
-.contact-section {
-  background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));
-  color:white;
-}
-.contact-section .section-title { color:white; }
-.contact-section .section-tag   { color:#90c0f0; }
-.contact-section .section-sub   { color:#b0c8ed; }
-.contact-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-.contact-card {
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:10px; padding:24px 18px;
-  text-align:center; backdrop-filter:blur(8px);
-  transition:all .25s;
-}
-.contact-card:hover { background:rgba(255,255,255,.14); transform:translateY(-3px); }
-.contact-icon { font-size:28px; }
-.contact-name { font-weight:700; font-size:13px; margin-top:10px; color:#d8eeff; letter-spacing:1px; }
-.contact-value { margin-top:6px; font-size:20px; font-weight:900; letter-spacing:1.5px; color:white; }
-.contact-sub { font-size:11px; color:#90c0f0; margin-top:4px; }
-.contact-tip {
-  margin-top:22px; text-align:center;
-  color:#b0c8ed; font-size:13px;
-  background:rgba(0,0,0,.15);
-  padding:12px 16px; border-radius:6px;
-}
-.contact-tip strong { color:var(--gold-light); }
-
-/* ---------- FOOTER ---------- */
-.footer {
-  background:#061838; color:#6080a8;
-  padding:36px 24px; text-align:center;
-  font-size:13px;
-}
-.footer-slogan {
-  font-size:15px; font-weight:900;
-  color:white; letter-spacing:6px;
-  margin-bottom:10px;
-}
-
 /* ---------- SCROLL PROGRESS BAR ---------- */
 #scroll-progress {
   position:fixed; top:0; left:0; z-index:200;
@@ -985,22 +995,6 @@ a { color:inherit; }
   height:2px; border-radius:1px;
   background:var(--blue-light);
   margin-top:2px;
-}
-
-/* ---------- HERO SECONDARY CTA ---------- */
-.hero-cta-sec {
-  display:inline-flex; align-items:center; gap:8px;
-  background:rgba(255,255,255,.12);
-  border:1.5px solid rgba(255,255,255,.35);
-  color:#fff; text-decoration:none;
-  padding:14px 32px; border-radius:8px;
-  font-size:15px; font-weight:700; letter-spacing:2px;
-  transition:all .25s;
-}
-.hero-cta-sec:hover {
-  background:rgba(255,255,255,.22);
-  border-color:rgba(255,255,255,.6);
-  transform:translateY(-2px);
 }
 
 /* ---------- VER-CARD HOVER ---------- */
@@ -1024,11 +1018,6 @@ a { color:inherit; }
 
 /* ---------- SCHEDULE ROW HOVER ---------- */
 .sch-table tbody tr:hover td { background:rgba(59,130,246,.06); }
-
-/* ---------- HIDE CERT IMAGES ON MOBILE ---------- */
-@media (max-width: 860px) {
-  .hero-cert-bg { display:none; }
-}
 
 /* ---------- NAV SCROLLED ---------- */
 .nav { transition:box-shadow .25s; }
@@ -1063,31 +1052,6 @@ a { color:inherit; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity:1; transform:none; transition:none; }
 }
-
-/* ---------- HERO CTA ---------- */
-.hero-cta {
-  display:inline-flex; align-items:center; gap:8px;
-  background:linear-gradient(90deg,var(--gold),var(--gold-light));
-  color:var(--blue-deep); text-decoration:none;
-  padding:14px 36px; border-radius:8px;
-  font-size:15px; font-weight:900; letter-spacing:2px;
-  margin-top:10px; transition:all .25s;
-  box-shadow:0 4px 20px rgba(196,144,16,.35);
-}
-.hero-cta:hover {
-  transform:translateY(-3px);
-  box-shadow:0 10px 32px rgba(196,144,16,.52);
-  filter:brightness(1.04);
-}
-
-/* ---------- HERO STAT CARDS ---------- */
-.hero-stats .stat-item {
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.20);
-  border-radius:12px; padding:16px 24px; min-width:110px;
-  transition:background .22s;
-}
-.hero-stats .stat-item:hover { background:rgba(255,255,255,.16); }
 
 /* ---------- IMPROVED SHADOWS ---------- */
 .comp-card {
@@ -1178,9 +1142,10 @@ a { color:inherit; }
     <a class="nav-logo" href="#home" style="text-decoration:none;">BZD<span>·数模社</span></a>
     <ul class="nav-links">
       <li><a href="#home">首页</a></li>
-      <li><a href="#competitions">美赛助攻资料</a></li>
-      <li><a href="#members">数模知识库</a></li>
-      <li><a href="#redeem">资料领取</a></li>
+      <li><a href="#page-comp">美赛助攻资料</a></li>
+      <li><a href="#page-kb">数模知识库</a></li>
+      <li><a href="#page-redeem">资料领取</a></li>
+      <li><a href="#page-feedback">助攻反馈</a></li>
       <li><a href="#contact">联系我们</a></li>
     </ul>
     <button class="nav-hamburger" aria-label="菜单" aria-expanded="false">
@@ -1192,135 +1157,164 @@ a { color:inherit; }
 <!-- ======== 页面：首页 ======== -->
 <div class="page" id="page-home" data-title="首页">
 <!-- HERO -->
-<section class="hero" style="position:relative;overflow:hidden;min-height:600px;">
-  <!-- 证书背景装饰 -->
-  <div class="hero-cert-bg" style="position:absolute;inset:0;pointer-events:none;z-index:1;">
-    <img src="images/培训证书.png" loading="eager" alt=""
-      style="position:absolute;width:220px;opacity:.28;border-radius:10px;
-             box-shadow:0 16px 40px rgba(0,0,0,.5);
-             top:8%;left:3%;transform:rotate(-8deg);">
-    <img src="images/国赛.png" loading="eager" alt=""
-      style="position:absolute;width:200px;opacity:.28;border-radius:10px;
-             box-shadow:0 16px 40px rgba(0,0,0,.5);
-             top:42%;left:5%;transform:rotate(5deg);">
-    <img src="images/美赛.png" loading="eager" alt=""
-      style="position:absolute;width:210px;opacity:.28;border-radius:10px;
-             box-shadow:0 16px 40px rgba(0,0,0,.5);
-             top:8%;right:3%;transform:rotate(7deg);">
-    <img src="images/研赛.png" loading="eager" alt=""
-      style="position:absolute;width:200px;opacity:.28;border-radius:10px;
-             box-shadow:0 16px 40px rgba(0,0,0,.5);
-             top:42%;right:5%;transform:rotate(-5deg);">
-    <img src="images/研赛培训.png" loading="eager" alt=""
-      style="position:absolute;width:195px;opacity:.25;border-radius:10px;
-             box-shadow:0 16px 40px rgba(0,0,0,.5);
-             bottom:4%;left:4%;transform:rotate(6deg);">
-    <img src="images/电工杯.png" loading="eager" alt=""
-      style="position:absolute;width:195px;opacity:.25;border-radius:10px;
-             box-shadow:0 16px 40px rgba(0,0,0,.5);
-             bottom:4%;right:4%;transform:rotate(-6deg);">
+<section class="hx" aria-label="BZD 数模社">
+  <div class="hx-wall" aria-hidden="true">
+    <div class="hx-col"><img src="images/美赛.png" alt="2025 ICM Finalist" loading="eager"><img src="images/国赛.png" alt="2024 国赛二等奖" loading="eager"><img src="images/研赛.png" alt="华为杯研赛" loading="eager"><img src="images/培训证书.png" alt="2024 CSIAM 国赛培训" loading="eager"><img src="images/研赛培训.png" alt="2024 研赛教师培训" loading="eager"><img src="images/电工杯.png" alt="电工杯" loading="eager"><img src="images/美赛.png" alt="2025 ICM Finalist" loading="eager"><img src="images/国赛.png" alt="2024 国赛二等奖" loading="eager"><img src="images/研赛.png" alt="华为杯研赛" loading="eager"><img src="images/培训证书.png" alt="2024 CSIAM 国赛培训" loading="eager"><img src="images/研赛培训.png" alt="2024 研赛教师培训" loading="eager"><img src="images/电工杯.png" alt="电工杯" loading="eager"></div>
+    <div class="hx-col hx-col-b"><img src="images/电工杯.png" alt="电工杯" loading="eager"><img src="images/研赛培训.png" alt="2024 研赛教师培训" loading="eager"><img src="images/培训证书.png" alt="2024 CSIAM 国赛培训" loading="eager"><img src="images/研赛.png" alt="华为杯研赛" loading="eager"><img src="images/国赛.png" alt="2024 国赛二等奖" loading="eager"><img src="images/美赛.png" alt="2025 ICM Finalist" loading="eager"><img src="images/电工杯.png" alt="电工杯" loading="eager"><img src="images/研赛培训.png" alt="2024 研赛教师培训" loading="eager"><img src="images/培训证书.png" alt="2024 CSIAM 国赛培训" loading="eager"><img src="images/研赛.png" alt="华为杯研赛" loading="eager"><img src="images/国赛.png" alt="2024 国赛二等奖" loading="eager"><img src="images/美赛.png" alt="2025 ICM Finalist" loading="eager"></div>
   </div>
-  <div class="hero-inner" style="position:relative;z-index:2;">
-    <img class="hero-logo" src="images/logo.jpg" alt="BZD 数模社 Logo">
-    <div class="hero-badge">国内头部数学建模社群 · 自 2021</div>
-    <h1>BZD 数模社</h1>
-    <div class="hero-slogan">一 次 建 模 · 终 生 受 益</div>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:24px 0 32px;">
-      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 28px;min-width:120px;text-align:center;">
-        <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:1px;">74%<span style="font-size:16px;">+</span></div>
-        <div style="font-size:12px;color:#b0c8ed;margin-top:4px;letter-spacing:1px;">综合获奖率</div>
-      </div>
-      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 28px;min-width:120px;text-align:center;">
-        <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:1px;">数万</div>
-        <div style="font-size:12px;color:#b0c8ed;margin-top:4px;letter-spacing:1px;">服务队伍</div>
-      </div>
-      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 28px;min-width:120px;text-align:center;">
-        <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:1px;">20<span style="font-size:16px;">+</span></div>
-        <div style="font-size:12px;color:#b0c8ed;margin-top:4px;letter-spacing:1px;">覆盖赛事</div>
-      </div>
+  <div class="hx-shade" aria-hidden="true"></div>
+  <div class="hx-inner">
+    <img class="hx-logo" src="images/logo.jpg" alt="BZD 数模社">
+    <h1 class="hx-title">一次建模，<br>终生受益。</h1>
+    <p class="hx-desc">BZD 数模社 · 数学建模竞赛赛中助攻与数模知识库</p>
+    <div class="hx-actions">
+      <a class="btn btn-primary" href="#page-kb">进入数模知识库</a>
+      <a class="btn btn-ghost" href="#page-comp">美赛助攻资料</a>
     </div>
-    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;">
-      <a class="hero-cta" href="#members">数模知识库</a>
-      <a href="#competitions" class="hero-cta-sec">美赛助攻资料</a>
-      <a href="#guide" class="hero-cta-sec">使用指南</a>
-    </div>
+  </div>
+  <a class="hx-status" id="hx-status" href="#page-comp">
+    <span class="hx-dot"></span><span id="hx-status-text">美赛 MCM/ICM · 备赛中</span><span class="hx-status-go">查看 →</span>
+  </a>
+</section>
+
+<!-- 数字带 -->
+<section class="band" aria-label="成绩">
+  <div class="band-inner">
+    <div class="band-item"><b>7</b><span>美赛 F 奖</span></div>
+    <div class="band-item"><b>3</b><span>国赛一等奖</span></div>
+    <div class="band-item"><b>6</b><span>国赛二等奖</span></div>
+    <div class="band-item"><b>31</b><span>场个人参赛全部获奖</span></div>
   </div>
 </section>
 
 <!-- 首页 · 板块入口 -->
-<section class="section portal" id="portal">
-  <div class="section-head">
-    <div class="section-tag">EXPLORE</div>
-    <h2 class="section-title">按需进入</h2>
-    <p class="section-sub">点击卡片直接进入对应板块</p>
+<section class="sec" id="portal" aria-labelledby="portal-t">
+  <div class="sec-head">
+    <h2 class="sec-title" id="portal-t">从这里开始</h2>
   </div>
-  <div class="pc-grid">
-      <a class="pc pc-gold" href="#competitions">
-        <span class="pc-ic">🏆</span>
-        <span class="pc-t">美赛助攻资料</span>
-        <span class="pc-d">赛中助攻 · 按赛题购买 · 免费分享版</span>
-        <span class="pc-go">进入 →</span>
-      </a>
-      <a class="pc pc-blue" href="#members">
-        <span class="pc-ic">📖</span>
-        <span class="pc-t">数模知识库</span>
-        <span class="pc-d">公开库（美赛 / 国赛 / 研赛资料）· 文库 / 智库会员 · 模拟评审</span>
-        <span class="pc-go">进入 →</span>
-      </a>
-      <a class="pc pc-blue" href="#redeem">
-        <span class="pc-ic">🎁</span>
-        <span class="pc-t">资料领取</span>
-        <span class="pc-d">使用指南 · 领取 AI 服务与卡密 · 常见问题</span>
-        <span class="pc-go">进入 →</span>
-      </a>
-      <a class="pc pc-green" href="https://docs.qq.com/doc/p/9d1a172fee336af91e6ac7a0793dd296895c3619?nlc=1" target="_blank" rel="noopener">
-        <span class="pc-ic">📝</span>
-        <span class="pc-t">助攻反馈</span>
-        <span class="pc-d">往期学员的助攻反馈与获奖情况</span>
-        <span class="pc-go">打开表单 ↗</span>
-      </a>
+  <div class="ent-grid">
+    <a class="ent" href="#page-comp">
+      <span class="ent-k">赛中</span>
+      <span class="ent-t">美赛助攻资料</span>
+      <span class="ent-d">按赛题购买 · 免费分享版 · 一对一服务</span>
+      <span class="ent-go" aria-hidden="true">→</span>
+    </a>
+    <a class="ent" href="#page-kb">
+      <span class="ent-k">资料</span>
+      <span class="ent-t">数模知识库</span>
+      <span class="ent-d">公开库 · 文库 / 智库会员 · 模拟评审</span>
+      <span class="ent-go" aria-hidden="true">→</span>
+    </a>
+    <a class="ent" href="#page-redeem">
+      <span class="ent-k">领取</span>
+      <span class="ent-t">资料领取</span>
+      <span class="ent-d">使用指南 · 领取 AI 服务与卡密 · 常见问题</span>
+      <span class="ent-go" aria-hidden="true">→</span>
+    </a>
+    <a class="ent" href="#page-feedback">
+      <span class="ent-k">口碑</span>
+      <span class="ent-t">助攻反馈</span>
+      <span class="ent-d">个人成绩 · 指导成绩 · 教学与命题评审经历</span>
+      <span class="ent-go" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="section contact-section" id="contact">
-  <div class="section-head">
-    <div class="section-tag">CONTACT US</div>
-    <h2 class="section-title">联系我们</h2>
-    <p class="section-sub">购买、定制、答疑请加 QQ 群或微信</p>
+<section class="sec sec-band" id="contact" aria-labelledby="contact-t">
+  <div class="sec-head">
+    <h2 class="sec-title" id="contact-t">联系我们</h2>
+    <p class="sec-sub">购买、定制、答疑请加 QQ 群或微信</p>
   </div>
-  <div class="contact-grid">
-    <div class="contact-card">
-      <div class="contact-icon">💬</div>
-      <div class="contact-name">QQ 数模交流群</div>
-      <div class="contact-value">689964173</div>
-      <div class="contact-sub">主群 1</div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">💬</div>
-      <div class="contact-name">QQ 数模交流 2 群</div>
-      <div class="contact-value">275032074</div>
-      <div class="contact-sub">主群 2</div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">🔔</div>
-      <div class="contact-name">资料通知群</div>
-      <div class="contact-value">928949323</div>
-      <div class="contact-sub">仅推送资料 / 无聊天</div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">💚</div>
-      <div class="contact-name">微信（个性化定制）</div>
-      <div class="contact-value">bzdsxjm521</div>
-      <div class="contact-sub">备用：bzdsxjm520 / BZD661188</div>
+  <div class="ct-grid">
+    <div class="ct"><span class="ct-n">QQ 数模交流群</span><span class="ct-v">689964173</span><span class="ct-s">主群 1</span><button type="button" class="ct-copy" onclick="copyText('689964173',this)">复制</button></div>
+    <div class="ct"><span class="ct-n">QQ 数模交流 2 群</span><span class="ct-v">275032074</span><span class="ct-s">主群 2</span><button type="button" class="ct-copy" onclick="copyText('275032074',this)">复制</button></div>
+    <div class="ct"><span class="ct-n">资料通知群</span><span class="ct-v">928949323</span><span class="ct-s">仅推送资料 / 无聊天</span><button type="button" class="ct-copy" onclick="copyText('928949323',this)">复制</button></div>
+    <div class="ct"><span class="ct-n">微信（个性化定制）</span><span class="ct-v">bzdsxjm521</span><span class="ct-s">备用：bzdsxjm520 / BZD661188</span><button type="button" class="ct-copy" onclick="copyText('bzdsxjm521',this)">复制</button></div>
+  </div>
+  <p class="ct-tip">赛中指导、个性化定制请加微信 <b>bzdsxjm521</b> / <b>bzdsxjm520</b>（定制服务价格 4 位数起步，可指定保价）<br>20 人小群每个群的资料不同 · 通过订单号审核进群，不单独售卖</p>
+</section>
+</div>
+
+<!-- ======== 页面：助攻反馈 ======== -->
+<div class="page" id="page-feedback" data-title="助攻反馈" hidden>
+  <div class="page-bar"><a class="page-back" href="#home">← 返回首页</a><span class="page-name">助攻反馈</span></div>
+<section class="sec" id="feedback" aria-labelledby="fb-t">
+  <div class="sec-head">
+    <h1 class="sec-title sec-title-lg" id="fb-t">助攻反馈</h1>
+    <p class="sec-sub">个人成绩、指导成绩与教学履历</p>
+  </div>
+
+  <div class="fb-tabs" role="tablist">
+    <a href="#fb-awards" role="tab">获奖报喜</a>
+    <a href="#fb-me" role="tab">自我介绍</a>
+    <a href="#fb-teach" role="tab">课程履历</a>
+  </div>
+
+  <div class="fb-block" id="fb-awards">
+    <h2 class="fb-h">获奖报喜与学员感谢</h2>
+    <div class="fb-empty">
+      <p>学员获奖报喜与感谢正在整理，近期上线。</p>
+      <a class="btn btn-line" href="https://docs.qq.com/doc/p/9d1a172fee336af91e6ac7a0793dd296895c3619?nlc=1" target="_blank" rel="noopener">查看往期助攻反馈表 ↗</a>
     </div>
   </div>
-  <div class="contact-tip">
-    赛中指导、个性化定制请加微信 <strong>bzdsxjm521</strong> / <strong>bzdsxjm520</strong>（定制服务价格 4 位数起步，可指定保价）<br>
-    20 人小群每个群的资料不同 · 通过订单号审核进群，不单独售卖
+
+  <div class="fb-block" id="fb-me">
+    <h2 class="fb-h">自我介绍</h2>
+    <div class="fb-row">
+      <div class="fb-k">个人成绩</div>
+      <div class="fb-v"><p>2020、2021 年个人独立参加 <b>31 场</b>数模竞赛，<b>全部获奖</b>，蝉联两年数模大满贯。国二、美 M、亚太特。</p></div>
+    </div>
+    <div class="fb-row">
+      <div class="fb-k">指导竞赛成绩</div>
+      <div class="fb-v"><p>2022 年至今进行线上赛中指导：深圳杯前十；亚太杯前八；研赛某题目第一、第三；</p>
+        <div class="fb-nums"><span><b>7</b>美赛 F 奖</span><span><b>3</b>国赛一等奖</span><span><b>6</b>国赛二等奖</span></div>
+        <p class="fb-note">省奖若干，不获奖若干。</p></div>
+    </div>
+    <div class="fb-row">
+      <div class="fb-k">命题 / 评审经验</div>
+      <div class="fb-v"><p>国家级数模竞赛【万人级别】命题、赛制制定；两项【万人级别】数模竞赛、两项【千人级别】数模评审经验。</p></div>
+    </div>
+    <div class="fb-row">
+      <div class="fb-k">官方培训认证</div>
+      <div class="fb-v"><ul>
+        <li>2024 全国大学生数学建模竞赛培训证书（CSIAM 颁发）</li>
+        <li>2024 中国研究生数学建模竞赛教师培训班（青岛）</li>
+        <li>全国数模教学与应用会议、全国数模赛题讲评会多次参会（2023–2025 深圳 / 沈阳 / 温州 / 郑州）</li>
+        <li>中国工业与应用数学学会终身会员</li>
+      </ul></div>
+    </div>
+    <div class="fb-row">
+      <div class="fb-k">自媒体</div>
+      <div class="fb-v"><p>全部账号独立从 0 起号、内容自制、运营全负责：</p>
+        <div class="fb-media">
+          <div><b>CSDN</b><span>总访问 126.7 万+ · 作者总榜 4313 · 粉丝 6000+</span></div>
+          <div><b>公众号</b><span>粉丝 4 万+ · 累计阅读 100 万+</span></div>
+          <div><b>B 站</b><span>粉丝 2.3 万 · 播放 300 万+</span></div>
+          <div><b>抖音</b><span>粉丝 1 万+ · 播放 500 万</span></div>
+        </div>
+        <p class="fb-note">账号 ID 均为「BZD 数模社」。</p></div>
+    </div>
+  </div>
+
+  <div class="fb-block" id="fb-teach">
+    <h2 class="fb-h">课程履历</h2>
+    <p class="fb-lead">5 年+数模课程设计，从零基础入门到国赛冲奖完整闭环，全部自主研发、自主授课。</p>
+    <ol class="fb-tl">
+      <li><span class="fb-y">2022–2023</span><div><b>数学建模老哥</b>　国赛 / 美赛 1v1、1v3 保奖班（15 课时）｜独立设计 + 授课｜产出国一×1、国二×2、美赛 M/H 若干</div></li>
+      <li><span class="fb-y">2023</span><div><b>B 站十课时数模保奖公开课</b>　10 万+播放</div></li>
+      <li><span class="fb-y">2024</span><div><b>与云顶数模合作</b>　国赛 / 美赛保奖班｜课程体系 100% 由我搭建，授课占比 60%</div></li>
+      <li><span class="fb-y">2024</span><div><b>高尺竞赛</b>　数模课程整体架构设计｜核心框架由我提出</div></li>
+      <li><span class="fb-y">2025.1</span><div><b>美赛 3 课时保奖冲刺</b>　1 万+播放</div></li>
+      <li><span class="fb-y">2025.6</span><div><b>AI+数模 4 小时速成课</b>　与云顶合作｜独立架构 + 课件 + 授课</div></li>
+      <li><span class="fb-y">2025.8–9</span><div><b>国赛 / 研赛备赛指南（10 课时）</b>　全自主</div></li>
+      <li><span class="fb-y">2025</span><div><b>国赛保奖班</b>　联合云顶、五条、DC、Ivy、芊芊等市场头部 50% 机构合作｜课程主体、大纲、时间规划全部由我制定，内容产出 30%</div></li>
+      <li><span class="fb-y">2025</span><div><b>AI 时代数模竞赛课</b>　全网播放 100 万+</div></li>
+      <li><span class="fb-y">2026</span><div><b>美赛备赛指南（5 课时）</b>　全自主</div></li>
+      <li><span class="fb-y">2026</span><div><b>美赛保奖班</b>　与云顶、Ivy 合作｜课程体系占比 40%</div></li>
+    </ol>
   </div>
 </section>
-
 </div>
 
 <!-- ======== 页面：美赛助攻资料 ======== -->
@@ -3719,10 +3713,17 @@ a { color:inherit; }
   </div>
 </div>
 
-<footer class="footer">
-  <div class="footer-slogan">一 次 建 模 · 终 生 受 益</div>
-  <div>© 2021 - 2026 BZD 数模社 · 国内头部数学建模社群</div>
-  <div style="margin-top:6px;font-size:11px;">公众号 · CSDN · 抖音 · B 站 · QQ 群 · 面包多 全平台运营</div>
+<footer class="ft">
+  <div class="ft-inner">
+    <div class="ft-brand"><b>BZD 数模社</b><span>一次建模，终生受益。</span></div>
+    <div class="ft-cols">
+      <div><b>美赛助攻资料</b><a href="#competitions">当前赛事</a><a href="#redeem">资料领取</a></div>
+      <div><b>数模知识库</b><a href="#national-resources">公开库</a><a href="#members">文库 / 智库会员</a><a href="#kb-compare">权益对比</a></div>
+      <div><b>资料领取</b><a href="#guide">使用指南</a><a href="#redeem">领取权益</a><a href="#faq">常见问题</a></div>
+      <div><b>关于</b><a href="#feedback">助攻反馈</a><a href="#contact">联系我们</a></div>
+    </div>
+  </div>
+  <div class="ft-bottom">© 2021–2026 BZD 数模社 · 公众号 · CSDN · 抖音 · B 站 · QQ 群 · 面包多</div>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -4387,7 +4388,7 @@ function onScroll() {
   /* scrollspy */
   let current = '';
   const vis = document.querySelector('.page:not([hidden])');
-  const PAGE_NAV = { 'page-home': 'home', 'page-comp': 'competitions', 'page-redeem': 'redeem', 'page-kb': 'members' };
+  const PAGE_NAV = { 'page-home': 'home', 'page-comp': 'page-comp', 'page-redeem': 'page-redeem', 'page-kb': 'page-kb', 'page-feedback': 'page-feedback' };
   current = vis ? (PAGE_NAV[vis.id] || '') : '';
   if (vis && vis.id === 'page-home') {
     const c = document.getElementById('contact');
@@ -4492,10 +4493,15 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d
     var changed = pg.hidden;
     show(pg);
     if (target && target !== pg && !(target.classList && target.classList.contains('page'))) {
-      setTimeout(function () {
+      var go = function (b) {
         var y = target.getBoundingClientRect().top + window.pageYOffset - 70;
-        window.scrollTo({ top: Math.max(0, y), behavior: changed ? 'auto' : (smooth ? 'smooth' : 'auto') });
-      }, changed ? 30 : 0);
+        window.scrollTo({ top: Math.max(0, y), behavior: b });
+      };
+      setTimeout(function () { go(changed ? 'auto' : (smooth ? 'smooth' : 'auto')); }, changed ? 30 : 0);
+      if (changed) {
+        // 页面里的图片晚于滚动加载，会把目标往下推；稳定后再对准一次
+        [400, 1200].forEach(function (t) { setTimeout(function () { if (Math.abs(target.getBoundingClientRect().top - 70) > 8) go('auto'); }, t); });
+      }
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -4512,6 +4518,22 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d
   route(false);
 })();
 
+/* ---- 首屏赛事状态：读 kb 公开接口；无数据或失败时保留默认文字 ---- */
+(function () {
+  var txt = document.getElementById('hx-status-text'), box = document.getElementById('hx-status');
+  if (!txt || !box || !window.fetch) return;
+  fetch('https://kb.bzdshumo.com/api/public/events')
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var ev = list.filter(function (e) { return e.state === 'live'; })[0] || list[0];
+      if (!ev || !ev.name) return;
+      txt.textContent = ev.name + (ev.state === 'live' ? ' · 进行中' : ' · 即将开赛');
+      box.classList.toggle('is-live', ev.state === 'live');
+    })
+    .catch(function () {});
+})();
+
 /* ---- Scroll reveal ---- */
 const revealObs = new IntersectionObserver((entries) => {
   entries.forEach(e => {
@@ -4525,7 +4547,7 @@ const revealObs = new IntersectionObserver((entries) => {
 /* Stagger per parent section to avoid cumulative delay across sections */
 const groups = [
   '.section-head', '.comp-card',
-  '.faq-item', '.contact-card', '.agent-box', '.guide-step', '.cov-tag',
+  '.faq-item', '.guide-step', '.cov-tag', '.ent',
 ];
 groups.forEach(sel => {
   document.querySelectorAll(sel).forEach(el => {
