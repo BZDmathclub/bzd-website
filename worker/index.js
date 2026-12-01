@@ -13,6 +13,17 @@ const KB_CARDS = {
   sf:    { list: 'KB_SF_LIST',    name: '赛中资料 · 完整版', entry: 'comp', note: '首次登录时绑定当前竞赛，竞赛结束失效' },
 };
 
+// 资料领取（2026-12 起的统一表单）：用户选一种资料 → 发哪张卡 + 最多可选几项 AI 服务
+//   文库 / 智库：只发会员卡密；赛中资料：发卡密 + AI 服务 1 / 2 / 4 项；点赞赠送：只发 1 项 AI 服务
+const PRODUCTS = {
+  wenku: { name: 'BZD 文库会员',      kbCard: 'wenku', ai: 0 },
+  zhiku: { name: 'BZD 智库会员',      kbCard: 'zhiku', ai: 0 },
+  sj:    { name: '赛中资料 · 基础版', kbCard: 'sj',    ai: 1 },
+  sa:    { name: '赛中资料 · 进阶版', kbCard: 'sa',    ai: 2 },
+  sf:    { name: '赛中资料 · 完整版', kbCard: 'sf',    ai: 4 },
+  like:  { name: '点赞赠送',          kbCard: '',      ai: 1, aiRequired: true },
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -61,6 +72,45 @@ async function handleApply(request, env, corsHeaders) {
     return json({ error: '请填写邮箱并上传截图' }, 400, corsHeaders);
   }
 
+  // 先校验所选资料与 AI 服务数量，不合规直接拒绝（不落库、不发邮件）
+  const product = (formData.get('product') || '').trim();
+  const pick = {
+    tianka: formData.get('want_tianka') === '1',
+    coze:   formData.get('want_coze') === '1',
+    quota:  formData.get('want_quota') === '1',
+    mma:    formData.get('want_mma') === '1',
+  };
+  const pickCount = Object.values(pick).filter(Boolean).length;
+  let applyType, kbCard, productName = '';
+  let wantTianka, wantCoze, wantQuota, wantMma;
+  if (product) {
+    const p = PRODUCTS[product];
+    if (!p) {
+      return json({ error: '请选择要领取的资料' }, 400, corsHeaders);
+    }
+    if (pickCount > p.ai) {
+      return json({ error: p.ai ? `${p.name}最多选 ${p.ai} 项 AI 服务` : `${p.name}不含 AI 服务，请取消勾选` }, 400, corsHeaders);
+    }
+    if (p.aiRequired && pickCount < 1) {
+      return json({ error: `${p.name}请选择 1 项 AI 服务` }, 400, corsHeaders);
+    }
+    productName = p.name;
+    kbCard = p.kbCard;
+    applyType = kbCard ? (pickCount ? 'combo' : 'card') : 'ai';
+    ({ tianka: wantTianka, coze: wantCoze, quota: wantQuota, mma: wantMma } = pick);
+  } else {
+    // 旧版表单（AI 服务领取 / 卡密兑换 二选一），保留兼容
+    applyType = formData.get('apply_type') === 'card' ? 'card' : 'ai';
+    kbCard = applyType === 'card' ? (formData.get('kb_card') || '') : '';
+    if (applyType === 'card' && !KB_CARDS[kbCard]) {
+      return json({ error: '请选择要兑换的卡密类型' }, 400, corsHeaders);
+    }
+    wantTianka = applyType === 'ai' && pick.tianka;
+    wantCoze   = applyType === 'ai' && pick.coze;
+    wantQuota  = applyType === 'ai' && pick.quota;
+    wantMma    = applyType === 'ai' && pick.mma;
+  }
+
   const applyId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
   const imageBytes = await imageFile.arrayBuffer();
@@ -72,18 +122,6 @@ async function handleApply(request, env, corsHeaders) {
   const imageBase64 = btoa(imageBinary);
   const imageType = imageFile.type || 'image/png';
 
-  const applyType = formData.get('apply_type') === 'card' ? 'card' : 'ai';
-  const kbCard = applyType === 'card' ? (formData.get('kb_card') || '') : '';
-  if (applyType === 'card' && !KB_CARDS[kbCard]) {
-    return json({ error: '请选择要兑换的卡密类型' }, 400, corsHeaders);
-  }
-
-  // AI 服务四种权益（卡密兑换时不发）
-  const wantTianka = applyType === 'ai' && formData.get('want_tianka') === '1';
-  const wantCoze   = applyType === 'ai' && formData.get('want_coze') === '1';
-  const wantQuota  = applyType === 'ai' && formData.get('want_quota') === '1';
-  const wantMma    = applyType === 'ai' && formData.get('want_mma') === '1';
-
   const record = {
     applyId,
     userEmail,
@@ -91,6 +129,8 @@ async function handleApply(request, env, corsHeaders) {
     imageBase64,
     imageType,
     applyType,
+    product,
+    productName,
     kbCard,
     wantTianka,
     wantCoze,
@@ -116,18 +156,7 @@ async function handleApply(request, env, corsHeaders) {
     <p><strong>用户邮箱：</strong>${userEmail}</p>
     <p><strong>订单备注：</strong>${orderNote || '（未填写）'}</p>
     <p><strong>申请时间：</strong>${record.createdAt}</p>
-    ${applyType === 'card' ? `
-    <p><strong>申请类型：</strong><span style="background:#fff5dd;color:#8a5a00;padding:2px 10px;border-radius:10px;font-weight:bold;">卡密兑换</span></p>
-    <p><strong>兑换：</strong>${KB_CARDS[kbCard].name}</p>
-    <p style="font-size:13px;color:#8a5a00;">请核对截图金额与所选卡密一致后再通过。</p>` : `
-    <p><strong>申请类型：</strong>AI 服务领取</p>
-    <p><strong>选择权益：</strong></p>
-    <ul style="margin:6px 0;">
-      <li>${wantTianka ? '✅' : '⭕'} AI账号天卡</li>
-      <li>${wantCoze ? '✅' : '⭕'} 扣子平台卡密</li>
-      <li>${wantQuota ? '✅' : '⭕'} AI额度</li>
-      <li>${wantMma ? '✅' : '⭕'} MMA兑换码</li>
-    </ul>`}
+    ${adminApplyDetail(record)}
     <p><strong>支付截图：</strong></p>
     <img src="data:${imageType};base64,${imageBase64}"
          style="max-width:100%;border:1px solid #ccc;border-radius:4px;" />
@@ -149,9 +178,11 @@ async function handleApply(request, env, corsHeaders) {
   try {
     await sendEmail(env, {
       to: env.ADMIN_EMAIL,
-      subject: applyType === 'card'
-        ? `【BZD卡密兑换·${KB_CARDS[kbCard].name}】${userEmail} · ${new Date().toLocaleString('zh-CN')}`
-        : `【BZD AI服务申请】${userEmail} · ${new Date().toLocaleString('zh-CN')}`,
+      subject: productName
+        ? `【BZD资料领取·${productName}】${userEmail} · ${new Date().toLocaleString('zh-CN')}`
+        : applyType === 'card'
+          ? `【BZD卡密兑换·${KB_CARDS[kbCard].name}】${userEmail} · ${new Date().toLocaleString('zh-CN')}`
+          : `【BZD AI服务申请】${userEmail} · ${new Date().toLocaleString('zh-CN')}`,
       html: emailHtml,
     });
   } catch (e) {
@@ -163,6 +194,36 @@ async function handleApply(request, env, corsHeaders) {
   }
 
   return json({ success: true, message: '申请已提交，请等待审核' }, 200, corsHeaders);
+}
+
+// 管理员通知邮件里的「申请内容」：新表单按所选资料展示，旧表单保持原样
+function adminApplyDetail(r) {
+  const aiList = `
+    <ul style="margin:6px 0;">
+      <li>${r.wantTianka ? '✅' : '⭕'} AI账号天卡</li>
+      <li>${r.wantCoze ? '✅' : '⭕'} 扣子平台卡密</li>
+      <li>${r.wantQuota ? '✅' : '⭕'} AI额度</li>
+      <li>${r.wantMma ? '✅' : '⭕'} MMA兑换码</li>
+    </ul>`;
+  const p = r.product ? PRODUCTS[r.product] : null;
+  if (p) {
+    const card = p.kbCard ? KB_CARDS[p.kbCard] : null;
+    const n = [r.wantTianka, r.wantCoze, r.wantQuota, r.wantMma].filter(Boolean).length;
+    return `
+    <p><strong>领取资料：</strong><span style="background:#fff5dd;color:#8a5a00;padding:2px 10px;border-radius:10px;font-weight:bold;">${p.name}</span></p>
+    ${card ? `<p><strong>发放卡密：</strong>${card.name}</p>` : ''}
+    ${p.ai ? `<p><strong>AI 服务：</strong>已选 ${n} 项（该档最多 ${p.ai} 项）</p>${aiList}` : ''}
+    <p style="font-size:13px;color:#8a5a00;">${r.product === 'like' ? '请核对截图能看清 9 条视频已点赞后再通过。' : '请核对截图金额与所选资料一致后再通过。'}</p>`;
+  }
+  if (r.applyType === 'card') {
+    return `
+    <p><strong>申请类型：</strong><span style="background:#fff5dd;color:#8a5a00;padding:2px 10px;border-radius:10px;font-weight:bold;">卡密兑换</span></p>
+    <p><strong>兑换：</strong>${KB_CARDS[r.kbCard].name}</p>
+    <p style="font-size:13px;color:#8a5a00;">请核对截图金额与所选卡密一致后再通过。</p>`;
+  }
+  return `
+    <p><strong>申请类型：</strong>AI 服务领取</p>
+    <p><strong>选择权益：</strong></p>${aiList}`;
 }
 
 // ============================================================
@@ -223,8 +284,23 @@ async function handleReview(request, env, corsHeaders) {
     }
   }
 
-  if (record.applyType === 'card') {
+  const anyAi = record.wantTianka || record.wantCoze || record.wantQuota || record.wantMma;
+  if (record.kbCard && !anyAi) {
     return approveCardRedeem(env, record, applyId);
+  }
+
+  // 卡密 + AI 服务一起发（新表单的赛中资料）：先取卡密，库存不足就整单不发，AI 权益也不动
+  let kbCode = null;
+  const kbInfo = record.kbCard ? KB_CARDS[record.kbCard] : null;
+  if (record.kbCard) {
+    if (!kbInfo) {
+      return htmlPage('❌ 申请里的卡密类型无效，请拒绝后让用户重新提交');
+    }
+    kbCode = await takeNextCard(env, kbInfo.list);
+    if (!kbCode) {
+      return htmlPage(`⚠️ <strong>${kbInfo.name}</strong> 库存已发完，本次卡密和 AI 权益都未发放。<br><br>补货后重新点击邮件里的「通过」即可，申请仍保留 72 小时。`);
+    }
+    record.kbCode = kbCode;
   }
 
   // 批准 - 获取四种权益
@@ -246,10 +322,11 @@ async function handleReview(request, env, corsHeaders) {
   // 邮件失败不能影响卡密交付 —— 记录失败原因，仍把卡密展示给管理员手动补发
   let mailError = null;
   try {
+    const productName = record.productName || '完整版';
     await sendEmail(env, {
       to: record.userEmail,
-      subject: '【BZD数模社】✅ 您的完整版权益已发放',
-      html: approveEmailHtml(record.userEmail, tianka, cozeMi, quota, mma),
+      subject: `【BZD数模社】✅ 您的${productName}权益已发放`,
+      html: approveEmailHtml(record.userEmail, tianka, cozeMi, quota, mma, { productName: record.productName, card: kbInfo, code: kbCode }),
     });
   } catch (e) {
     mailError = e.message;
@@ -433,16 +510,30 @@ async function getNextItem(env, varName) {
 // ============================================================
 // 邮件模板 - 四种权益
 // ============================================================
-function approveEmailHtml(email, tianka, cozeMi, quota, mma) {
+function approveEmailHtml(email, tianka, cozeMi, quota, mma, opts = {}) {
+  // opts.productName：新表单所选资料名；旧表单为空，沿用「完整版资料」措辞
+  const what = opts.productName || '完整版资料';
+  const isLike = opts.productName === PRODUCTS.like.name;
   return `
 <div style="font-family:'Microsoft YaHei',sans-serif;max-width:600px;margin:0 auto;">
   <div style="background:linear-gradient(135deg,#0a2d6e,#1a4fa8);color:white;padding:28px;border-radius:10px 10px 0 0;text-align:center;">
     <h1 style="margin:0;font-size:24px;letter-spacing:3px;">BZD 数模社</h1>
-    <p style="margin:8px 0 0;color:#cfe0ff;font-size:14px;">完整版资料权益已发放</p>
+    <p style="margin:8px 0 0;color:#cfe0ff;font-size:14px;">${what}权益已发放</p>
   </div>
   <div style="background:#f0f6ff;padding:24px;border:1px solid #c0d4ef;">
     <p style="color:#0a2d6e;font-size:15px;">亲爱的同学，您好！</p>
-    <p style="color:#3a5080;">您购买的 <strong>完整版资料</strong> 审核已通过，以下是您的专属权益：</p>
+    <p style="color:#3a5080;">${isLike ? '感谢点赞支持！您的点赞截图审核已通过' : `您的 <strong>${what}</strong> 审核已通过`}，以下是您的专属权益：</p>
+
+    ${opts.card && opts.code ? `
+    <div style="background:white;border:1.5px solid #c0d4ef;border-radius:8px;padding:20px;margin:16px 0;">
+      <h3 style="color:#0a2d6e;margin:0 0 12px;border-bottom:2px solid #3b7dd8;padding-bottom:8px;">
+        📚 ${opts.card.name} 卡密
+      </h3>
+      <p style="margin:6px 0;"><strong>卡密：</strong><code style="background:#f0f6ff;padding:4px 12px;border-radius:4px;font-size:16px;color:#c55a11;font-weight:bold;">${opts.code}</code></p>
+      <p style="margin:6px 0;"><strong>使用地址：</strong><a href="https://kb.bzdshumo.com/?entry=${opts.card.entry}" style="color:#1a4fa8;">https://kb.bzdshumo.com/?entry=${opts.card.entry}</a></p>
+      <p style="margin:6px 0;"><strong>有效期：</strong>${opts.card.note}</p>
+      <p style="margin:10px 0 0;font-size:12px;color:#6080a8;">打开上面的地址，输入卡密即可登录 BZD 数模知识库。卡密每张最多 2 台设备同时登录，请勿转发他人。</p>
+    </div>` : ''}
 
     ${tianka ? `
     <div style="background:white;border:1.5px solid #c0d4ef;border-radius:8px;padding:20px;margin:16px 0;">
@@ -469,7 +560,7 @@ function approveEmailHtml(email, tianka, cozeMi, quota, mma) {
     ${quota ? `
     <div style="background:white;border:1.5px solid #c0d4ef;border-radius:8px;padding:20px;margin:16px 0;">
       <h3 style="color:#0a2d6e;margin:0 0 12px;border-bottom:2px solid #3b7dd8;padding-bottom:8px;">
-        💳 AI额度【美元】（包含 GPT、Claude、Gemini、Grok 等）
+        💳 AI额度【27 美元】（包含 GPT、Claude、Gemini、Grok 等）
       </h3>
       <p style="margin:6px 0;"><strong>兑换链接：</strong><a href="https://kapibala.asia/sign-up?aff=bzdsxjm" style="color:#1a4fa8;">https://kapibala.asia/sign-up?aff=bzdsxjm</a></p>
       <p style="margin:6px 0;"><strong>兑换码：</strong><code style="background:#f0f6ff;padding:4px 12px;border-radius:4px;font-size:15px;color:#c55a11;font-weight:bold;">${quota}</code></p>
@@ -507,7 +598,7 @@ function rejectEmailHtml(email) {
   </div>
   <div style="padding:24px;background:#fff;">
     <p>同学您好，您提交的申请未能通过审核。</p>
-    <p>可能原因：截图不清晰 / 未购买完整版 / 订单金额不符。</p>
+    <p>可能原因：截图不清晰 / 所选资料与购买记录不符 / 订单金额不符 / 点赞截图不足 9 条。</p>
     <p>如有疑问请加微信 <strong>bzdsxjm521</strong> 联系客服。</p>
   </div>
   <div style="background:#0a2d6e;color:#90b8f0;padding:14px;text-align:center;border-radius:0 0 10px 10px;font-size:12px;">
@@ -602,7 +693,7 @@ async function handlePending(request, env, corsHeaders) {
     const raw = await env.BZD_KV.get(key.name);
     if (raw) {
       const r = JSON.parse(raw);
-      items.push({ applyId: r.applyId, userEmail: r.userEmail, applyType: r.applyType || 'ai', kbCard: r.kbCard || '', status: r.status, createdAt: r.createdAt });
+      items.push({ applyId: r.applyId, userEmail: r.userEmail, applyType: r.applyType || 'ai', product: r.product || '', kbCard: r.kbCard || '', status: r.status, createdAt: r.createdAt });
     }
   }
   return json(items, 200, corsHeaders);
