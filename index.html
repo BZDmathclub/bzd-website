@@ -301,6 +301,19 @@ a { color:inherit; }
   .rd .redeem-result { margin:0 18px 20px; }
 }
 
+/* 知识库购买平台 */
+.kb-shops-h { margin:18px 0 10px; font-size:14px; font-weight:800; color:var(--ink); }
+.kb-shops { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kb-shop { display:flex; flex-direction:column; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; transition:border-color .2s; }
+.kb-shop:hover { border-color:var(--brand); }
+.kb-shop-a { display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-height:48px; padding:12px 14px; color:var(--ink); text-decoration:none; }
+.kb-shop-a b { font-size:16px; }
+.kb-shop-a span { font-size:13px; font-weight:700; color:var(--brand); }
+.kb-shop-c { min-height:34px; border:0; border-top:1px solid var(--line); background:var(--band); color:var(--ink-2); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.kb-shop-c:hover { color:var(--brand); }
+.kb-shop-a:focus-visible, .kb-shop-c:focus-visible { outline:3px solid #f59e0b; outline-offset:-3px; }
+.kb-shops-tip { margin:10px 0 0; font-size:12.5px; line-height:1.7; color:var(--ink-3); }
+
 /* 页脚 */
 .ft { background:#0b1324; color:#94a3b8; }
 .ft-inner { max-width:1200px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:240px 1fr; gap:48px; }
@@ -1039,7 +1052,8 @@ a { color:inherit; }
 .kb-modal { position:fixed; inset:0; z-index:1100; background:rgba(8,20,45,.55); display:flex; align-items:center; justify-content:center; padding:20px; }
 .kb-modal[hidden] { display:none; }
 .kb-modal-box { position:relative; width:100%; max-width:440px; max-height:90vh; overflow-y:auto; background:#fff; border-radius:14px; padding:28px 26px 24px; box-shadow:0 24px 60px rgba(0,0,0,.3); }
-.kb-modal-x { position:absolute; top:10px; right:14px; border:none; background:none; font-size:26px; color:var(--text-light); cursor:pointer; line-height:1; }
+.kb-modal-x { position:absolute; top:8px; right:8px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px; background:none; font-size:26px; color:var(--text-light); cursor:pointer; line-height:1; }
+.kb-modal-x:hover { background:var(--band); color:var(--ink); }
 .kb-modal-tag { display:inline-block; font-size:11px; font-weight:800; padding:2px 10px; border-radius:20px; background:var(--blue-bg); color:var(--blue-mid); font-family:Consolas,'Courier New',monospace; }
 .kb-modal-box h3 { margin:10px 0 4px; font-size:21px; font-weight:900; color:var(--blue-deep); }
 .kb-modal-box .kb-list { margin:14px 0; }
@@ -2035,7 +2049,7 @@ a { color:inherit; }
           <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
         <div class="nr-card-title">文库会员</div>
-        <div class="nr-card-sub">早鸟 99 元</div>
+        <div class="nr-card-sub" data-kb-sub="wenku">限时 5 折 99 元</div>
       </div>
 
       <div class="nr-card nr-card-buy" onclick="openKbBuy('zhiku')">
@@ -2043,7 +2057,7 @@ a { color:inherit; }
           <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
         </div>
         <div class="nr-card-title">智库会员</div>
-        <div class="nr-card-sub">早鸟 199 元</div>
+        <div class="nr-card-sub" data-kb-sub="zhiku">限时 5 折 199 元</div>
       </div>
 
   </div>
@@ -2329,7 +2343,7 @@ a { color:inherit; }
         <span class="kb-badge">BZDWK-</span>
         <div class="kb-card-name">BZD 文库会员</div>
         <div class="kb-card-meta">首次登录起 400 天有效</div>
-        <div class="kb-price"><b>99</b> 元<s>原价 199</s><span>早鸟 5 折</span></div>
+        <div class="kb-price" data-kb-price="wenku"><b>99</b> 元<s>原价 199</s><span>限时 5 折</span></div>
       </div>
       <ul class="kb-list">
         <li><b>公开资料</b> 6 项：优秀论文、数模字典、实用 Skills、AI 痕迹检测、模板、提示词，一键下载整项，不限次</li>
@@ -2349,7 +2363,7 @@ a { color:inherit; }
         <span class="kb-badge kb-badge-gold">BZDZK-</span>
         <div class="kb-card-name">BZD 智库会员</div>
         <div class="kb-card-meta">首次登录起 400 天有效</div>
-        <div class="kb-price"><b>199</b> 元<s>原价 399</s><span>早鸟 5 折</span></div>
+        <div class="kb-price" data-kb-price="zhiku"><b>199</b> 元<s>原价 399</s><span>限时 5 折</span></div>
       </div>
       <ul class="kb-list">
         <li>文库全部内容：公开资料 + 内部资料 + <b>模拟评审</b><span class="kb-on">新上线</span></li>
@@ -2391,8 +2405,8 @@ a { color:inherit; }
         <thead><tr>
           <th>名称</th><th>具体内容</th>
           <th>公开知识库<small>免费</small></th>
-          <th>文库会员<small>早鸟 99 元</small></th>
-          <th class="zk">智库会员<small>早鸟 199 元</small></th>
+          <th>文库会员<small data-kb-sub="wenku">限时 5 折 99 元</small></th>
+          <th class="zk">智库会员<small data-kb-sub="zhiku">限时 5 折 199 元</small></th>
           <th>当前状态</th>
         </tr></thead>
         <tbody>
@@ -2433,8 +2447,8 @@ a { color:inherit; }
     </div>
     <div class="kb-cmp-foot">
       <span class="kb-cmp-legend"><span class="ok">✓</span> 包含　<span class="no">—</span> 不包含　· 状态为资料当前上架进度，持续更新</span>
-      <a class="kb-btn kb-btn-line" href="javascript:openKbBuy('wenku')">购买文库会员 · 99 元</a>
-      <a class="kb-btn kb-btn-main" href="javascript:openKbBuy('zhiku')">购买智库会员 · 199 元</a>
+      <a class="kb-btn kb-btn-line" href="javascript:openKbBuy('wenku')" data-kb-btn="wenku">购买文库会员 · 99 元</a>
+      <a class="kb-btn kb-btn-main" href="javascript:openKbBuy('zhiku')" data-kb-btn="zhiku">购买智库会员 · 199 元</a>
     </div>
   </details>
 
@@ -3667,12 +3681,14 @@ a { color:inherit; }
     <div class="kb-price kb-price-lg" id="kb-buy-price"></div>
     <ul class="kb-list" id="kb-buy-list"></ul>
     <ol class="kb-steps">
-      <li>点「立即购买」付款，保存购买记录截图</li>
+      <li>任选一个平台下单付款，保存购买记录截图</li>
       <li>在「<a href="#redeem" onclick="closeKbBuy()">资料领取 → 领取权益</a>」选择对应会员、上传截图，卡密发到邮箱</li>
       <li>打开 kb.bzdshumo.com 输入卡密登录</li>
     </ol>
+    <div class="kb-shops-h">选择购买平台</div>
+    <div class="kb-shops" id="kb-buy-shops"></div>
+    <p class="kb-shops-tip">微信里打不开淘宝、闲鱼链接时，点「复制口令」再打开对应 App；淘宝、抖音下单时请选对会员规格。</p>
     <div class="kb-modal-actions">
-      <a class="kb-btn kb-btn-main" id="kb-buy-btn" href="#" target="_blank" rel="noopener">立即购买</a>
       <a class="kb-btn kb-btn-line" id="kb-buy-login" href="#" target="_blank" rel="noopener">已有卡密 · 登录 ↗</a>
     </div>
   </div>
@@ -4446,25 +4462,69 @@ function kbOpen(path) {
 }
 
 /* ---- 数模知识库：购买弹窗（文库 / 智库）---- */
+// 限时 5 折到 2026-12-02 00:00（北京时间），之后自动显示 7 折。改价 / 改截止时间只改这里
+var KB_PROMO_END = Date.parse('2026-12-02T00:00:00+08:00');
+var KB_PRICE = {
+  wenku: { orig: 199, promo: 99, normal: 139.3 },
+  zhiku: { orig: 399, promo: 199, normal: 279.3 }
+};
+function kbDeal(key) {
+  var p = KB_PRICE[key], on = Date.now() < KB_PROMO_END;
+  return { price: on ? p.promo : p.normal, orig: p.orig, off: on ? '限时 5 折' : '7 折' };
+}
+// 四个购买平台（按用户给的顺序）。淘宝、抖音两种会员是同一个商品，下单选规格
+var KB_SHOPS = {
+  wenku: [
+    { name: '淘宝', url: 'https://e.tb.cn/h.jLuObWKAVtV9onz?tk=s3WC6iSA3Sp', code: '【淘宝】https://e.tb.cn/h.jLuObWKAVtV9onz?tk=s3WC6iSA3Sp CZ356 「数模知识库-BZD数模社」' },
+    { name: '闲鱼', url: 'https://m.tb.cn/h.jpB9qit?tk=y9JV6iSJYPo', code: '【闲鱼】https://m.tb.cn/h.jpB9qit?tk=y9JV6iSJYPo CZ225 「快来捡漏【BZD数模社文库会员兑换码】」' },
+    { name: '面包多', url: 'https://mbd.pub/o/bread/mbd-YZaWmJ9vaw==' },
+    { name: '抖音', url: 'https://haohuo.jinritemai.com/ecommerce/trade/detail/index.html?id=3857033588763656479&origin_type=605&pd_hide_footer=1' }
+  ],
+  zhiku: [
+    { name: '淘宝', url: 'https://e.tb.cn/h.jLuObWKAVtV9onz?tk=s3WC6iSA3Sp', code: '【淘宝】https://e.tb.cn/h.jLuObWKAVtV9onz?tk=s3WC6iSA3Sp CZ356 「数模知识库-BZD数模社」' },
+    { name: '闲鱼', url: 'https://m.tb.cn/h.jqRgovv?tk=jShb6iSqrYU', code: '【闲鱼】https://m.tb.cn/h.jqRgovv?tk=jShb6iSqrYU CZ005 「快来捡漏【BZD数模社智库会员兑换码】」' },
+    { name: '面包多', url: 'https://mbd.pub/o/bread/mbd-YZaWmJ9vag==' },
+    { name: '抖音', url: 'https://haohuo.jinritemai.com/ecommerce/trade/detail/index.html?id=3857033588763656479&origin_type=605&pd_hide_footer=1' }
+  ]
+};
 var KB_PLANS = {
-  wenku: { tag: 'BZDWK-', name: 'BZD 文库会员', price: 99, orig: 199, entry: 'wenku', buy: 'https://mbd.pub/o/bread/mbd-YZaWmJ9vaw==',
+  wenku: { tag: 'BZDWK-', name: 'BZD 文库会员', entry: 'wenku',
     items: ['公开资料 6 项：一键下载整项，查看下载不限次', '内部资料：在线查看不限次，下载每天 30 个', '模拟评审：27 篇真实论文，先判奖项再看真实结果', '接入你自己的 AI，阅读资料不限次', '赠竞赛资料兑换券：基础版 1 张 + 进阶版 1 张', '首次登录起 400 天有效'] },
-  zhiku: { tag: 'BZDZK-', name: 'BZD 智库会员', price: 199, orig: 399, entry: 'zhiku', buy: 'https://mbd.pub/o/bread/YZaWmJ9vag==',
+  zhiku: { tag: 'BZDZK-', name: 'BZD 智库会员', entry: 'zhiku',
     items: ['文库全部内容：公开资料 + 内部资料 + 模拟评审', '6 项 AI 写作诊断工具（已上线）', '站内 AI 问答（即将开放）', '赠竞赛资料兑换券：基础版 1 张 + 完整版 2 张', '首次登录起 400 天有效'] }
 };
+function kbPriceHtml(key) {
+  var d = kbDeal(key);
+  return '<b>' + d.price + '</b> 元<s>原价 ' + d.orig + '</s><span>' + d.off + '</span>';
+}
+function kbApplyPrices() {
+  document.querySelectorAll('[data-kb-price]').forEach(function (e) { e.innerHTML = kbPriceHtml(e.getAttribute('data-kb-price')); });
+  document.querySelectorAll('[data-kb-sub]').forEach(function (e) { var d = kbDeal(e.getAttribute('data-kb-sub')); e.textContent = d.off + ' ' + d.price + ' 元'; });
+  document.querySelectorAll('[data-kb-btn]').forEach(function (e) {
+    var k = e.getAttribute('data-kb-btn'); e.textContent = '购买' + KB_PLANS[k].name.replace('BZD ', '') + ' · ' + kbDeal(k).price + ' 元';
+  });
+}
+kbApplyPrices();
+(function () { var left = KB_PROMO_END - Date.now(); if (left > 0 && left < 3 * 864e5) setTimeout(kbApplyPrices, left + 1000); })();
+function kbEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 function openKbBuy(key) {
   var p = KB_PLANS[key]; if (!p) return;
   document.getElementById('kb-buy-tag').textContent = p.tag;
   document.getElementById('kb-buy-title').textContent = p.name;
-  document.getElementById('kb-buy-price').innerHTML = '<b>' + p.price + '</b> 元<s>原价 ' + p.orig + '</s><span>早鸟 5 折</span>';
+  document.getElementById('kb-buy-price').innerHTML = kbPriceHtml(key);
   document.getElementById('kb-buy-list').innerHTML = p.items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-  var bb = document.getElementById('kb-buy-btn');
-  bb.href = p.buy; bb.target = '_blank'; bb.rel = 'noopener';
-  bb.textContent = '立即购买 · ' + p.price + ' 元 ↗';
+  document.getElementById('kb-buy-shops').innerHTML = KB_SHOPS[key].map(function (sh) {
+    return '<div class="kb-shop"><a class="kb-shop-a" href="' + kbEsc(sh.url) + '" target="_blank" rel="noopener"><b>' + sh.name + '</b><span>去下单 ↗</span></a>' +
+      (sh.code ? '<button type="button" class="kb-shop-c" data-code="' + kbEsc(sh.code) + '">复制口令</button>' : '') + '</div>';
+  }).join('');
   document.getElementById('kb-buy-login').href = 'https://kb.bzdshumo.com/?entry=' + p.entry;
   document.getElementById('kb-buy-modal').hidden = false;
   document.body.style.overflow = 'hidden';
 }
+document.getElementById('kb-buy-shops').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.kb-shop-c') : null;
+  if (b) copyText(b.getAttribute('data-code'), b);
+});
 function closeKbBuy() {
   document.getElementById('kb-buy-modal').hidden = true;
   document.body.style.overflow = '';
