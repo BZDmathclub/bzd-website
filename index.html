@@ -302,24 +302,19 @@ a { color:inherit; }
 
 /* 首页成绩 + 入口卡 v2 */
 .proof { background:var(--band); }
-.proof-in { max-width:1200px; margin:0 auto; padding:88px 24px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px; align-items:center; }
-.proof-k { margin:0 0 14px; font-size:14px; font-weight:800; letter-spacing:2px; color:var(--brand); }
-.proof-t { margin:0; font-size:clamp(30px, 3.2vw, 44px); line-height:1.25; font-weight:800; color:var(--ink); }
-.proof-s { margin:18px 0 0; font-size:16px; line-height:1.85; color:var(--ink-2); }
-.proof-more { display:inline-flex; align-items:center; min-height:40px; margin-top:18px; font-size:15px; font-weight:800; color:var(--brand); text-decoration:none; }
+.proof-in { max-width:1200px; margin:0 auto; padding:44px 24px 36px; }
+.proof-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 24px; margin-bottom:10px; }
+.proof-t { margin:0; font-size:24px; font-weight:800; letter-spacing:.5px; color:var(--ink); }
+.proof-more { display:inline-flex; align-items:center; min-height:40px; font-size:15px; font-weight:800; color:var(--brand); text-decoration:none; }
 .proof-more:hover { text-decoration:underline; }
-.proof-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.proof-cap { display:block; font-size:13px; font-weight:800; letter-spacing:1px; color:var(--ink-3); }
-.proof-main { grid-column:1 / -1; padding:28px 30px 24px; border-radius:var(--r-panel); background:var(--ink); color:#fff; }
-.proof-main .proof-cap { color:#9fb0c8; }
-.proof-nums { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:14px 0 18px; }
-.proof-nums b { display:block; font-size:clamp(48px, 5.2vw, 72px); line-height:1; font-weight:800; letter-spacing:-1px; }
-.proof-nums span { display:block; margin-top:10px; font-size:15px; font-weight:700; color:#dbe4f1; }
-.proof-foot { margin:0; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); font-size:14px; color:#c3cfe0; }
-.proof-side { padding:22px 24px; border-radius:var(--r-panel); background:#fff; border:1px solid var(--line); }
-.proof-side b { display:flex; align-items:baseline; gap:6px; margin:10px 0 8px; font-size:40px; line-height:1; font-weight:800; color:var(--ink); }
-.proof-side b small { font-size:15px; font-weight:700; color:var(--ink-2); }
-.proof-side p { margin:0; font-size:14px; line-height:1.7; color:var(--ink-2); }
+.proof-row { display:grid; grid-template-columns:112px minmax(0,1fr); align-items:center; gap:16px; padding:16px 0; border-top:1px solid #d6deea; }
+.proof-cap { font-size:14px; font-weight:800; color:var(--ink-2); }
+.proof-items { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 36px; }
+.proof-i { display:flex; align-items:baseline; gap:8px; }
+.proof-i b { font-size:34px; line-height:1; font-weight:800; letter-spacing:-.5px; color:var(--ink); }
+.proof-row-main .proof-i b { color:var(--brand); }
+.proof-i span { font-size:14.5px; font-weight:700; color:var(--ink-2); }
+.proof-note { margin:0; font-size:14px; font-weight:600; color:var(--ink-2); }
 .go-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
 .go { position:relative; display:flex; flex-direction:column; gap:10px; min-height:300px; padding:26px 24px 22px; border:1px solid var(--line); border-radius:var(--r-panel); background:#fff; color:var(--ink); text-decoration:none; transition:border-color .2s, box-shadow .2s, transform .2s; }
 .go:hover { border-color:var(--brand); box-shadow:0 14px 30px rgba(15,23,42,.08); transform:translateY(-3px); }
@@ -339,23 +334,22 @@ a { color:inherit; }
 .go-hot .go-b { color:#fff; border-top-color:rgba(255,255,255,.16); }
 .go-hot:hover { border-color:var(--ink); box-shadow:0 16px 34px rgba(15,23,42,.28); }
 @media (max-width:1080px) {
-  .proof-in { grid-template-columns:1fr; gap:32px; }
   .go-grid { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:860px) {
-  .proof-in { padding:56px 20px; }
-  .proof-main { padding:22px 20px 18px; }
-  .proof-nums { gap:8px; }
-  .proof-nums span { font-size:13px; }
-  .proof-side { padding:18px; }
-  .proof-side b { font-size:32px; }
+  .proof-in { padding:32px 20px 24px; }
+  .proof-t { font-size:20px; }
+  .proof-row { grid-template-columns:1fr; gap:12px; padding:14px 0; }
+  .proof-items { display:grid; grid-template-columns:repeat(3,1fr); gap:14px 10px; }
+  .proof-i { flex-direction:column; align-items:flex-start; gap:4px; }
+  .proof-i b { font-size:28px; }
+  .proof-i span { font-size:13px; line-height:1.45; }
+  .proof-note { grid-column:1 / -1; font-size:13px; line-height:1.6; }
   .go-grid { grid-template-columns:1fr; gap:12px; }
   .go { min-height:0; padding:22px 20px 18px; }
   .go-t { font-size:22px; }
 }
-@media (max-width:420px) { .proof-grid { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion: reduce) { .go, .go-b i { transition:none; } .go:hover { transform:none; } }
-
 /* 五大知识板块 */
 .ks-wrap { padding:24px 22px 22px; border-bottom:1px solid var(--line); background:#f7f9fd; }
 .ks-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:16px; }
@@ -1397,31 +1391,27 @@ a { color:inherit; }
 <!-- 数字带 -->
 <section class="proof" aria-labelledby="proof-t">
   <div class="proof-in">
-    <div class="proof-lead">
-      <p class="proof-k">BZD 主理人</p>
-      <h2 class="proof-t" id="proof-t">自己拿过奖，<br>也带学生拿奖。</h2>
-      <p class="proof-s">2020—2021 年个人独立参赛 31 场全部获奖，2022 年起赛中指导，同时有国家级竞赛命题与评审经验。</p>
+    <div class="proof-top">
+      <h2 class="proof-t" id="proof-t">BZD 数模社近年成绩汇总</h2>
       <a class="proof-more" href="#page-feedback">看学员获奖反馈 →</a>
     </div>
-    <div class="proof-grid">
-      <div class="proof-main">
-        <span class="proof-cap">指导学员成绩</span>
-        <div class="proof-nums">
-          <div><b>7</b><span>美赛 F 奖</span></div>
-          <div><b>3</b><span>国赛一等奖</span></div>
-          <div><b>6</b><span>国赛二等奖</span></div>
-        </div>
-        <p class="proof-foot">深圳杯前十 · 亚太杯前八 · 研赛某题第一、第三</p>
+    <div class="proof-row proof-row-main">
+      <span class="proof-cap">助攻成绩</span>
+      <div class="proof-items">
+        <div class="proof-i"><b>7</b><span>美赛 F 奖</span></div>
+        <div class="proof-i"><b>3</b><span>国赛一等奖</span></div>
+        <div class="proof-i"><b>6</b><span>国赛二等奖</span></div>
+        <p class="proof-note">深圳杯前十 · 亚太杯前八 · 研赛某题第一、第三</p>
       </div>
-      <div class="proof-side">
-        <span class="proof-cap">个人参赛</span>
-        <b>31<small>场全部获奖</small></b>
-        <p>蝉联两年数模大满贯 · 国二、美 M、亚太特</p>
-      </div>
-      <div class="proof-side">
-        <span class="proof-cap">命题与评审</span>
-        <b>4<small>项竞赛评审</small></b>
-        <p>万人级竞赛命题、赛制制定 · CSIAM 终身会员</p>
+    </div>
+    <div class="proof-row">
+      <span class="proof-cap">数模社社员</span>
+      <div class="proof-items">
+        <div class="proof-i"><b>1</b><span>高教社杯某赛区评委</span></div>
+        <div class="proof-i"><b>3</b><span>万人级别数模评委老师</span></div>
+        <div class="proof-i"><b>2</b><span>数模竞赛命题老师</span></div>
+        <div class="proof-i"><b>2</b><span>美赛 O 奖</span></div>
+        <div class="proof-i"><b>1</b><span>国赛数模之星</span></div>
       </div>
     </div>
   </div>
