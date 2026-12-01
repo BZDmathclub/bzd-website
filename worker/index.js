@@ -366,10 +366,14 @@ async function approveCardRedeem(env, record, applyId) {
 
   let mailError = null;
   try {
+    // 文库 / 智库会员附讨论交流群二维码；赛中资料卡不附
+    const isMember = record.kbCard === 'wenku' || record.kbCard === 'zhiku';
+    const qr = isMember ? await kbGroupQr(env) : null;
     await sendEmail(env, {
       to: record.userEmail,
       subject: `【BZD数模社】✅ 您的${card.name}卡密已发放`,
-      html: cardEmailHtml(card, code),
+      html: cardEmailHtml(card, code, isMember ? groupBlockHtml(qr) : ''),
+      attachments: qr ? [qr.attachment] : undefined,
     });
   } catch (e) {
     mailError = e.message;
@@ -377,6 +381,40 @@ async function approveCardRedeem(env, record, applyId) {
     await env.BZD_KV.put(`${PENDING_PREFIX}${applyId}`, JSON.stringify(record), { expirationTtl: 60 * 60 * 72 });
   }
   return viewBenefitsPage(record, mailError);
+}
+
+// ============================================================
+// 文库 / 智库会员的讨论交流群二维码（微信群码 7 天过期）
+//   KV `KB_GROUP_QR`        = 二维码 PNG 的 base64（不带 data: 前缀）
+//   KV `KB_GROUP_QR_EXPIRES`= 过期时间 ISO，例如 2026-12-08T00:00:00+08:00
+// 换新码：只改这两个 KV，不用重新部署。过期或没配置时邮件改写「加微信 bzdsxjm521 拉群」
+// ============================================================
+const GROUP_QR_CID = 'bzd-kb-group-qr';
+async function kbGroupQr(env) {
+  const [b64, exp] = await Promise.all([env.BZD_KV.get('KB_GROUP_QR'), env.BZD_KV.get('KB_GROUP_QR_EXPIRES')]);
+  const expMs = exp ? Date.parse(exp) : NaN;
+  if (!b64 || !(expMs > Date.now())) return null;
+  const d = new Date(expMs + 8 * 3600 * 1000); // 显示用北京时间
+  return {
+    attachment: { filename: 'BZD数模知识库交流群.png', content: b64, content_id: GROUP_QR_CID },
+    until: `${d.getUTCMonth() + 1} 月 ${d.getUTCDate()} 日`,
+  };
+}
+
+function groupBlockHtml(qr) {
+  if (qr) {
+    return `
+    <div style="background:white;border:1.5px solid #c0d4ef;border-radius:8px;padding:20px;margin:16px 0;text-align:center;">
+      <h3 style="color:#0a2d6e;margin:0 0 6px;font-size:16px;">💬 数模知识库 · 讨论交流群</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:#3a5080;">微信扫码加入，资料更新、使用答疑都在群里</p>
+      <img src="cid:${GROUP_QR_CID}" alt="数模知识库-BZD数模社 微信群二维码" width="240" style="display:block;margin:0 auto;width:240px;max-width:100%;height:auto;border-radius:8px;">
+      <p style="margin:10px 0 0;font-size:12px;color:#6080a8;">二维码 ${qr.until}前有效；过期或扫不进，请加微信 <strong>bzdsxjm521</strong> 拉你进群</p>
+    </div>`;
+  }
+  return `
+    <div style="background:white;border:1.5px solid #c0d4ef;border-radius:8px;padding:16px 20px;margin:16px 0;">
+      <p style="margin:0;font-size:14px;color:#0a2d6e;"><strong>💬 数模知识库 · 讨论交流群：</strong>请加微信 <strong>bzdsxjm521</strong>，备注「知识库会员」，拉你进群。</p>
+    </div>`;
 }
 
 // 严格按顺序取号，发完即停，绝不回到第 1 行重发
@@ -391,7 +429,7 @@ async function takeNextCard(env, listKey) {
   return list[idx];
 }
 
-function cardEmailHtml(card, code) {
+function cardEmailHtml(card, code, extraHtml = '') {
   return `
 <div style="font-family:'Microsoft YaHei',sans-serif;max-width:600px;margin:0 auto;">
   <div style="background:linear-gradient(135deg,#0a2d6e,#1a4fa8);color:white;padding:28px;border-radius:10px 10px 0 0;text-align:center;">
@@ -407,6 +445,7 @@ function cardEmailHtml(card, code) {
       <p style="margin:6px 0;"><strong>有效期：</strong>${card.note}</p>
       <p style="margin:10px 0 0;font-size:12px;color:#6080a8;">打开上面的地址，输入卡密即可登录 BZD 数模知识库。</p>
     </div>
+    ${extraHtml}
     <div style="background:#fff8e8;border-left:4px solid #f5a623;padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;">
       <p style="margin:0;font-size:13px;color:#5a4000;">
         💡 <strong>温馨提示：</strong>卡密仅限本人使用，每张最多 2 台设备同时登录，请勿转发他人，外泄的卡密会被停用。如遇问题请加微信 <strong>bzdsxjm521</strong>
@@ -688,7 +727,7 @@ ${warnBlock}
 </body></html>`, { headers: { 'Content-Type': 'text/html;charset=UTF-8' } });
 }
 
-async function sendEmail(env, { to, subject, html }) {
+async function sendEmail(env, { to, subject, html, attachments }) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -700,6 +739,7 @@ async function sendEmail(env, { to, subject, html }) {
       to: [to],
       subject,
       html,
+      ...(attachments && attachments.length ? { attachments } : {}),
     }),
   });
   if (!res.ok) {
