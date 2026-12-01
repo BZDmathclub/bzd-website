@@ -72,7 +72,7 @@ a { color:inherit; }
 
 /* ================= 2026-12 改版：字节式克制 ================= */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 28px; border-radius:var(--r-btn); font-size:16px; font-weight:700; text-decoration:none; transition:background .2s, color .2s, border-color .2s; }
-.btn:focus-visible, .ent:focus-visible, .ct-copy:focus-visible, .hx-status:focus-visible, .phead a:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.btn:focus-visible, .ct-copy:focus-visible, .hx-status:focus-visible, .phead a:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
 .ptabs a:focus-visible { outline:3px solid #f59e0b; outline-offset:-3px; border-radius:4px; }
 .btn-primary { background:#fff; color:var(--ink); }
 .btn-primary:hover { background:#e8eef8; }
@@ -102,11 +102,6 @@ a { color:inherit; }
 .hx-status-go { margin-left:auto; color:#c7d2e6; transition:transform .2s; }
 .hx-status:hover .hx-status-go { transform:translateX(4px); color:#fff; }
 
-/* 数字带 */
-.band { background:var(--band); }
-.band-inner { max-width:1200px; margin:0 auto; padding:56px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
-.band-item b { display:block; font-size:56px; line-height:1; font-weight:800; color:var(--ink); letter-spacing:-1px; }
-.band-item span { display:block; margin-top:10px; font-size:15px; color:var(--ink-2); }
 
 /* 通用区块 */
 .sec { max-width:1200px; margin:0 auto; padding:120px 24px; }
@@ -117,15 +112,6 @@ a { color:inherit; }
 .sec-title-lg { font-size:48px; }
 .sec-sub { margin-top:14px; font-size:16px; color:var(--ink-2); }
 
-/* 入口卡 */
-.ent-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-panel); overflow:hidden; }
-.ent { position:relative; display:flex; flex-direction:column; gap:12px; min-height:220px; padding:40px 40px 36px; background:#fff; color:var(--ink); text-decoration:none; transition:background .2s; }
-.ent:hover { background:#f8fafc; }
-.ent-k { font-size:13px; font-weight:700; color:var(--brand); letter-spacing:2px; }
-.ent-t { font-size:30px; font-weight:800; letter-spacing:1px; }
-.ent-d { font-size:15px; color:var(--ink-2); line-height:1.7; padding-right:56px; }
-.ent-go { position:absolute; right:40px; bottom:36px; font-size:26px; color:var(--brand); transition:transform .2s; }
-.ent:hover .ent-go { transform:translateX(6px); }
 
 /* 联系我们 */
 .ct-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
@@ -314,6 +300,93 @@ a { color:inherit; }
 .kb-shop-a:focus-visible, .kb-shop-c:focus-visible { outline:3px solid #f59e0b; outline-offset:-3px; }
 .kb-shops-tip { margin:10px 0 0; font-size:12.5px; line-height:1.7; color:var(--ink-3); }
 
+/* 首页成绩 + 入口卡 v2 */
+.proof { background:var(--band); }
+.proof-in { max-width:1200px; margin:0 auto; padding:88px 24px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px; align-items:center; }
+.proof-k { margin:0 0 14px; font-size:14px; font-weight:800; letter-spacing:2px; color:var(--brand); }
+.proof-t { margin:0; font-size:clamp(30px, 3.2vw, 44px); line-height:1.25; font-weight:800; color:var(--ink); }
+.proof-s { margin:18px 0 0; font-size:16px; line-height:1.85; color:var(--ink-2); }
+.proof-more { display:inline-flex; align-items:center; min-height:40px; margin-top:18px; font-size:15px; font-weight:800; color:var(--brand); text-decoration:none; }
+.proof-more:hover { text-decoration:underline; }
+.proof-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.proof-cap { display:block; font-size:13px; font-weight:800; letter-spacing:1px; color:var(--ink-3); }
+.proof-main { grid-column:1 / -1; padding:28px 30px 24px; border-radius:var(--r-panel); background:var(--ink); color:#fff; }
+.proof-main .proof-cap { color:#9fb0c8; }
+.proof-nums { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:14px 0 18px; }
+.proof-nums b { display:block; font-size:clamp(48px, 5.2vw, 72px); line-height:1; font-weight:800; letter-spacing:-1px; }
+.proof-nums span { display:block; margin-top:10px; font-size:15px; font-weight:700; color:#dbe4f1; }
+.proof-foot { margin:0; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); font-size:14px; color:#c3cfe0; }
+.proof-side { padding:22px 24px; border-radius:var(--r-panel); background:#fff; border:1px solid var(--line); }
+.proof-side b { display:flex; align-items:baseline; gap:6px; margin:10px 0 8px; font-size:40px; line-height:1; font-weight:800; color:var(--ink); }
+.proof-side b small { font-size:15px; font-weight:700; color:var(--ink-2); }
+.proof-side p { margin:0; font-size:14px; line-height:1.7; color:var(--ink-2); }
+.go-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.go { position:relative; display:flex; flex-direction:column; gap:10px; min-height:300px; padding:26px 24px 22px; border:1px solid var(--line); border-radius:var(--r-panel); background:#fff; color:var(--ink); text-decoration:none; transition:border-color .2s, box-shadow .2s, transform .2s; }
+.go:hover { border-color:var(--brand); box-shadow:0 14px 30px rgba(15,23,42,.08); transform:translateY(-3px); }
+.go:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.go-k { font-size:13px; font-weight:800; letter-spacing:1px; color:var(--brand); }
+.go-t { font-size:24px; font-weight:800; letter-spacing:.5px; }
+.go-l { margin:4px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+.go-l li { position:relative; padding-left:16px; font-size:14.5px; line-height:1.6; color:var(--ink-2); }
+.go-l li::before { content:''; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:#9fb4d6; }
+.go-b { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--line); font-size:15px; font-weight:800; color:var(--brand); }
+.go-b i { font-style:normal; font-size:20px; transition:transform .2s; }
+.go:hover .go-b i { transform:translateX(5px); }
+.go-hot { background:var(--ink); border-color:var(--ink); color:#fff; }
+.go-hot .go-k { color:#f5b544; }
+.go-hot .go-l li { color:#c9d4e4; }
+.go-hot .go-l li::before { background:#f5b544; }
+.go-hot .go-b { color:#fff; border-top-color:rgba(255,255,255,.16); }
+.go-hot:hover { border-color:var(--ink); box-shadow:0 16px 34px rgba(15,23,42,.28); }
+@media (max-width:1080px) {
+  .proof-in { grid-template-columns:1fr; gap:32px; }
+  .go-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:860px) {
+  .proof-in { padding:56px 20px; }
+  .proof-main { padding:22px 20px 18px; }
+  .proof-nums { gap:8px; }
+  .proof-nums span { font-size:13px; }
+  .proof-side { padding:18px; }
+  .proof-side b { font-size:32px; }
+  .go-grid { grid-template-columns:1fr; gap:12px; }
+  .go { min-height:0; padding:22px 20px 18px; }
+  .go-t { font-size:22px; }
+}
+@media (max-width:420px) { .proof-grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) { .go, .go-b i { transition:none; } .go:hover { transform:none; } }
+
+/* 五大知识板块 */
+.ks-wrap { padding:24px 22px 22px; border-bottom:1px solid var(--line); background:#f7f9fd; }
+.ks-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:16px; }
+.ks-head b { font-size:18px; font-weight:800; color:var(--ink); }
+.ks-head span { font-size:14px; color:var(--ink-2); }
+.ks-head em { flex-basis:100%%; font-style:normal; font-size:13px; font-weight:700; color:#8a5a00; }
+.ks-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.ks { position:relative; display:flex; flex-direction:column; gap:6px; min-width:0; padding:16px 14px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit; text-align:left; color:var(--ink); cursor:pointer; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
+.ks:hover { border-color:var(--brand); box-shadow:0 10px 24px rgba(15,23,42,.08); }
+.ks:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+.ks-no { position:absolute; right:10px; top:2px; font-size:40px; font-weight:800; line-height:1; color:#eef2f8; }
+.ks-k { position:relative; font-size:10.5px; font-weight:800; letter-spacing:1px; color:var(--brand); }
+.ks b { position:relative; font-size:16px; line-height:1.35; }
+.ks-p { font-size:12.5px; line-height:1.65; color:var(--ink-2); }
+.ks-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+.ks-tags em { font-style:normal; font-size:11.5px; padding:2px 7px; border-radius:999px; background:#eef2f8; color:var(--ink-2); }
+.ks-go { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:10px; border-top:1px solid var(--line); font-size:13px; font-weight:800; color:var(--brand); }
+.ks-go i { display:grid; place-items:center; width:22px; height:22px; border-radius:50%%; background:var(--brand); color:#fff; font-style:normal; font-size:16px; line-height:1; }
+.kb-cmp-table tr.kb-cmp-group td .g-no { margin-right:10px; color:var(--brand); }
+.kb-cmp-table tr.kb-cmp-group td small { margin-left:12px; font-size:12px; font-weight:600; letter-spacing:0; color:var(--ink-3); }
+#ks-modal .ks-box { max-width:640px; }
+.ks-meta { margin:4px 0 14px; font-size:13.5px; color:var(--ink-2); }
+.ks-list { margin:0; padding:0 0 0 1.6em; max-height:min(60vh, 560px); overflow:auto; }
+.ks-list li { padding:9px 4px; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.7; color:var(--ink); }
+@media (max-width:1080px) { .ks-grid { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:860px) {
+  .ks-wrap { padding:18px 14px; }
+  .ks-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .kb-cmp-table tr.kb-cmp-group td small { display:block; margin:2px 0 0; }
+}
+@media (max-width:420px) { .ks-grid { grid-template-columns:1fr; } }
 /* 页脚 */
 .ft { background:#0b1324; color:#94a3b8; }
 .ft-inner { max-width:1200px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:240px 1fr; gap:48px; }
@@ -334,17 +407,10 @@ a { color:inherit; }
   .hx-desc { margin-bottom:28px; }
   .hx-actions .btn { flex:1 1 100%; }
   .hx-status { padding:18px 20px; font-size:14px; }
-  .band-inner { grid-template-columns:1fr 1fr; padding:40px 20px; gap:28px 16px; }
-  .band-item b { font-size:40px; }
-  .band-item span { font-size:13px; }
   .sec { padding:72px 20px; }
   .sec-head { margin-bottom:32px; }
   .sec-title { font-size:26px; }
   .sec-title-lg { font-size:32px; }
-  .ent-grid { grid-template-columns:1fr; }
-  .ent { min-height:0; padding:28px 24px 28px; }
-  .ent-t { font-size:24px; }
-  .ent-go { right:24px; bottom:28px; }
   .ct-grid { grid-template-columns:1fr 1fr; gap:12px; }
   .ct { padding:18px 16px 58px; }
   .ct-v { font-size:19px; }
@@ -369,7 +435,7 @@ a { color:inherit; }
 @media (max-width:420px) { .ct-grid { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion: reduce) {
   .hx-col, .hx-status.is-live .hx-dot { animation:none; }
-  .ent-go, .hx-status-go { transition:none; }
+  .hx-status-go { transition:none; }
 }
 /* ---------- PAGES 分页 ---------- */
 .page[hidden] { display:none !important; }
@@ -1329,12 +1395,35 @@ a { color:inherit; }
 </section>
 
 <!-- 数字带 -->
-<section class="band" aria-label="成绩">
-  <div class="band-inner">
-    <div class="band-item"><b>7</b><span>美赛 F 奖</span></div>
-    <div class="band-item"><b>3</b><span>国赛一等奖</span></div>
-    <div class="band-item"><b>6</b><span>国赛二等奖</span></div>
-    <div class="band-item"><b>31</b><span>场个人参赛全部获奖</span></div>
+<section class="proof" aria-labelledby="proof-t">
+  <div class="proof-in">
+    <div class="proof-lead">
+      <p class="proof-k">BZD 主理人</p>
+      <h2 class="proof-t" id="proof-t">自己拿过奖，<br>也带学生拿奖。</h2>
+      <p class="proof-s">2020—2021 年个人独立参赛 31 场全部获奖，2022 年起赛中指导，同时有国家级竞赛命题与评审经验。</p>
+      <a class="proof-more" href="#page-feedback">看学员获奖反馈 →</a>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-main">
+        <span class="proof-cap">指导学员成绩</span>
+        <div class="proof-nums">
+          <div><b>7</b><span>美赛 F 奖</span></div>
+          <div><b>3</b><span>国赛一等奖</span></div>
+          <div><b>6</b><span>国赛二等奖</span></div>
+        </div>
+        <p class="proof-foot">深圳杯前十 · 亚太杯前八 · 研赛某题第一、第三</p>
+      </div>
+      <div class="proof-side">
+        <span class="proof-cap">个人参赛</span>
+        <b>31<small>场全部获奖</small></b>
+        <p>蝉联两年数模大满贯 · 国二、美 M、亚太特</p>
+      </div>
+      <div class="proof-side">
+        <span class="proof-cap">命题与评审</span>
+        <b>4<small>项竞赛评审</small></b>
+        <p>万人级竞赛命题、赛制制定 · CSIAM 终身会员</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1342,31 +1431,32 @@ a { color:inherit; }
 <section class="sec" id="portal" aria-labelledby="portal-t">
   <div class="sec-head">
     <h2 class="sec-title" id="portal-t">从这里开始</h2>
+    <p class="sec-sub">按你现在要做的事，直接进对应页面</p>
   </div>
-  <div class="ent-grid">
-    <a class="ent" href="#page-comp">
-      <span class="ent-k">赛中</span>
-      <span class="ent-t">美赛助攻资料</span>
-      <span class="ent-d">按赛题购买 · 免费分享版 · 一对一服务</span>
-      <span class="ent-go" aria-hidden="true">→</span>
+  <div class="go-grid">
+    <a class="go go-hot" href="#page-comp">
+      <span class="go-k">美赛备赛中</span>
+      <span class="go-t">美赛助攻资料</span>
+      <ul class="go-l"><li>进阶版、完整版已开放预定</li><li>免费分享版比赛期间开放</li><li>一对一论文检查与指导</li></ul>
+      <span class="go-b">看美赛资料 <i aria-hidden="true">→</i></span>
     </a>
-    <a class="ent" href="#page-kb">
-      <span class="ent-k">资料</span>
-      <span class="ent-t">数模知识库</span>
-      <span class="ent-d">公开库 · 文库 / 智库会员 · 模拟评审</span>
-      <span class="ent-go" aria-hidden="true">→</span>
+    <a class="go" href="#page-kb">
+      <span class="go-k">平时积累</span>
+      <span class="go-t">数模知识库</span>
+      <ul class="go-l"><li>五大板块，27 项权益</li><li>公开库免费，文库 / 智库会员</li><li>数模字典 5700+ 模型</li></ul>
+      <span class="go-b">进知识库 <i aria-hidden="true">→</i></span>
     </a>
-    <a class="ent" href="#page-redeem">
-      <span class="ent-k">领取</span>
-      <span class="ent-t">资料领取</span>
-      <span class="ent-d">使用指南 · 领取 AI 服务与卡密 · 常见问题</span>
-      <span class="ent-go" aria-hidden="true">→</span>
+    <a class="go" href="#page-redeem">
+      <span class="go-k">已经购买</span>
+      <span class="go-t">资料领取</span>
+      <ul class="go-l"><li>上传购买截图，领卡密</li><li>赛中资料附送 AI 服务</li><li>通常 0~2 小时内到邮箱</li></ul>
+      <span class="go-b">去领取 <i aria-hidden="true">→</i></span>
     </a>
-    <a class="ent" href="#page-feedback">
-      <span class="ent-k">口碑</span>
-      <span class="ent-t">助攻反馈</span>
-      <span class="ent-d">个人成绩 · 指导成绩 · 教学与命题评审经历</span>
-      <span class="ent-go" aria-hidden="true">→</span>
+    <a class="go" href="#page-feedback">
+      <span class="go-k">先了解我们</span>
+      <span class="go-t">助攻反馈</span>
+      <ul class="go-l"><li>44 条学员获奖反馈</li><li>主理人成绩与经历</li><li>11 门课程履历</li></ul>
+      <span class="go-b">看反馈 <i aria-hidden="true">→</i></span>
     </a>
   </div>
 </section>
@@ -2331,9 +2421,8 @@ a { color:inherit; }
         <div class="kb-card-meta">进入知识库即可查看公开资料</div>
       </div>
       <ul class="kb-list">
-        <li>优秀论文、数模字典、实用 Skills</li>
-        <li>AI 痕迹检测、竞赛模板 + 论文模板、基础 AI 提示词</li>
-        <li>内部资料、模拟评审、AI 问答、竞赛兑换需购买文库 / 智库会员后使用</li>
+        <li>五大板块中 <b>9 项</b>免费：竞赛规则与信息差、数模字典、优秀论文、实用 Skills、模板、AI 提示词、AI 痕迹检测、授课课件、焚诀 / 秘籍</li>
+        <li>其余 18 项需文库 / 智库会员，见下方权益对比</li>
       </ul>
       <a class="kb-card-btn kb-card-btn-line" href="#national-resources">查看本页公开库 ↑</a>
     </div>
@@ -2346,8 +2435,8 @@ a { color:inherit; }
         <div class="kb-price" data-kb-price="wenku"><b>99</b> 元<s>原价 199</s><span>限时 5 折</span></div>
       </div>
       <ul class="kb-list">
-        <li><b>公开资料</b> 6 项：优秀论文、数模字典、实用 Skills、AI 痕迹检测、模板、提示词，一键下载整项，不限次</li>
-        <li><b>内部资料</b>：美赛官方点评与教学参考，在线查看不限次，下载每天 30 个</li>
+        <li>公开知识库全部 9 项，一键下载整项，不限次</li>
+        <li><b>会员资料 10 项</b>：美赛与国赛差异、评审逻辑与奖项判定、美赛官方点评、美赛专属模型与创新、O 奖创新点 / 可视化 / 中文翻译、美赛论文模板、内部论文赏析、往届助攻资料</li>
         <li><b>模拟评审</b>：27 篇真实竞赛论文，先自己判奖项，提交后揭晓真实结果<span class="kb-on">新上线</span></li>
         <li>接入你自己的 AI，阅读资料不限次</li>
         <li>赠竞赛资料兑换券：<b>基础版 1 张 + 进阶版 1 张</b></li>
@@ -2366,9 +2455,9 @@ a { color:inherit; }
         <div class="kb-price" data-kb-price="zhiku"><b>199</b> 元<s>原价 399</s><span>限时 5 折</span></div>
       </div>
       <ul class="kb-list">
-        <li>文库全部内容：公开资料 + 内部资料 + <b>模拟评审</b><span class="kb-on">新上线</span></li>
-        <li><b>6 项 AI 写作诊断工具</b><span class="kb-on">已上线</span></li>
-        <li>站内 AI 问答：基于会员资料作答，附原文出处<span class="kb-soon">即将开放</span></li>
+        <li>文库全部内容 + <b>模拟评审</b><span class="kb-on">新上线</span></li>
+        <li><b>智库专属 7 项</b>：论文基础检测、格式规范全量检测、选题自动分析、参考文献格式生成<span class="kb-on">已上线</span></li>
+        <li>资料库溯源问答、竞赛奖项预估（2 次）、工单答疑<span class="kb-soon">即将开放</span></li>
         <li>接入你自己的 AI，阅读资料不限次</li>
         <li>赠竞赛资料兑换券：<b>基础版 1 张 + 完整版 2 张</b></li>
       </ul>
@@ -2396,9 +2485,13 @@ a { color:inherit; }
 
   <details class="kb-cmp" id="kb-compare">
     <summary>
-      <span class="kb-cmp-txt"><span class="kb-cmp-t">会员权益版本对比</span><span class="kb-cmp-s">公开知识库 · 文库会员 · 智库会员，27 项权益逐项对比</span></span>
+      <span class="kb-cmp-txt"><span class="kb-cmp-t">五大知识板块 · 三版本权益对比</span><span class="kb-cmp-s">公开知识库 · 文库会员 · 智库会员，五大板块、27 项权益逐项对比</span></span>
       <span class="kb-cmp-toggle"></span>
     </summary>
+    <div class="ks-wrap">
+      <div class="ks-head"><b>美赛知识库五大板块</b><span>认知 → 建模 → 写作 → 表达 → 执行，覆盖完整备赛与参赛链路</span><em>五大板块问题库已建立，未来 60 天逐条回答与更新</em></div>
+      <div class="ks-grid"><button type="button" class="ks" data-ks="review" aria-haspopup="dialog"><span class="ks-no" aria-hidden="true">01</span><span class="ks-k">RULES & JUDGING</span><b>评审规则与竞赛认知</b><span class="ks-p">解决「美赛怎么评、奖项怎么定、哪些认知是错的」</span><span class="ks-tags"><em>官方规则</em><em>国赛差异</em><em>评审尺度</em><em>奖项判定</em><em>误区辟谣</em><em>等级预判</em></span><span class="ks-go">查看 20 个问题 <i aria-hidden="true">+</i></span></button><button type="button" class="ks" data-ks="model" aria-haspopup="dialog"><span class="ks-no" aria-hidden="true">02</span><span class="ks-k">MODELING & VALIDATION</span><b>模型方法与创新验证</b><span class="ks-p">解决「题目怎么拆、模型怎么选、创新怎么做、结果怎样证明可信」</span><span class="ks-tags"><em>选题拆解</em><em>数据处理</em><em>数模字典</em><em>模型创新</em><em>验证分析</em><em>美赛母题</em></span><span class="ks-go">查看 54 个问题 <i aria-hidden="true">+</i></span></button><button type="button" class="ks" data-ks="writing" aria-haspopup="dialog"><span class="ks-no" aria-hidden="true">03</span><span class="ks-k">WRITING & AI USE</span><b>论文写作与 AI 使用</b><span class="ks-p">解决「论文怎么写清楚、AI 怎么用合规、怎样摆脱机器感」</span><span class="ks-tags"><em>摘要结构</em><em>核心章节</em><em>英文表达</em><em>AI 辅助</em><em>痕迹处理</em><em>合规留痕</em><em>提交检测</em></span><span class="ks-go">查看 30 个问题 <i aria-hidden="true">+</i></span></button><button type="button" class="ks" data-ks="visual" aria-haspopup="dialog"><span class="ks-no" aria-hidden="true">04</span><span class="ks-k">VISUAL & FORMAT</span><b>视觉表达、排版与附件</b><span class="ks-p">解决「论文怎样做到专业、清晰、易读，而不只是追求好看」</span><span class="ks-tags"><em>O 奖视觉</em><em>数据可视化</em><em>流程图</em><em>论文排版</em><em>参考文献</em></span><span class="ks-go">查看 23 个问题 <i aria-hidden="true">+</i></span></button><button type="button" class="ks" data-ks="workbench" aria-haspopup="dialog"><span class="ks-no" aria-hidden="true">05</span><span class="ks-k">RESOURCES & WORKBENCH</span><b>资料工具与赛中工作台</b><span class="ks-p">把知识、模板和工具转化为可以直接执行的备赛与赛中流程</span><span class="ks-tags"><em>素材文库</em><em>选题数据</em><em>范文助攻</em><em>组队管理</em><em>智库工具</em></span><span class="ks-go">查看 13 个问题 <i aria-hidden="true">+</i></span></button></div>
+    </div>
     <div class="kb-cmp-scroll">
       <table class="kb-cmp-table">
         <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c3"><col class="c3"><col class="c6"></colgroup>
@@ -2410,38 +2503,38 @@ a { color:inherit; }
           <th>当前状态</th>
         </tr></thead>
         <tbody>
-          <tr class="kb-cmp-group"><td colspan="6">赛中资料兑换</td></tr>
-          <tr><td class="c-name">赛中助攻资料</td><td class="c-detail">数模社赛中对应赛题参考答案，开赛后在知识库选题兑换。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="pl">基础版×1<br><b>进阶版×1</b></span></td><td class="c-plan c-zk" data-label="智库会员"><span class="pl">基础版×1<br><b>完整版×2</b></span></td><td class="c-st"><span class="st st-plan">赛中按赛题开放</span></td></tr>
-          <tr class="kb-cmp-group"><td colspan="6">基础资料</td></tr>
-          <tr><td class="c-name">竞赛模板＋论文模板</td><td class="c-detail">参考优秀论文与竞赛官网发布的论文模板。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
-          <tr><td class="c-name">基础 AI 提示词—数模专用</td><td class="c-detail">数模竞赛专属、本人自用的提示词，涉及数据说明、选题分析、解题思路、论文正文、模型正文、图表描述、摘要、假设、符号与模型总结各板块。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
-          <tr><td class="c-name">数模字典</td><td class="c-detail">5700＋个数学模型，涵盖使用场景、数据要求、关键假设、模型缺陷、禁忌点与原理讲解。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
-          <tr><td class="c-name">多个实用 Skills</td><td class="c-detail">覆盖读题、建模思路、问题重述、章节自查、格式检查、参考文献与附录检查、论文评审等数模工作流。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
-          <tr><td class="c-name">AI 痕迹检测</td><td class="c-detail">检查论文语言模板化、AI 写作痕迹、模型拼装与伪改进。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
+          <tr class="kb-cmp-group"><td colspan="6"><span class="g-no">01</span>评审规则与竞赛认知<small>官方规则 · 国赛差异 · 评审尺度 · 奖项判定 · 误区辟谣 · 等级预判</small></td></tr>
+          <tr><td class="c-name">竞赛规则与信息差</td><td class="c-detail">获奖必看；覆盖 AI 使用报告、提交与匿名要求、页数规范、规则变化及常见认知误区。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">预计1月中上旬完成更新</span></td></tr>
+          <tr><td class="c-name">美赛与国赛差异</td><td class="c-detail">系统说明两类竞赛在命题体系、选题逻辑、模型偏好、论文表达和评审逻辑上的差异，避免直接照搬国赛方法。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">预计12月底完成更新</span></td></tr>
+          <tr><td class="c-name">评审逻辑与奖项判定</td><td class="c-detail">竞赛评阅文件、评阅概述、S／H／M／F／O 达标条件、硬伤与次要扣分点对照及评委常见扣分红线。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">已更新 50%</span></td></tr>
+          <tr><td class="c-name">美赛官方点评与教学参考</td><td class="c-detail">收录评委点评、作者点评、专家点评、实务人士点评和教师备注，用于理解命题意图与评审关注点。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已完成更新</span></td></tr>
+          <tr class="kb-cmp-group"><td colspan="6"><span class="g-no">02</span>模型方法与创新验证<small>选题拆解 · 数据处理 · 模型选择 · 创新改进 · 求解验证 · 美赛母题</small></td></tr>
+          <tr><td class="c-name">数模字典</td><td class="c-detail">5700＋个数学模型，涵盖使用场景、数据要求、关键假设、输入输出、模型缺陷、禁忌点与原理讲解。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
+          <tr><td class="c-name">美赛专属模型与创新</td><td class="c-detail">BZD 数模社独家原创模型；含 10＋种评价模型与 10＋种预测方法，覆盖轻量化改进、求解、验证、灵敏度与稳健性。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">持续更新；预计美赛开赛前三天全部完成</span></td></tr>
+          <tr><td class="c-name">O 奖论文独特创新点</td><td class="c-detail">提炼 O 奖论文的模型创新、问题拆解、验证方式及可迁移思路，辅助研究美赛母题与命题规律。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">平均两周整理一年；预计1月中旬完成更新</span></td></tr>
+          <tr class="kb-cmp-group"><td colspan="6"><span class="g-no">03</span>论文写作与 AI 使用<small>摘要结构 · 核心章节 · 英文表达 · AI 辅助 · 痕迹处理 · 合规留痕 · 提交检测</small></td></tr>
+          <tr><td class="c-name">美赛论文模板</td><td class="c-detail">摘要与整体结构：高分摘要正反样例、自检清单、具体结果、章节顺序、篇幅分配与论文完整性，规避 AI 套路化。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
+          <tr><td class="c-name">基础 AI 提示词—数模专用</td><td class="c-detail">本人自用的数模提示词，覆盖数据说明、选题分析、建模思路、正文、图表、摘要、假设、符号与模型总结。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
+          <tr><td class="c-name">AI 痕迹与同质化检测</td><td class="c-detail">检查语言模板化、AI 写作痕迹、机械排比、模型拼装与伪改进，辅助统一全文术语、逻辑与写作风格。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
+          <tr class="kb-cmp-group"><td colspan="6"><span class="g-no">04</span>视觉表达、排版与附件<small>O 奖视觉拆解 · 数据可视化 · 流程图 · 论文排版 · 参考文献</small></td></tr>
+          <tr><td class="c-name">O 奖论文可视化</td><td class="c-detail">提取 O 奖论文可编辑流程图，整理模型架构图 AI 提示词、绘图提示词与配色方案。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">平均两周整理一年；预计1月中旬完成更新</span></td></tr>
+          <tr class="kb-cmp-group"><td colspan="6"><span class="g-no">05</span>资料工具与赛中工作台<small>备赛素材 · 选题数据 · 范文助攻 · 组队管理 · 智库专属工具</small></td></tr>
+          <tr><td class="c-name">竞赛模板＋论文模板</td><td class="c-detail">参考优秀论文与竞赛官网发布的论文模板，提供可直接用于备赛的结构与排版参考。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
+          <tr><td class="c-name">多个实用 Skills</td><td class="c-detail">覆盖读题、建模思路、问题重述、章节自查、格式检查、参考文献与附录检查、论文评审等工作流。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">初步完成更新，待优化</span></td></tr>
+          <tr><td class="c-name">授课课件</td><td class="c-detail">日常讲课与培训使用的数学建模授课课件 PDF，作为系统备赛素材使用。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
+          <tr><td class="c-name">焚诀／秘籍</td><td class="c-detail">美赛组队、赛中焚诀——真东西，不藏掖；参赛秘籍——必备的多种工具与三天四夜执行方法。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">预计1月中上旬完成更新</span></td></tr>
           <tr><td class="c-name">优秀论文</td><td class="c-detail">收录 MCM、ICM、HiMCM、IM2C 等竞赛优秀学生论文，按竞赛、年份和赛题分类查阅。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已完成更新</span></td></tr>
-          <tr><td class="c-name">授课课件</td><td class="c-detail">日常讲课与培训使用的数学建模授课课件 PDF。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
-          <tr><td class="c-name">焚诀／秘籍</td><td class="c-detail">美赛组队、赛中焚诀——真东西，不藏掖；参赛秘籍——必备的多种工具。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">预计 1 月中上旬完成更新</span></td></tr>
-          <tr><td class="c-name">评阅资料</td><td class="c-detail">竞赛评阅文件、评阅概述、命题人点评文章及评委常见扣分红线。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">已更新 50%</span></td></tr>
-          <tr><td class="c-name">竞赛信息差</td><td class="c-detail">获奖必看。</td><td class="c-plan" data-label="公开知识库"><span class="ok">✓</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">预计 1 月中上旬完成更新</span></td></tr>
-          <tr class="kb-cmp-group"><td colspan="6">会员资料</td></tr>
-          <tr><td class="c-name">往届助攻资料</td><td class="c-detail">历届已完成竞赛的全部往届助攻资料，便于备赛、复盘和方案参考。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">本周完成更新</span></td></tr>
-          <tr><td class="c-name">美赛官方点评与教学参考资料</td><td class="c-detail">评委点评、作者点评、专家点评、实务人士点评和教师备注。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已完成更新</span></td></tr>
-          <tr><td class="c-name">美赛专属模型</td><td class="c-detail">BZD 数模社独家原创模型，突出美赛论文创新性；包含 10＋种独特评价模型与 10＋种预测方法，适配美赛建模体系，用于提升方案差异化并助力冲击 F、M 奖。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">持续更新；预计美赛开赛前三天全部完成</span></td></tr>
-          <tr><td class="c-name">美赛与国赛差异点</td><td class="c-detail">系统说明美赛与国赛在竞赛体系、选题逻辑、模型创新、论文表达和评审偏好上的差异，避免直接照搬国赛备赛方法；包含美赛冲击 F 奖必备的独家模型使用思路。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">预计 12 月底完成更新</span></td></tr>
-          <tr><td class="c-name">模拟评审</td><td class="c-detail">27 篇真实竞赛论文，先自己判定奖项，提交后再看真实获奖结果，练出评委眼光。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
-          <tr class="kb-cmp-group"><td colspan="6">O 奖论文精读</td></tr>
-          <tr><td class="c-name">O 奖论文中文翻译</td><td class="c-detail">提供 O 奖论文中文翻译版本，方便阅读与理解。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">平均两周翻译一年；预计 1 月中旬完成更新</span></td></tr>
-          <tr><td class="c-name">O 奖论文独特创新点</td><td class="c-detail">提炼 O 奖论文中的独特创新点，便于学习选题、建模与论文表达。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">平均两周整理一年；预计 1 月中旬完成更新</span></td></tr>
-          <tr><td class="c-name">O 奖论文可视化</td><td class="c-detail">提取可编辑流程图、绘图 AI 提示词与配色方案。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">平均两周整理一年；预计 1 月中旬完成更新</span></td></tr>
-          <tr class="kb-cmp-group"><td colspan="6">AI 工具与专属服务</td></tr>
+          <tr><td class="c-name">O 奖论文中文翻译</td><td class="c-detail">提供 O 奖论文中文翻译版本，方便阅读、复盘与学习优秀论文的决策过程。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-prog">平均两周翻译一年；预计1月中旬完成更新</span></td></tr>
+          <tr><td class="c-name">内部论文赏析</td><td class="c-detail">F／M／S 奖、省一、省二及成功参与奖论文赏析，包含网上未公开资料。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
+          <tr><td class="c-name">往届助攻资料</td><td class="c-detail">历届已完成竞赛的全部往届助攻资料，便于备赛、复盘、赛题评估和方案参考。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">本周完成更新</span></td></tr>
+          <tr><td class="c-name">赛中助攻资料</td><td class="c-detail">数模社赛中对应赛题参考答案，开赛后在知识库按选题兑换。</td><td class="c-plan" data-label="公开知识库"><span class="no">无</span></td><td class="c-plan" data-label="文库会员"><span class="pl">基础版×1<br><b>进阶版×1</b></span></td><td class="c-plan c-zk" data-label="智库会员"><span class="pl">基础版×1<br><b>完整版×2</b></span></td><td class="c-st"><span class="st st-plan">赛中按赛题开放</span></td></tr>
           <tr class="kb-cmp-pro"><td class="c-name">资料库溯源问答</td><td class="c-detail">基于讲义、字典、规则和案例作答，并附原文引用与来源定位。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将开放</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">论文基础检测</td><td class="c-detail">提供摘要合规检测、AI 味诊断和基础模型合理性检测。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">参考文献格式生成</td><td class="c-detail">支持 GB/T 7714 与美赛常用参考文献格式生成。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">选题自动分析</td><td class="c-detail">输入组队专业、获奖目标和实际条件，推荐更合适的选题方向。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">格式规范全量检测</td><td class="c-detail">检查 LaTeX 公式排版、图表出版级规范、章节篇幅均衡与参考文献格式。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">内部论文赏析</td><td class="c-detail">F／M／S 奖、省一、省二及成功参与奖论文赏析，包含网上未公开资料。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="ok">✓</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">竞赛奖项预估</td><td class="c-detail">共 2 次，提交后 24 小时内出具预估结果。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
-          <tr class="kb-cmp-pro"><td class="c-name">工单答疑</td><td class="c-detail">专属问题工单答疑，优质问答脱敏后沉淀进知识库。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
+          <tr class="kb-cmp-pro"><td class="c-name">提交前论文基础检测</td><td class="c-detail">提供摘要合规、AI 味、基础模型合理性和全文一致性检测，辅助完成提交前最后一轮自查。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
+          <tr class="kb-cmp-pro"><td class="c-name">格式规范全量检测</td><td class="c-detail">检查 LaTeX 公式排版、图表出版级规范、章节篇幅、分页留白、附件结构与参考文献格式。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
+          <tr class="kb-cmp-pro"><td class="c-name">选题自动分析</td><td class="c-detail">输入组队专业、获奖目标和实际条件，完成 MCM／ICM 选题评估、任务拆分与方向推荐。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
+          <tr class="kb-cmp-pro"><td class="c-name">参考文献格式生成</td><td class="c-detail">支持 GB/T 7714 与美赛常用参考文献格式生成，辅助检查文中引用和来源格式。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-done">已上线</span></td></tr>
+          <tr class="kb-cmp-pro"><td class="c-name">竞赛奖项预估</td><td class="c-detail">赛中自查与论文完成后评估；智库会员共 2 次，提交后 24 小时内出具预估结果。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
+          <tr class="kb-cmp-pro"><td class="c-name">工单答疑</td><td class="c-detail">智库会员专属问题工单答疑，优质问答脱敏后沉淀进知识库。</td><td class="c-plan" data-label="公开知识库"><span class="no">—</span></td><td class="c-plan" data-label="文库会员"><span class="no">—</span></td><td class="c-plan c-zk" data-label="智库会员"><span class="ok">✓</span></td><td class="c-st"><span class="st st-plan">即将上线</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -3694,6 +3787,16 @@ a { color:inherit; }
   </div>
 </div>
 
+<div id="ks-modal" class="kb-modal" hidden onclick="if(event.target===this)closeKs()">
+  <div class="kb-modal-box ks-box" role="dialog" aria-modal="true" aria-labelledby="ks-title">
+    <button type="button" class="kb-modal-x" onclick="closeKs()" aria-label="关闭">&times;</button>
+    <div class="kb-modal-tag">60 天逐条回答</div>
+    <h3 id="ks-title"></h3>
+    <p class="ks-meta" id="ks-meta"></p>
+    <ol class="ks-list" id="ks-list"></ol>
+  </div>
+</div>
+
 <footer class="ft">
   <div class="ft-inner">
     <div class="ft-brand"><b>BZD 数模社</b><span>一次建模，终生受益。</span></div>
@@ -4489,9 +4592,9 @@ var KB_SHOPS = {
 };
 var KB_PLANS = {
   wenku: { tag: 'BZDWK-', name: 'BZD 文库会员', entry: 'wenku',
-    items: ['公开资料 6 项：一键下载整项，查看下载不限次', '内部资料：在线查看不限次，下载每天 30 个', '模拟评审：27 篇真实论文，先判奖项再看真实结果', '接入你自己的 AI，阅读资料不限次', '赠竞赛资料兑换券：基础版 1 张 + 进阶版 1 张', '首次登录起 400 天有效'] },
+    items: ['公开知识库 9 项：一键下载整项，查看下载不限次', '会员资料 10 项：评审逻辑、美赛专属模型、O 奖论文精读、往届助攻资料等', '模拟评审：27 篇真实论文，先判奖项再看真实结果', '接入你自己的 AI，阅读资料不限次', '赠竞赛资料兑换券：基础版 1 张 + 进阶版 1 张', '首次登录起 400 天有效'] },
   zhiku: { tag: 'BZDZK-', name: 'BZD 智库会员', entry: 'zhiku',
-    items: ['文库全部内容：公开资料 + 内部资料 + 模拟评审', '6 项 AI 写作诊断工具（已上线）', '站内 AI 问答（即将开放）', '赠竞赛资料兑换券：基础版 1 张 + 完整版 2 张', '首次登录起 400 天有效'] }
+    items: ['文库全部内容 + 模拟评审', '智库专属：论文基础检测、格式全量检测、选题自动分析、参考文献生成（已上线）', '资料库溯源问答、奖项预估、工单答疑（即将开放）', '赠竞赛资料兑换券：基础版 1 张 + 完整版 2 张', '首次登录起 400 天有效'] }
 };
 function kbPriceHtml(key) {
   var d = kbDeal(key);
@@ -4530,6 +4633,28 @@ function closeKbBuy() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('kb-buy-modal').hidden) closeKbBuy(); });
+
+/* ---- 数模知识库：五大板块问题清单 ---- */
+var KS_DATA = {"review": ["怎么保证自己拿到奖项，冲击更高等级的奖？", "为什么国赛国奖选手参加美赛，很多时候拿不到奖项？", "美赛采用全美评审，它的评审逻辑和国内数模竞赛有哪些区别？", "有没有规则内可以把握的空间，帮我们提高获奖概率？", "美赛是不是大家说的美工大赛，重排版绘图、轻视模型本身？", "评审真正在看什么，哪一部分权重最高？", "AI 普及之后，大家完成度普遍偏高、分数扎堆、分差很小，在这种情况下，我们要怎么拉开微弱优势？", "美赛 H 奖、S 奖的核心淘汰标准到底是什么，是模型不行还是结构不行？", "为什么很多模型没问题的论文，最后依旧拿不到有效奖项？", "同样水平论文，为什么有的拿 F 奖有的拿 M 奖，细微分差在哪里？", "美赛评审是否存在“印象分碾压硬实力”的情况？", "美赛跨年度评分标准是否有隐性收紧趋势？", "同分扎堆时代，评委依靠哪些微小维度拉开获奖档次？", "美赛对“问题理解深度”的评分尺度该如何把控？", "美赛评审会因为队伍来自中国，产生评分上的偏向吗？", "拿到 M 奖之后，如果第二年再战，有哪些常见短板会让队伍很难冲到 F 或者 O 奖？", "拿到 S 奖、H 奖的论文，最普遍的共性缺陷是什么？", "不同年份评委团队轮换，会不会直接改变当年的评审偏好？", "一份论文，强在模型创新但是可视化一般，上限最高能冲到什么奖项？", "能不能在比赛过程中、成绩公布之前，大致预判自己的获奖等级？"], "model": ["往年美赛的命题有没有规律，是否存在母题？", "如何确保 AI 给出的模型是对的？", "MCM 和 ICM 选题的评审偏好差别在哪里，哪一类题目在 AI 时代更容易拿到高奖？", "美赛允许使用的外部数据来源有哪些，哪些数据源在评审眼里更可信？", "拿到赛题之后，判断这道题好不好做，有哪些快速判断标准？", "比赛中途更换选题，会带来哪些隐性风险，什么情况下才值得换题？", "比赛中途发现数据有问题，临时换数据集会不会留下隐患？", "数据缺失的时候，插值、剔除、补充文献估算，哪一种处理方式更受认可？", "多源数据口径不一致，融合的时候有哪些评委更认可的处理手段？", "比赛期间发现赛题存在歧义，我们能不能自行定义理解并写进论文？", "读往届优秀论文时，怎样拆解其决策过程，而不只是模仿版式和方法名称？", "美赛有哪些专属、独特的模型，适配美赛但在其他数模竞赛里不太好用？", "如何在现有的 TOPSIS、AHP、熵权法评价模型里面推演出足够新颖、能够吸引评委注意的新模型？", "基础评价模型如何做轻量化改良，既不复杂又足够新颖？", "单一模型、组合模型、嵌套模型，美赛哪一种加分上限更高？", "预测类赛题，除了指标精度，还有哪些维度是美赛评审重点考察的？", "预测类题目如何在传统时序模型上做出高阶创新？", "优化类题目如何避开烂大街算法，做出小众高级解法？", "多目标优化类问题在美赛里更偏好哪种求解思路，和国内竞赛的偏好差异在哪？", "多目标优化得到帕累托解集，美赛评委希望看到怎样的后续分析？", "美赛是否认可“混合机器学习 + 传统数模”的融合模型？", "用机器学习模型做美赛，评委更看重模型解释性还是预测指标？", "机器学习黑箱模型，缺少可解释性，会成为冲击高奖的硬性阻碍吗？", "模型太简单如何包装拔高深度，模型太复杂如何简化落地？", "美赛里面的模型验证，只做误差分析够不够，还需要补充哪些内容？", "敏感度分析、稳健性检验，美赛评委更看重哪一种，有没有简单有效的实现方式？", "敏感性分析只改动一个参数，在美赛评审眼里算不算合格？", "做灵敏度分析的时候，参数扰动范围该怎么选取才显得专业？", "模型结果和现实常识冲突时，优先修正模型，还是在论文里讨论局限？", "模型求解得到的结果明显偏离现实常识，还适合继续保留结果吗？", "模型假设写得多、写得细，会不会反而拖累评审观感，假设该把握到什么尺度？", "模型假设里，哪些假设必须写明依据，哪些可以合理简化不提依据？", "模型里自定义的指标，要怎么论证这个指标本身是合理有效的？", "赛题有多问，如果某一问没有给出可行结果，会不会直接锁死最高奖项的可能性？", "当赛题有多个子问题，子问题之间存在强耦合关系时，该怎么串联模型？", "赛题要求给出长期策略和短期策略，两者的建模思路该如何区分？", "美赛里面做情景分析，设置多少种情景是比较合适的？", "静态模型和动态演化模型，在 MCM、ICM 不同题型里分别有什么偏好？", "论文中引入无量纲化处理，什么时候是加分项，什么时候属于多余操作？", "开源数据集自带误差，是否需要在建模时单独引入误差项进行处理？", "评委会不会因为队伍采用仿真模拟的方案，对作品有额外偏好？", "用仿真软件（AnyLogic、Vensim 等）输出结果，评审会不会认可？", "美赛接受不给出唯一最优解，只给出决策参考区间的方案吗？", "赛题要求给决策者建议，建议内容是偏向宏观，还是偏向可落地执行？", "赛题要求给出建议方案时，方案的可行性和模型精度哪个优先级更高？", "美赛是否偏爱保守稳健模型，排斥过度花哨的创新模型？", "美赛里“模型简洁”和“模型复杂新颖”该怎么取舍，什么时候适合增加复杂度？", "往届 O 奖论文里，平均会用到多少个模型？", "冷门、小众的建模方法，在美赛里更容易出彩还是踩雷？", "没有很强编程基础的队伍，有哪些稳妥的建模路线可以选择？", "美赛有没有不适合新手碰、容错率极低的题型？", "ICM 人文、政策类题目，评判标准和 MCM 数理题目差别多大？", "ICM 人文类题目，定量部分太少，靠逻辑论述能不能拿到高奖项？", "如果赛题没有明确要求预测，主动增加预测模块会不会额外加分？"], "writing": ["怎么跳出 AI 带来的竞争困局，美赛真正的得分点到底在哪里？", "所有人都在用 AI 的当下，怎么让你的成果从一堆 AI 生成内容里脱颖而出？", "在 AI 时代，我们又该如何合规、合理、恰当地借助 AI 完成比赛？", "英文论文中的 AI 痕迹怎么判定？", "美赛的相似度比对是怎么运行的，除了抄袭，AI 文本高度重合会不会被判定相似？", "官方新增的 AI 使用报告要写到什么程度，写多写少分别会带来什么影响？", "AI 同质化严重的当下，如何让整篇论文逻辑风格脱离大众模板？", "美赛 AI 检测是查重复度，还是查行文机器感？", "哪些建模步骤绝对不能完全交给 AI，否则必降档？", "AI 写的英文句子太书面僵硬，怎么改成美赛偏好的自然学术风？", "赛中 AI 回答前后逻辑冲突，该如何修正统一？", "AI 写出来的讨论段落，最容易出现哪些评委一眼识别的通病？", "美赛 M 奖、F 奖、S 奖、H 奖对应的获奖论文是什么样的？", "怎么判断自己的摘要质量好坏？", "美赛高分摘要的结构逻辑是什么？摘要里哪些话是废话、绝对不能写？", "摘要里要不要放具体数值结果，放多少比较合适？", "摘要是否可以放置参考文献标记，会不会违反评审习惯？", "美赛论文里能不能放公式推导，推导太长该怎么取舍？", "英文写作是偏学术书面更好，还是简洁直白、方便外国评委看懂更合适？", "队伍三个人英文水平差距很大，如何统一全文的文风，不割裂？", "美赛评委最讨厌学生出现的写作通病有哪些？", "美赛所谓的“完整性”到底指什么，如何做到满分完整性？", "正文章节顺序如何排布最贴合外籍评委阅读习惯？", "优缺点、展望部分怎么写不套路、不 AI 化？", "论文段落长短、行文节奏如何规避机器统一感？", "哪些章节是拉高奖项的核心加分章节？哪些章节写砸会直接锁死最高奖项上限？", "符号表、参数说明放在论文哪个位置，更契合美赛评审的阅读习惯？", "要不要在论文里写模型对比，对比其他方法的优劣？", "同一份论文，换不同的摘要，会不会直接改变最终获奖等级？", "美赛评审看一篇论文，平均阅读时长大概是多少？"], "visual": ["AI 生成图表存在哪些隐性瑕疵，会被评委扣分？", "参考文献选择上，教材、期刊论文、报告、网页资料，评委心中权重排序是什么？", "美赛的查重范围，是否包含往届获奖论文、公开教程、AI 生成文本？", "怎么检查整篇论文格式是否符合竞赛规范？", "提交 PDF 时，超链接、书签会不会对评审阅读造成负面影响？", "美赛论文的参考文献能不能引用 B 站教程、知乎文章这类网络自媒体内容？", "好看的流程图、可视化图要怎么制作？怎么自己画出和美赛 O 奖论文风格一致的流程图，绘图提示词该怎么写？", "O 奖级流程图的构图逻辑、配色逻辑到底是什么？", "如何自制高级可视化图，摆脱 AI 烂大街画风？", "折线图、热力图、拓扑图分别适配什么赛题场景？", "多图排版如何做到整洁高级、符合美赛审美？", "图表标题、注释、标注的规范细节有哪些？", "建模示意图怎么画才能体现专业科研质感？", "哪些配图属于无效配图，只会占用版面、无法加分？", "如何用简单工具画出媲美 O 奖的高质量模型架构图？", "数据分析图如何体现层次感，和普通参赛队伍拉开差距？", "配色雷区有哪些，哪些颜色尽量不要用在美赛论文？", "一张图同时放多个子图，在美赛可视化上是加分还是减分？", "同一个图里同时展示原始数据和拟合曲线，标注上有什么规范？", "美赛附录里放大量图表，会不会占用评审注意力，反而扣分？", "附录里面放原始数据、代码运行截图，有没有排版上的讲究？", "代码要不要放进正文，代码放在附录里对评奖有没有加分或者减分效果？", "用 Python、MATLAB 之外的工具建模，会不会给评委带来不好的观感？"], "workbench": ["那么在美赛这样的竞赛环境里，该怎样更好地备赛？", "美赛焚诀秘籍有哪些？美赛的相关点评资料、评阅概述、命题人概述怎么查阅？", "美赛存在哪些不容易被察觉的信息差？", "美赛完整的备赛路线是什么样？美赛三天四夜的精准时间轴最优规划是什么？", "三人队伍分工怎么分配更适配美赛节奏，建模手、写作手、可视化手各自的风险点是什么？", "建模手、写作手、画图手最容易犯的致命错误分别是什么？", "组队成员水平不均衡，该用什么方式弥补短板，拉高整体上限？", "零基础队伍短期冲奖的最优备赛路径？有基础队伍如何突破瓶颈，从 M 奖冲刺 F 奖 / O 奖？", "赛前准备的模板、绘图样式、代码库，哪些属于合规准备，哪些会触碰规则红线？", "往年冷门赛题的 O 奖思路，能不能迁移到今年相似主题的题目上？", "比赛最后一晚最容易出现的崩盘问题有哪些？", "普通队伍和获奖队伍最大的思维差距在哪里？", "AI 内卷时代，普通人逆风拿高奖的核心思路是什么？"]};
+var KS_LAST = null;
+function openKs(btn) {
+  var k = btn.getAttribute('data-ks'), q = KS_DATA[k] || [];
+  KS_LAST = btn;
+  document.getElementById('ks-title').textContent = btn.querySelector('.ks-no').textContent + ' ' + btn.querySelector('b').textContent;
+  document.getElementById('ks-meta').textContent = '共 ' + q.length + ' 个核心问题 · 未来 60 天逐条回答与更新';
+  var ol = document.getElementById('ks-list'); ol.textContent = '';
+  q.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+  document.getElementById('ks-modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.querySelector('#ks-modal .kb-modal-x').focus();
+}
+function closeKs() {
+  document.getElementById('ks-modal').hidden = true;
+  document.body.style.overflow = '';
+  if (KS_LAST) KS_LAST.focus();
+}
+document.querySelectorAll('.ks').forEach(function (b) { b.addEventListener('click', function () { openKs(b); }); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('ks-modal').hidden) closeKs(); });
 
 /* ---- 美赛助攻页：按卡片 data-tab 生成赛事标签 ---- */
 (function () {
@@ -4732,7 +4857,7 @@ const revealObs = new IntersectionObserver((entries) => {
 /* Stagger per parent section to avoid cumulative delay across sections */
 const groups = [
   '.section-head', '.comp-card',
-  '.faq-item', '.guide-step', '.cov-tag', '.ent',
+  '.faq-item', '.guide-step', '.cov-tag', '.go',
 ];
 groups.forEach(sel => {
   document.querySelectorAll(sel).forEach(el => {
