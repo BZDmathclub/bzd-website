@@ -285,6 +285,15 @@ async function handleReview(request, env, corsHeaders) {
   }
 
   const anyAi = record.wantTianka || record.wantCoze || record.wantQuota || record.wantMma;
+
+  // 先确认所需的每种 AI 权益都还有库存；有一项缺货就整单不发（卡密和其他 AI 码都不动），补货后再点「通过」
+  const outOfStock = [];
+  for (const [flag, listKey, label] of AI_LISTS) {
+    if (record[flag] && (await aiStockLeft(env, listKey)) < 1) outOfStock.push(label);
+  }
+  if (outOfStock.length) {
+    return htmlPage(`⚠️ <strong>${outOfStock.join('、')}</strong> 库存已发完，本次未发放（卡密和其他 AI 权益都没有动）。<br><br>补货后重新点击邮件里的「通过」即可，申请仍保留 72 小时。`);
+  }
   if (record.kbCard && !anyAi) {
     return approveCardRedeem(env, record, applyId);
   }
@@ -475,6 +484,23 @@ ${rows}
 // ============================================================
 // 获取下一个账号/权益 - 从 KV 按顺序分配
 // ============================================================
+// 四种 AI 权益：申请字段 → KV 列表
+const AI_LISTS = [
+  ['wantTianka', 'TIANKA_LIST', 'AI 天卡'],
+  ['wantCoze',   'COZE_LIST',   '扣子卡密'],
+  ['wantQuota',  'QUOTA_LIST',  'AI 额度'],
+  ['wantMma',    'MMA_LIST',    'MMA 兑换码'],
+];
+
+// 某个 AI 列表还剩几个没发（列表不存在 / 索引异常都按 0 算）
+async function aiStockLeft(env, listKey) {
+  const listStr = await env.BZD_KV.get(listKey);
+  if (!listStr) return 0;
+  const n = listStr.split('\n').map(x => x.trim()).filter(x => x).length;
+  const idx = parseInt(await env.BZD_KV.get(`${listKey}_INDEX`) || '0');
+  return idx >= 0 ? Math.max(0, n - idx) : 0;
+}
+
 async function getNextItem(env, varName) {
   try {
     // 从 KV 读取列表
@@ -490,11 +516,12 @@ async function getNextItem(env, varName) {
 
     // 获取当前索引（从 KV 读取）
     const indexKey = `${varName}_INDEX`;
-    let idx = parseInt(await env.BZD_KV.get(indexKey) || '0');
+    const idx = parseInt(await env.BZD_KV.get(indexKey) || '0');
 
-    // 如果索引超出范围，回到开始
-    if (idx >= list.length) {
-      idx = 0;
+    // 发完即停，绝不回到第 1 行重发（2026-12-01：MMA 曾因回绕把已发过的码再发给新用户）
+    // 正常情况下审核前已用 aiStockLeft() 拦住，这里是最后一道保险
+    if (!(idx >= 0) || idx >= list.length) {
+      return `【${varName} 库存已发完，本项未发放，请联系客服 bzdsxjm521 补发】`;
     }
 
     const item = list[idx];
